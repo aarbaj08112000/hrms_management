@@ -30,3 +30,4 @@ application/views/templates_c/*
 # Generated Payslip PDFs (keep .htaccess protection)
 public/uploads/salary_slip/*
 !public/uploads/salary_slip/.htaccess
+
