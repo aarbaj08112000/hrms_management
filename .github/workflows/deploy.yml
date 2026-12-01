@@ -13,62 +13,48 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Remove git directory
-        run: rm -rf .git
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
 
-      # Restore previous FTP sync state (this enables incremental upload)
-      - name: Restore FTP state cache
-        uses: actions/cache@v4
-        with:
-          path: .ftp-deploy-sync-state.json
-          key: ${{ runner.os }}-ftp-${{ github.ref }}
-          restore-keys: |
-            ${{ runner.os }}-ftp-
+      - name: Deploy changed files via lftp
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<'EOF'
+          set cmd:fail-exit yes
+          set net:max-retries 3
+          set net:reconnect-interval-base 5
+          set ftp:passive-mode true
+          set ftp:prefer-epsv false
+          set ftp:ssl-allow true
+          set ftp:ssl-force false
+          set ssl:verify-certificate false
+          mirror -R --verbose --only-newer --parallel=4 \
+            --exclude-glob .git* \
+            --exclude-glob .git/** \
+            --exclude-glob .github/** \
+            --exclude-glob .history/** \
+            --exclude-glob node_modules/** \
+            --exclude-glob README.md \
+            --exclude-glob SUGGESTED_FEATURES.md \
+            --exclude-glob credential.md \
+            --exclude-glob credential.txt \
+            --exclude-glob application/views/templates_c/** \
+            --exclude-glob application/logs/** \
+            --exclude-glob application/cache/** \
+            --exclude-glob public/uploads/salary_slip/** \
+            ./ /public_html/
+          bye
+          EOF
 
-      # Upload only changed files since last sync
-      - name: Deploy changed files only
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          security: loose
-          timeout: 60000
-          server-dir: /public_html/
-          exclude: |
-            **/.git*
-            **/.git/**
-            **/.github*
-            .github/**
-            **/.history/**
-            **/node_modules/*
-            **/README.md
-            **/SUGGESTED_FEATURES.md
-            application/views/templates_c/**
-            application/logs/**
-            application/cache/**
-            public/uploads/salary_slip/**
-          dangerous-clean-slate: false
-          state-name: .ftp-deploy-sync-state.json
-          log-level: minimal
+      - name: Notify WhatsApp after deployment
+        if: success()
+        run: |
+          COMMIT_MSG="${{ github.event.head_commit.message }}"
 
-      # Save new FTP sync state for next run
-      - name: Save FTP state cache
-        uses: actions/cache@v4
-        with:
-          path: .ftp-deploy-sync-state.json
-          key: ${{ runner.os }}-ftp-${{ github.sha }}
-
-      # Call WhatsApp API after successful deployment
-      # - name: Notify WhatsApp after deployment
-      #   if: success()
-      #   run: |
-      #     COMMIT_MSG="${{ github.event.head_commit.message }}"
-
-      #     curl -G "https://foodtooken.codecrafterinfotech.online/WS/whatsapp_call" \
-      #       --data-urlencode "environment=HRMS Management Live" \
-      #       --data-urlencode "subject=$COMMIT_MSG" \
-      #       --data-urlencode "commit_message=$COMMIT_MSG"
-
+          curl -G "https://foodtooken.codecrafterinfotech.online/WS/whatsapp_call" \
+            --data-urlencode "environment=HRMS Management Live" \
+            --data-urlencode "subject=$COMMIT_MSG" \
+            --data-urlencode "commit_message=$COMMIT_MSG"
