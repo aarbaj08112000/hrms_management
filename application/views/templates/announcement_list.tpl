@@ -1,7 +1,7 @@
 <div class="main-middle-container">
   <div class="sub-header att-sub-header">
 		<div class="sub-header-left pull-left">
-			<h3>Announcement</h3>
+			<h3>Listing</h3>
 		</div>
     {if    $role == "admin"}
 		<div class="sub-header-right pull-right">

@@ -6,7 +6,7 @@
 <div class="main-middle-container">
     <div class="sub-header att-sub-header">
         <div class="sub-header-left pull-left">
-            <h3>{if $mode == 'Add'}Add Company{else}Update Company{/if}</h3>
+            <h3>{if $mode == 'Add'}Add{else}Update{/if}</h3>
         </div>
         <div class="sub-header-right pull-right">
             <div class="timesheet-summary icon-box">

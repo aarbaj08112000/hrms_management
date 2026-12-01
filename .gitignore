@@ -20,14 +20,10 @@ application/config/database.php
 application/config/config.php
 
 # Logs, Cache & Compiled Smarty Templates
-application/logs/*
-!application/logs/index.html
-application/cache/*
-!application/cache/index.html
-application/views/templates_c/*
-!application/views/templates_c/index.html
+application/logs/
+application/cache/
+application/views/templates_c/
 
-# Generated Payslip PDFs (keep .htaccess protection)
-public/uploads/salary_slip/*
-!public/uploads/salary_slip/.htaccess
+# Generated Payslip PDFs
+public/uploads/salary_slip/
 

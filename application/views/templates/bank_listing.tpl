@@ -168,7 +168,7 @@
 </aside>
     <div class="sub-header att-sub-header">
         <div class="sub-header-left pull-left">
-            <h3>Bank List</h3>
+            <h3>Listing</h3>
         </div>
         <div class="sub-header-right pull-right">
           <div class="timesheet-summary icon-box">

@@ -1,7 +1,7 @@
 <div class="main-middle-container">
   <div class="sub-header att-sub-header">
     <div class="sub-header-left pull-left">
-      <h3>Add Announcement</h3>
+      <h3>Add</h3>
     </div>
   </div>
   <div class="container shadow-sm p-3 mb-5 bg-body rounded">

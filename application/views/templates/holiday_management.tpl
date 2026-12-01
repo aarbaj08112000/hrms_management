@@ -2,7 +2,7 @@
 <div class="main-middle-container">
 	<div class="sub-header att-sub-header">
 		<div class="sub-header-left pull-left">
-			<h3>Holiday Management</h3>
+			<h3>Listing</h3>
 		</div>
 		<div class="sub-header-right pull-right">
 			<div class="timesheet-summary">
