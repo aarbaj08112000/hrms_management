@@ -74,31 +74,26 @@ class Notification extends MY_controller
 
 
                 if (
-                    $value["attendance_in_time"] != "0000-00-00 00:00:00" &&
-                    $value["attendance_in_time"] != null
+                    !empty($value["attendance_in_time"]) &&
+                    $value["attendance_in_time"] != "0000-00-00 00:00:00"
                 ) {
                     if (
-                        $value["attendance_out_time"] ==
-                            "0000-00-00 00:00:00" ||
-                        $value["attendance_out_time"] != null
+                        empty($value["attendance_out_time"]) ||
+                        $value["attendance_out_time"] == "0000-00-00 00:00:00"
                     ) {
 
-                        $attendance_in_time = $value["attendance_in_time"];
-                        $attendance_in_time = new DateTime($attendance_in_time);
+                        $attendance_in_time = new DateTime($value["attendance_in_time"]);
+                        $attendance_out_time = !empty($value['end_time'])
+                            ? DateTime::createFromFormat('h:i A', $value['end_time'])
+                            : false;
 
-                        // Target time
-                        $attendance_out_time = $value['end_time']; // 4:55 PM
-                        $attendance_out_time = DateTime::createFromFormat('h:i A', $attendance_out_time);
-
-                        if($value['end_time'] != "" && $value['end_time'] != null ){
-                            if(($attendance_in_time->format('H:i') < $attendance_out_time->format('H:i') || $attendance_in_time->format('H:i') == $attendance_out_time->format('H:i'))){
-                                $timestamp = strtotime($value['end_time']);
-                                $timeFormatted = date("H:i:s", $timestamp);
-                            }else{
-                                $timestamp = strtotime($default_out_time);
-                                $timeFormatted = date("H:i:s", $timestamp);
-                            }
-                        }else{
+                        if (
+                            $attendance_out_time instanceof DateTime &&
+                            $attendance_in_time->format('H:i') <= $attendance_out_time->format('H:i')
+                        ) {
+                            $timestamp = strtotime($value['end_time']);
+                            $timeFormatted = date("H:i:s", $timestamp);
+                        } else {
                             $timestamp = strtotime($default_out_time);
                             $timeFormatted = date("H:i:s", $timestamp);
                         }
@@ -106,8 +101,7 @@ class Notification extends MY_controller
                             "attendance_id" => $value["attendance_id"],
                             "attendance_out_time" =>
                                 $current_date . " " . $timeFormatted,
-                            ];
-                        
+                        ];
                     }
                 }
                 # code...
@@ -122,18 +116,25 @@ class Notification extends MY_controller
 
         $current_date = date("Y-m-d");
         $current_notification = $this->notification_model->get_current_notification($current_date);
-
         foreach ($current_notification as $key => $value) {
-            $data["name"] = "Aarbaj Mulla";
-            $data["email"] = "mullaaarbaj10@yopmail.com";
-            $data["subject"] = $data["title"] = "Sign In";
-            $data["employee_code"] = "MDN-123";
-            $data["user_name"] = "aarbaj@#0811";
-            $data["templete"] = "notifiction_email_template.tpl";
-            $data["type"] = "sign_up_success";
-            $data["content"] = $value['content'];
-            $res = $this->email_sender($data);
+            $employee = $this->notification_model->get_all_employee($value['company_id']);
+            $sent_count = 0;
+            foreach ($employee as $k => $v) {
+                $data["name"] = $v['first_name']." ".$v['last_name'];
+                $data["email"] = $v['email'];
+                $data["subject"] = $data["title"] = $value['title'];
+                $data["templete"] = "notifiction_email_template.tpl";
+                $data["type"] = "announcement";
+                $data["content"] = $value['content'];
+                $res = $this->email_sender($data);
+                if ($res == 'Message has been sent') {
+                    $sent_count++;
+                }
+            }
 
+            if ($sent_count > 0) {
+                $this->notification_model->update_notification($value['id']);
+            }
         }
 
         

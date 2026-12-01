@@ -300,6 +300,7 @@ class Attendance extends MY_Controller
         exit();
     }
     public function attendance_correction(){
+        $this->require_role('admin_roles');
         // $column[] = [
         //     "data" => "image",
         //     "title" => "Image",
@@ -469,6 +470,7 @@ class Attendance extends MY_Controller
         exit();
     }
     public function submit_attendance_correction(){
+        $this->require_role('admin_roles');
         $post_data = $this->input->post();
         $attendance_correction_id = $post_data['id'];
         $status = $post_data['status'];

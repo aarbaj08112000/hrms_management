@@ -345,9 +345,10 @@ class Leave_model extends CI_Model
         $this->db->select("es.*,sm.*");
         $this->db->from("employee_shift as es");
         $this->db->join("shift_master as sm","sm.id = es.shift_id","left");
-        $this->db->where("FIND_IN_SET($id, es.employee_ids) AND es.start_date >= '$start_date' AND es.end_date >= '$end_date' AND es.start_date < '$end_date'");
+        $this->db->where("FIND_IN_SET($id, es.employee_ids) AND es.start_date >= '$start_date' AND es.start_date < '$end_date'");
         $result_obj = $this->db->get();
         $ret_data = is_object($result_obj) ? $result_obj->result_array() : [];
+        // pr($this->db->last_query());
         return $ret_data;
     }
     public function get_combo_off_data($employee_id = ''){

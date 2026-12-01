@@ -50,6 +50,8 @@
                 <div class="dash-card-box-content">
                     <div class="dash-card-box-content-inner">
                         <ul class="team-member-db-summary-list" id="team-member-db-summary-list">
+                           
+                        {if count($department_member) > 0}
                           {foreach from=$department_member item=department_val}
                             <li class="summary-team-data-for-left" style="display: flex;">
                                 <div class="badge-cnt">
@@ -82,11 +84,21 @@
                                 </div>
                                 {if $department_val['attendance_status'] neq 'Absent' && $department_val['attendance_status'] neq 'On Leave'}
                                 <div class="inout-time  mt-2">
-                                  <span class="item-label">In:</span> <span class="item-data">{$department_val['attendance_in_time']} </span> | <span class="item-label">Out:</span> <span class="item-data">{display_no_character($department_val['attendance_in_time'])}</span></div>
+                                  <span class="item-label">In:</span><span class="item-data">{$department_val['attendance_in_time']} </span><span class="item-label">Out:</span> <span class="item-data">{display_no_character($department_val['attendance_out_time'])}</span></div>
                                 {/if}
                             </li>
 
                           {/foreach}
+                        {else}
+                        <div class="db-emp-thumb-list text-center mt-4 mb-5 no-birthday-block">
+                                        <div class="">
+                                            <img class="" src="public/assets/images/images/no_data_found_new.png" height="70" width="70">
+                                            <br>
+                                            <span class="shadow-line"></span>
+                                             No department_val data found..!
+                                        </div>
+                                    </div>
+                        {/if}
 
                             
                         </ul>

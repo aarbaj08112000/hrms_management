@@ -24,21 +24,21 @@ $(document).ready(function(){
 	})
     $("#month_drop_down").select2({
           placeholder: "Select Month",
-          allowClear: true,
+          // allowClear: true,
           minimumResultsForSearch: Infinity,
           // minimumResultsForSearch: 0,	
           	autocomplete:'off',
   	});
   	$("#leave_type").select2({
-          placeholder: "Please Select Leave Name",
+          placeholder: "Select Leave Name",
            minimumResultsForSearch: Infinity,
-          allowClear: true,
+          // allowClear: true,
           	autocomplete:'off',
   	});
   	$("#leave_name").select2({
           placeholder: "Select Leave type",
            minimumResultsForSearch: Infinity,
-          allowClear: true,
+          // allowClear: true,
           	autocomplete:'off',
   	});
   	$("#month_drop_down").on("change",function(){
@@ -212,7 +212,7 @@ function filterSheetDate(value){
               	  hide_loader();
 		          if (parseInt(success) == 1) {
 		            	$("#leave_data_body").html(responseObject.html);
-						toaster("success",msg);
+						// toaster("success",msg);
 		          } else {
 		            toaster("fails",msg);
 		          }

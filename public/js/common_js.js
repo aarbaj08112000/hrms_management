@@ -31,9 +31,13 @@ $(document).ready(function(){
   })
 
   $(".Reset-pasword-btn").on('click',function(){
+    $("#ResetPasswordForm").find(".form-control").removeClass("error")
+    $("#ResetPasswordForm label.error").remove()
     resetPasswordModal.show();
   });
   $(".reset-attendance-pin-btn").on('click',function(){
+    $("#ResetAttendancePinForm").find(".form-control").removeClass("error")
+    $("#ResetAttendancePinForm label.error").remove()
     resetAttendancePinModal.show();
   });
 

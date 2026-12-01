@@ -12,8 +12,8 @@ $(document).ready(function () {
         myModal.show();
     });
 
-    $("#department").chosen()
-    $("#grads").chosen({disable_search: true});
+    $("#department").chosen({placeholder_text_single:'Select Department'})
+    $("#grads").chosen({disable_search: true,placeholder_text_single:'Select Grade'});
 
     $(document).on("click", ".edit_holiday", function () {
         $(".error").removeClass(".error");

@@ -47,7 +47,7 @@
                                 <div class="col-6 form-input-box">
                                     <label for="email" class="form-label">Company <span class="star_required">*</span></label>
                                     <div class="input-group select-box">
-                                        <select class="form-select form-control" name="company_id" id="company_id" {if $mode eq 'Update'}disabled{/if}>
+                                        <select class="form-select form-control" name="company_id" id="company_id" {if $mode eq 'Update' || $user_data['role'] neq 'super_admin'}disabled{/if}>
                                             <option value="">Select Company</option>
                                             {foreach from=$company_details item=company_name} 
                                                 {if $company_name.company_id == $selected_company}

@@ -12,6 +12,7 @@ class Master extends MY_controller
         $this->smarty->assign("base_url", $base_url);
     }
     public function department(){
+        $this->require_role('admin_roles');
     	$department = $this->master_model->get_department();
     	$data["department"] = $department;
         $data["no_data_message"] = '<div class="p-3 no-data-found-block"><img class="p-2" src="' .
@@ -22,6 +23,7 @@ class Master extends MY_controller
         $this->smarty->view("department.tpl", $data);
     }
     public function add_update_department(){
+        $this->require_role('admin_roles');
     	
         $post_data = $this->input->post();
         $success = 0;
@@ -66,6 +68,7 @@ class Master extends MY_controller
     /* holiday and designation */
     public function designation()
     {
+        $this->require_role('admin_roles');
         $data["no_data_message"] = '<div class="p-3 no-data-found-block"><img class="p-2" src="' .
             base_url() .
             'public/assets/images/images/no_data_found_new.png" height="150" width="150"><br> No designation data found..!</div>';
@@ -91,6 +94,7 @@ class Master extends MY_controller
     }
     public function designation_action()
     {
+        $this->require_role('admin_roles');
         if (isset($_POST["id"])) {
             $id = $this->input->post("id");
         } else {
@@ -139,6 +143,7 @@ class Master extends MY_controller
     }
     public function delete_designation()
     {
+        $this->require_role('admin_roles');
         $id = $this->input->post("id");
 
         $result = $this->master_model->delete_designation($id);
@@ -166,8 +171,6 @@ class Master extends MY_controller
         $affected_row = 0;
         if($new_pass != "" && $old_pass != ''){
             $employee_id = $_SESSION['employee_id'];
-            $new_pass = md5($new_pass);
-            $old_pass = md5($old_pass);
             $affected_row = $this->master_model->update_password($old_pass,$new_pass,$employee_id);
         }
         
@@ -219,14 +222,74 @@ class Master extends MY_controller
 
     public function company_config()
     {
-        $data['company_id'] = $this->session->userdata("company_id");
-        $data['company_config'] = $this->master_model->get_company_config($this->session->userdata("company_id"));
+        $this->require_role('admin_roles');
+        $company_id = (int) $this->session->userdata("company_id");
+        $data['company_id'] = $company_id;
+        $data['company_config'] = $this->master_model->get_company_config($company_id);
+        $company_logo_url = base_url() . "public/assets/images/logos/dark-logo.svg";
+        if ($company_id > 0) {
+            $this->load->model("user_model");
+            $company_data = $this->user_model->get_company_details($company_id);
+            if (!empty($company_data['company_logo'])) {
+                $path = $this->config->item("company_logo_path");
+                $company_logo_url = base_url() . $path . $company_data['company_logo'];
+            }
+        }
+        $data['company_logo_url'] = $company_logo_url;
         
         $this->smarty->view("company_config.tpl",$data);
     }
 
+    public function update_company_logo()
+    {
+        $this->require_role('admin_roles');
+        $company_id = (int) $this->input->post("company_id");
+        if ($company_id <= 0) {
+            $company_id = (int) $this->session->userdata("company_id");
+        }
+        if ($company_id <= 0 || empty($_FILES["company_logo"]["name"])) {
+            echo json_encode(["success" => 0, "message" => "Please select a valid company logo."]);
+            exit();
+        }
+
+        $upload_path = FCPATH . "public/img/uploads/company_logo/";
+        if (!is_dir($upload_path)) {
+            mkdir($upload_path, 0775, true);
+        }
+        $config["upload_path"] = "public/img/uploads/company_logo/";
+        $config["allowed_types"] = "gif|jpg|jpeg|png|svg|webp";
+        $config["encrypt_name"] = true;
+        $this->load->library("upload", $config);
+
+        if (!$this->upload->do_upload("company_logo")) {
+            echo json_encode([
+                "success" => 0,
+                "message" => strip_tags($this->upload->display_errors())
+            ]);
+            exit();
+        }
+
+        $upload_data = $this->upload->data();
+        $file_name = $upload_data["file_name"];
+        $this->master_model->update_company_logo($company_id, $file_name);
+
+        $path = $this->config->item("company_logo_path");
+        $logo_url = base_url() . $path . $file_name;
+        if ((int) $this->session->userdata("company_id") === $company_id) {
+            $this->session->set_userdata("comapany_logo", $logo_url);
+        }
+
+        echo json_encode([
+            "success" => 1,
+            "message" => "Company logo updated successfully!",
+            "logo_url" => $logo_url
+        ]);
+        exit();
+    }
+
     public function update_company_config()
     {
+        $this->require_role('admin_roles');
         
         $update_arr = $this->input->post("config_arr");
         $affected_row = $this->master_model->update_config($update_arr);

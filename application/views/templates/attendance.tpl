@@ -67,8 +67,8 @@
 				        </div>
 				        <div class="col attendance-code-entry-box" >
 				        	
-				        	<a href="javascript:void(0)" class="tab-show-logo text-nowrap logo-img text-center  py-3 w-100 mb-4 " {if $type eq 'web'}style="display:none"{/if}>
-    <img src="{{$base_url}}public/assets/images/logos/dark-logo.svg" width="120" alt="">
+				        	<a href="javascript:void(0)" class="tab-show-logo text-nowrap logo-img text-center  py-3 w-100 mb-4 " style="display:none">
+    <img src="{{$logo}}" width="120" alt="">
 </a>
 				        	<div class="attendance-block mt-2 mb-4">
 				        		<div class="attendance-input mb-4">
@@ -194,6 +194,7 @@
    <script>
     var type =  {{$type|json_encode}};
     var prefix = {{$prefix|json_encode}};
+    var logo =  {{$logo|json_encode}}
    </script>
     <script src="public/js/plugin/loader.js"></script>
    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>

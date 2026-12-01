@@ -85,19 +85,19 @@ const salary_structure = {
 
     },
     initializePlugin: function(){
-    	$("#company_id").select2({
-	        placeholder: "Select Company",
-	        allowClear: false,
-	        multiple: false,
-	    });
-	    $("#department_id").select2({
-	        allowClear: true,
-	        multiple: false,
-	    });
-	    $("#designation_id").select2({
-	        allowClear: true,
-	        multiple: false,
-	    });
+        $("#company_id").select2({
+            placeholder: "Select Company",
+            // allowClear: false,
+            multiple: false,
+        });
+        $("#department_id").select2({
+            // allowClear: true,
+            multiple: false,
+        });
+        $("#designation_id").select2({
+            // allowClear: true,
+            multiple: false,
+        });
 
         $(".component_name").chosen();
 
@@ -161,7 +161,6 @@ const salary_structure = {
                    
                     var value  = removeFormatterNumber($(this).find(".number_box").val());
                     var checked  = $(this).find(".is_compulsory").is(':checked');
-                     console.log(value,checked)
                     if((value == '' || value == undefined || value == null || value == 0) && checked){
                         flag = 1;
                         $(this).find(".number_box").addClass("error");
@@ -173,27 +172,29 @@ const salary_structure = {
                     var total_minus_price = 0;
                     var current_ctc = removeFormatterNumber($("#ctc_value").val());
                     $("#component-table tbody tr").each(function(){
+
                         var value  = removeFormatterNumber($(this).find(".number_box").val());
-                                                var value_type  = $(this).find(".value_type").val();
+                        var value_type  = $(this).find(".value_type").val();
                         var component_type  = $(this).find(".component_type").val();
-                        var is_compulsory  = $(this).find(".is_compulsory").val();
-                        if(is_compulsory == "Yes"){
+                        var is_compulsory  = $(this).find(".is_compulsory").prop('checked');
+                        if(is_compulsory){
                             if(value_type == "Percentage"){
                                 value = (current_ctc * value)/100;
                             }
-                            if(component_type == "Income"){
-                                total_price += value;
-                            }else{
+                            total_price += value;
+                            if(component_type != "Income"){
                                 total_minus_price += value;
                             }
                         }
                     });
-                    console.log(total_price,total_minus_price)
+                    console.log(current_ctc,total_price,total_minus_price   )
                     if(current_ctc == total_price){
                          var formData = new FormData(form);
                         var deduct_salary = parseInt(total_price) - parseInt(total_minus_price);
                         if(deduct_salary > 0 && deduct_salary <= current_ctc){
                             loader();
+                            var company_id = $("#company_id").val();
+                            formData.append("company_id", company_id);
                             $.ajax({
                                 type: "POST",
                                 url: "salary/salary_structure_action",

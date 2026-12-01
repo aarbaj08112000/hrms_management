@@ -161,15 +161,20 @@ class Master_model extends CI_Model
     {
         $this->db->select("*");
         $this->db->from("employee_master");
-        $this->db->where("password", $old_pass);
         $this->db->where("employee_id", $employee_id);
         $result_obj = $this->db->get();
         $ret_data = is_object($result_obj) ? $result_obj->row_array() : [];
         $affected_row = 0;
         if ($employee_id > 0 && isset($ret_data['employee_id'])) {
-            $this->db->set("password",$password);
+            $stored_hash = (string) ($ret_data['password'] ?? '');
+            $is_valid_old = password_verify($old_pass, $stored_hash) || ($stored_hash !== '' && hash_equals($stored_hash, md5($old_pass)));
+            if (!$is_valid_old) {
+                return -1;
+            }
+            $new_hash = password_hash($password, PASSWORD_DEFAULT);
+            $this->db->set("password", $new_hash);
             $this->db->where("employee_id", $employee_id);
-            $result = $this->db->update("employee_master");
+            $this->db->update("employee_master");
             $affected_row = $this->db->affected_rows();
             $affected_row = $affected_row == 0 ? 1 : $affected_row;
         }else{
@@ -212,6 +217,17 @@ class Master_model extends CI_Model
             $affected_row = $this->db->affected_rows();
         }
         return $affected_row;
+    }
+
+    public function update_company_logo($company_id = 0, $logo_filename = '')
+    {
+        $company_id = (int) $company_id;
+        if ($company_id <= 0 || $logo_filename === '') {
+            return false;
+        }
+        $this->db->where('company_id', $company_id);
+        $this->db->update('companies', ['company_logo' => $logo_filename]);
+        return $this->db->affected_rows() >= 0;
     }
 
 

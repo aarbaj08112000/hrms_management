@@ -2,9 +2,8 @@ var table = '';
 var grid_type = "Table";
 $(document).ready(function () {
     var myModal = new bootstrap.Modal(document.getElementById('week_off_add'))
-    var activeModal = new bootstrap.Modal(document.getElementById('active_block'))
+    var salarySlipModal = new bootstrap.Modal(document.getElementById('salary_block'))
     var aproveModal = new bootstrap.Modal(document.getElementById('edit_approve_block'))
-   
     $(document).on('click',".la-calendar",function(){
         var id = $(this).attr("data-id");
         $("#employee-id").val(id)
@@ -17,19 +16,17 @@ $(document).ready(function () {
     });
     $(document).on('click',".la-check-circle",function(){
      var employee_id = $(this).attr("data-id");
-     $("#activate-employee-id").val(employee_id);
-     $("#mode-action").val("activation");
-     $(".modal-title").html("Employee Account Activation");
-     $(".modal-body").html(" Are you sure want to activate this account?");
-      activeModal.show()
+      let msg = "Are you sure want to activate this account?";
+      let action = "activation";
+      let title = "Employee Account Activation";
+      activeInactiveUser(employee_id,msg,title,action)
     });
     $(document).on('click',".la-times-circle",function(){
       var employee_id = $(this).attr("data-id");
-      $("#activate-employee-id").val(employee_id);
-      $("#mode-action").val("deactivation");
-      $(".modal-title").html("Employee Account Deactivate");
-     $(".modal-body").html("Are you sure want to deactivate this account?");
-      activeModal.show()
+      let msg = "Are you sure want to deactivate this account?";
+      let action = "deactivation";
+      let title = "Employee Account Deactivate";
+      activeInactiveUser(employee_id,msg,title,action)
     });
 
     $(document).on('click',".edit-approve",function(){
@@ -84,7 +81,6 @@ $(document).ready(function () {
         });
      }
      
-      console.log(approval_type,employee_id)
         
     });
 
@@ -134,49 +130,7 @@ $(document).ready(function () {
                 hide_loader();
             }
         });
-     });
-    $(document).on('click',".submit-active",function(){
-      var employee_id = $("#activate-employee-id").val();
-      var mode = $("#mode-action").val();
-
-      if(employee_id > 0){
-        loader();
-          var formData = {employee_id:employee_id,mode:mode};
-              $.ajax({
-                type: "POST",
-                url: "home/activate_employee",
-                data: formData,
-                success: function (response) {
-                  var responseObject = JSON.parse(response);
-                  var success = responseObject.success;
-                  var msg = responseObject.message;
-                  setTimeout(function(){
-                      hide_loader();
-                      if (parseInt(success) == 1) {
-                        toaster("success",msg);
-                            activeModal.hide()
-                            table.destroy();    
-                            makeTable('');
-                            
-                      } else {
-                        toaster("fails",msg);
-                      }
-                   },1000)
-                },
-                error: function (error) {
-                  
-                },
-              });
-      }else{
-        toaster("fails","Error!");
-      }
-      
-    });
-
-
-
-
-  
+    });  
     $(".dropdown-menu li").on('click',function(){
         $(".dropdown-menu li").removeClass("active");
         $(this).addClass("active");
@@ -195,26 +149,6 @@ $(document).ready(function () {
           makeTable('');
         }
     })
-
-    $(document).off('click','.pdf-download');
-    $(document).on('click','.pdf-download',function(e){
-      let id = $(this).attr('data-id');
-      let params = {id:id};
-      $.ajax({
-        type: "POST",
-        url: "salary/getpdfUrl",
-        data: params,
-        success: function (response) {
-            response = response ?? '';
-            if(response == '') return 0;
-            var responseObject = JSON.parse(response);
-            console.log(responseObject);
-              downloadPDF(responseObject.url);        
-            
-        },
-        error: function (error) {},
-        });
-    });
     // })
 
     $(".submit-week-off").on("click",function(){
@@ -254,6 +188,7 @@ $(document).ready(function () {
         }
         
     })
+
     makeTable('');
 
 
@@ -312,6 +247,61 @@ $(document).ready(function () {
         resetFilter()
     })
 
+    // slary slip popup
+    $(document).off('click','.submit-salary-date');
+    $(document).on('click',".submit-salary-date",function(){
+      var salary_month_year = $("#salary_month_year input").val();
+      var employee_id = $("#employee-id-val").val();
+      if(employee_id > 0 && salary_month_year != ""){
+        $(".salary_month_year_error").hide();
+        salarySlipModal.hide();
+        loader();
+        let params = {id:employee_id,salary_month_year:salary_month_year};
+        $.ajax({
+          type: "POST",
+          url: "salary/getpdfUrl",
+          data: params,
+          success: function (response) {
+              response = response ?? '';
+              if(response == '') return 0;
+              var responseObject = JSON.parse(response);
+              downloadPDF(responseObject.url); 
+              hide_loader()       
+          },
+          error: function (error) {},
+          });
+      }else{
+        if(salary_month_year == "" || salary_month_year == undefined){
+          $(".salary_month_year_error").show();
+        }else{
+          toaster("fails","Error!");
+        }
+      }
+    });
+    $(document).off('click','.pdf-download');
+    $(document).on('click','.pdf-download',function(e){
+      $('#salary_month_year input').val('');
+      let id = $(this).attr('data-id');
+      $("#salary_block #employee-id-val").val(id)
+      salarySlipModal.show();
+    });
+    $("#salary_month").select2({
+          placeholder: "Select Month",
+          allowClear: true,
+          minimumResultsForSearch: Infinity,
+          autocomplete:'off'
+    });
+    $("#salary_year").select2({
+          placeholder: "Select Year",
+          allowClear: true,
+          minimumResultsForSearch: Infinity,
+          autocomplete:'off'
+    });
+    $('#salary_month_year').calendar({
+      type: 'month',
+      maxDate: new Date()
+    });
+
 });
 
 
@@ -352,7 +342,7 @@ function makeTable(data) {
                         var modifiedLines = lines.map(function(line) {
                             var values = line.split(',');
                             values.splice(0, 1);
-                            values.splice(8, 1);
+                            values.splice(9, 1);
                             return values.join(',');
                         });
                         return modifiedLines.join('\n');
@@ -376,7 +366,7 @@ function makeTable(data) {
                         cell.fillColor = '#5d87ff';
                     });
                     doc.content[1].table.body.forEach(function(row, index) {
-                        row.splice(9, 1);
+                        row.splice(10, 1);
                         row.splice(0, 1);
                         // row.forEach(function(cell) {
                         //     // Set alignment for each cell
@@ -416,10 +406,10 @@ function makeTable(data) {
         "columnDefs": [
 		    { "sortable": false, "targets": 0 },
 		    { "sortable": true, "targets": 0 },
-		    { "sortable": false, "targets": 7 },
-        { "sortable": false, "targets": 9 }
+		    { "sortable": false, "targets": 8 },
+        { "sortable": false, "targets": 10 }
 		  ],
-		order: [[1, 'asc']],
+		  order: [[1, 'asc']],
 
 
         scroller: {
@@ -435,7 +425,7 @@ function makeTable(data) {
                 action_html = data[i]['other_Action'];
             }
             
-             html += '<div class="col-3"><div class="card mb-4"><div class="grid_view_warehouse"><div class="grid_view_warehouse_box h-auto"><div class="grid_view_warehouse_title mb-0"><div class="grid_view_warehouse_title_lt"><div class="grid_view_warehouse_title_icon"><div class="status-radius '+(data[i]['status_val']).toLowerCase()+'"></div><img src="'+data[i]['image_url']+'" width="62" height="62" class="list-image ma_profile_image" /></div><div class="grid_view_warehouse_title_cnt p-3"><h5 class="trim-characters"><a href="'+data[i]['employee_url']+'" class="inline-edit-link" title="'+data[i]['name']+'">'+data[i]['name']+'</a></h5><h6 class="trim-characters">'+data[i]['employee_code']+'</h6></div></div></div><div class="grid-types"><div class="request_type"><strong>Group Name</strong>Employee</div><div class="other-actions-list-btn mt-0 mr-2">'+action_html+'</div></div><div class="usage_type_box"><div class="label_text" ><span>User Email</span><label>'+data[i]['email']+'</label></div><div class="label_text" ><span>Department</span><label>'+data[i]['department']+'</label></div><div class="label_text" ><span>Designation</span><label>'+data[i]['designation']+'</label></div><div class="label_text"><span>Joining Date</span><label>'+data[i]['joining_date']+'</label></div></div></div></div></div></div>';
+             html += '<div class="col-3"><div class="card mb-4"><div class="grid_view_warehouse"><div class="grid_view_warehouse_box h-auto"><div class="grid_view_warehouse_title mb-0"><div class="grid_view_warehouse_title_lt"><div class="grid_view_warehouse_title_icon"><div class="status-radius '+(data[i]['status_val']).toLowerCase()+'"></div><img src="'+data[i]['image_url']+'" width="62" height="62" class="list-image ma_profile_image" /></div><div class="grid_view_warehouse_title_cnt p-3"><h5 class="trim-characters"><a href="'+data[i]['employee_url']+'" class="inline-edit-link" title="'+data[i]['name']+'">'+data[i]['name']+'</a></h5><h6 class="trim-characters">'+data[i]['employee_code']+'</h6></div></div></div><div class="grid-types"><div class="request_type"><strong>Employee Type</strong>'+(data[i]['employee_type'] || 'Employee')+'</div><div class="other-actions-list-btn mt-0 mr-2">'+action_html+'</div></div><div class="usage_type_box"><div class="label_text" ><span>User Email</span><label>'+data[i]['email']+'</label></div><div class="label_text" ><span>Department</span><label>'+data[i]['department']+'</label></div><div class="label_text" ><span>Designation</span><label>'+data[i]['designation']+'</label></div><div class="label_text"><span>Joining Date</span><label>'+data[i]['joining_date']+'</label></div></div></div></div></div></div>';
           }
           $(".dropdown-menu li").removeClass("active");
           html += '</div></div>';
@@ -498,6 +488,60 @@ function resetFilter(){
   $("#department_search").val('');
   $("#designation_search").val('');
   table.destroy(); 
-        makeTable()
-  
+        makeTable() 
+}
+
+function activeInactiveUser(employee_id = '',msg = '',title = '',action= ''){
+  Swal.fire({
+            title: title,
+            text: msg,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes",
+            customClass: {
+                confirmButton: "btn btn-primary me-1",
+                cancelButton: "btn btn-label-secondary",
+            },
+            buttonsStyling: false,
+        }).then(function (result) {
+            if (result.value) {
+                changeUserStatus(employee_id,action);
+            }else{
+                hide_loader();
+            }
+  });
+}
+function changeUserStatus(employee_id = '',mode = ''){
+  if(employee_id > 0){
+        loader();
+          var formData = {employee_id:employee_id,mode:mode};
+              $.ajax({
+                type: "POST",
+                url: "home/activate_employee",
+                data: formData,
+                success: function (response) {
+                  var responseObject = JSON.parse(response);
+                  var success = responseObject.success;
+                  var msg = responseObject.message;
+                  setTimeout(function(){
+                      hide_loader();
+                      if (parseInt(success) == 1) {
+                        toaster("success",msg);
+                            table.destroy();    
+                            makeTable('');
+                            
+                      } else {
+                        toaster("fails",msg);
+                      }
+                   },1000)
+                },
+                error: function (error) {
+                  
+                },
+              });
+      }else{
+        toaster("fails","Error!");
+      }
 }

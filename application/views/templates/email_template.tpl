@@ -37,7 +37,7 @@
                                                         background-color: rgba(112, 187, 217, 1);
                                                     "
                                                 >
-                                                    <img alt="" src="https://hrms-system.000webhostapp.com/employee/public/assets/images/logos/dark-logo.svg" width="300" style="height: auto; display: block;" />
+                                                    <img alt="" src="{{$comapany_logo}}" width="300" style="height: auto; display: block;" />
                                                 </td>
                                             </tr>
                                             <tr>

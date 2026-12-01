@@ -113,7 +113,7 @@ class Home extends MY_Controller
                         $start_date = new DateTime($value["leave_start_date"]);
                         $end_date = new DateTime($value["leave_end_date"]);
                         $interval_day = (array) $end_date->diff($start_date);
-                        $total_applied_leave_val = 0 ? 1 : (int) $interval_day["days"] + 1;
+                        $total_applied_leave_val = (int) $interval_day["days"] + 1;
                         if($value['leave_type'] == "half_day"){
                             $total_applied_leave_val = $total_applied_leave_val/2;
                         }
@@ -139,15 +139,15 @@ class Home extends MY_Controller
             $date1 = strtotime($current_month_last_day);
             $date2 = strtotime($value['leave_end_date']);
             if ($date1 < $date2) {
-                $start_date = new DateTime($value["leave_end_date"]);
+                $start_date = new DateTime($value["leave_start_date"]);
                 $end_date = new DateTime($current_month_last_day);
                 $interval_day = (array) $end_date->diff($start_date);
-                $total_leave_val = 0 ? 1 : (int) $interval_day["days"] + 1;
+                $total_leave_val = (int) $interval_day["days"] + 1;
             } else{
                 $start_date = new DateTime($value["leave_start_date"]);
                 $end_date = new DateTime($value["leave_end_date"]);
                 $interval_day = (array) $end_date->diff($start_date);
-                $total_leave_val = 0 ? 1 : (int) $interval_day["days"] + 1;
+                $total_leave_val = (int) $interval_day["days"] + 1;
             }
             if($value['leave_type'] == "half_day"){
                     $total_leave_val = $total_leave_val/2;
@@ -258,7 +258,6 @@ class Home extends MY_Controller
         $reporting_manager = $this->session->userdata("reporting_manager");
         // $current_date = "2024-04-23";
         $department_member = $this->home_model->get_department_member($company_id,$department_id,$employee_id,$current_date);
-        
         foreach ($department_member as $key => $value) {
             $department_member[$key]['team_meber_title'] = "Team Member";
             $department_member[$key]['team_meber_class'] = "apl-badge-teammate";
@@ -280,6 +279,9 @@ class Home extends MY_Controller
                     $department_member[$key]['attendance_status'] = "Away";
                     $department_member[$key]['attendance_status_class'] = "away";
                 }else{
+                    if($value['attendance_out_time'] == "" || $value['attendance_out_time'] == "0000-00-00 00:00:00" || $value['attendance_out_time'] == null){
+                        $department_member[$key]['attendance_out_time'] = display_no_character(); 
+                    }
                     $department_member[$key]['attendance_status'] = "Present";
                     $department_member[$key]['attendance_status_class'] = "present";
                 }
@@ -335,6 +337,7 @@ class Home extends MY_Controller
 
     public function employee_listing()
     {
+        $this->require_role('admin_roles');
         $column[] = [
             "data" => "image",
             "title" => "Image",
@@ -378,6 +381,12 @@ class Home extends MY_Controller
             "className" => "dt-center",
         ];
         $column[] = [
+            "data" => "employee_type",
+            "title" => "Employee Type",
+            "width" => "9%",
+            "className" => "dt-center",
+        ];
+        $column[] = [
             "data" => "week_offs",
             "title" => "Week Off",
             "width" => "10%",
@@ -386,13 +395,13 @@ class Home extends MY_Controller
         $column[] = [
             "data" => "status",
             "title" => "Status",
-            "width" => "10%",
+            "width" => "7%",
             "className" => "dt-center status-row",
         ];
         $column[] = [
             "data" => "action",
             "title" => "Action",
-            "width" => "15%",
+            "width" => "16%",
             "className" => "dt-center",
         ];
         $company_id = getCompanyId();
@@ -419,6 +428,7 @@ class Home extends MY_Controller
     }
     public function get_employee_listing_data()
     {
+        $this->require_role('admin_roles');
         
         $post_data = $this->input->post();
         $column_index = array_column($post_data["columns"], "data");
@@ -477,7 +487,23 @@ class Home extends MY_Controller
             }
         }
 
+        $this->load->model("role_model");
+        $roles_list = $this->role_model->get_roles(false);
+        $role_name_map = [];
+        foreach ($roles_list as $r) {
+            $role_name_map[strtolower((string) $r["role_code"])] = $r["role_name"];
+        }
+
         foreach ($list_data as $key => $value) {
+            $raw_role = strtolower(trim((string) ($value["employee_type"] ?? "")));
+            if ($raw_role === "") {
+                $emp_type = "Employee";
+            } elseif (isset($role_name_map[$raw_role])) {
+                $emp_type = $role_name_map[$raw_role];
+            } else {
+                $emp_type = ucwords(str_replace("_", " ", $raw_role));
+            }
+            $list_data[$key]["employee_type"] = $emp_type;
             $action_btn_arr = [];
             $list_data[$key]["employee_url"] =
                 $base_url . "employee-details.html?id=" . $value["employee_id"];
@@ -591,15 +617,18 @@ class Home extends MY_Controller
                 '"></i>';
 
                 $action_btn_arr[] = ["class"=>"extend","title"=>"Salary Structure","extra_par"=>'',"href"=>get_entiry_url("employee_salary_component","List",$value["employee_id"])];
-                $list_data[$key]["action"] .=
-                '<i class="ti ti-download pdf-download" title="download salary pdf" data-id="' .
+                $list_data[$key]["action"] .='<a href="'.get_entiry_url("employee_salary_component","List",$value["employee_id"]).'"><i class="ti ti-license" title="Salary Structure" ></i></a>';
+                 $action_btn_arr[] = ["class"=>"pdf-download","title"=>"Download salary slip","extra_par"=>'data-id="' .
+                        $value["employee_id"].'"',"href"=>"javascript:void(0)"];
+                 $list_data[$key]["action"] .=
+                '<i class="ti ti-download pdf-download" title="Download salary slip" data-id="' .
                 $value["employee_id"] .
                 '"></i>';
-            $list_data[$key]["action"] .='<a href="'.get_entiry_url("employee_salary_component","List",$value["employee_id"]).'"><i class="ti ti-license" title="Salary Structure" ></i></a>';
             
 
             $btn_html = getGridButton($action_btn_arr);
             $list_data[$key]["other_Action"] = $btn_html;
+            // $list_data[$key]["action"] = '<div class="other-actions-list-btn mt-0 mr-2">'.$btn_html.'</div>';
             $list_data[$key]["status_val"] = $value["status"];
             $list_data[$key]["status"] =
                 '<span class="' .
@@ -776,6 +805,7 @@ class Home extends MY_Controller
     }
     public function delete_employee()
     {
+        $this->require_role('admin_roles');
         $id = $this->input->post("id");
 
         $result = $this->home_model->delete_employee($id);
@@ -795,6 +825,7 @@ class Home extends MY_Controller
     }
     public function activate_employee()
     {
+        $this->require_role('admin_roles');
         // pr($this->input->post(),1);
         $employee_id = $this->input->post("employee_id");
         $mode = $this->input->post("mode");
@@ -833,8 +864,12 @@ class Home extends MY_Controller
             $data["employee_code"] = $employee_data[0]["employee_code"];
             $data["user_name"] = $employee_data[0]["email"];
             $data["templete"] = "email_template.tpl";
+            $company_id = $employee_data[0]['company_id'];
+            $company_data = $this->home_model->get_company_details($company_id);
+            $path = $this->config->item("company_logo_path");
+            $data["comapany_logo"] = base_url().$path.$company_data['company_logo'];
             $return_arr["send_email_message"] = $this->email_sender($data);
-        }
+        }   
         $return_arr["message"] = $message;
         $return_arr["success"] = $success;
         echo json_encode($return_arr);

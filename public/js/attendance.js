@@ -32,14 +32,13 @@ $(document).ready(function(){
 		loader()
 		var employee_code = $("#employee-code").val();
 		if(employee_code != "" && employee_code != undefined && employee_code != null && employee_code > 0){
-			var formData = {"employee_code":employee_code,type:type,prefix:prefix}
+			var formData = {"employee_code":employee_code,type:type,prefix:prefix,logo:logo}
 			$.ajax({
 	        type: "POST",
 	        url: "user/attendance_action",
 	        data: formData,
 	        success: function (response) {
 	          var responseObject = JSON.parse(response);
-	          // console.log(responseObject)
 	          var msg = responseObject.message;
 	          var success = responseObject.success;
 	          var html = responseObject.html;
@@ -80,10 +79,11 @@ $(document).ready(function(){
 	})
 	$(document).on('click',"#attendance_out_btn",function(){
 		var employee_id = $(".employee_id_val").val();
+		var attendance_id = $("#attendance-id").val();
 		var attendance_out_check = $("#attendance-out-check").prop("checked")
 		
-		if(employee_id > 0 && attendance_out_check){
-			attendance_in_out(employee_id,"Out")
+		if(employee_id > 0 && attendance_out_check && attendance_id > 0){
+			attendance_in_out(employee_id,"Out",attendance_id)
 		}else{
 			toaster("warning","Please select option!");
 		}
@@ -103,7 +103,7 @@ $(document).ready(function(){
 	
 })
 
-function attendance_in_out(employee_id,type){
+function attendance_in_out(employee_id = '',type = '',attendance_id = ''){
 
 	Swal.fire({
 	  title: 'Enter Pin',
@@ -114,7 +114,7 @@ function attendance_in_out(employee_id,type){
 	    return new Promise((resolve) => {
 	      if (value == attendance_pin) {
 	        loader()
-			var formData = {"employee_id":employee_id,type:type,prefix:prefix}
+			var formData = {"employee_id":employee_id,type:type,prefix:prefix,attendance_id:attendance_id}
 			$.ajax({
 			type: "POST",
 			url: "user/attendance_in_out_action",

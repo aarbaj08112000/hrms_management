@@ -26,7 +26,7 @@ class Leave extends MY_controller
             "list"
         );
         $data_val['leave_type'] = [["id"=>"SickLeave","val"=>"Sick Leave"],["id"=>"PaidLeave","val"=>"Paid Leave"],["id"=>"CasualLeave","val"=>"Casual Leave"]];
-        // pr($data_val,1);
+        $data_val['selected_month'] =(int) date('m');
         $this->smarty->view("employee_leave.tpl", $data_val);
     }
     public function leave_list_filter_data()
@@ -105,6 +105,8 @@ class Leave extends MY_controller
         $januaryFirst = date("$currentYear-01-01"); // Format January 1st of the current year
         $startDate = new DateTime($januaryFirst);
         $currentDate = new DateTime();
+        $lastDateOfYear = date("$currentYear-12-31");
+        $currentDate = new DateTime($lastDateOfYear);
         $months = [];
         $dateInterval = new DateInterval("P1M");
         $dateRange = new DatePeriod($startDate, $dateInterval, $currentDate);
@@ -346,6 +348,7 @@ class Leave extends MY_controller
     }
     public function leave_management()
     {
+        $this->require_role('admin_roles');
         $column[] = [
             "data" => "image",
             "title" => "Image",
@@ -533,6 +536,7 @@ class Leave extends MY_controller
     }
     public function update_leave_status()
     {
+        $this->require_role('admin_roles');
         $post_data = $this->input->post();
         $id = $_SESSION["employee_id"];
         $updated_date = date("Y-m-d H:i:s");
@@ -581,6 +585,7 @@ class Leave extends MY_controller
     }
       public function leave_allocation()
       {
+        $this->require_role('admin_roles');
         $data["department"] = $this->leave_model->get_department();
         $data['designation_arr'] = [];
         if(count($data["department"]) > 0){
@@ -680,6 +685,7 @@ class Leave extends MY_controller
 
       public function delete_leave_allocation()
       {
+        $this->require_role('admin_roles');
         $id = $this->input->post("id");
 
         $result = $this->leave_model->delete_leave_allocation($id);
@@ -848,6 +854,7 @@ class Leave extends MY_controller
       }
 
       public function combo_off_list(){
+        $this->require_role('admin_roles');
         $column[] = [
             "data" => "image",
             "title" => "Image",
@@ -1009,6 +1016,7 @@ class Leave extends MY_controller
     }
 
     public function update_combo_off_status(){
+        $this->require_role('admin_roles');
         $post_data = $this->input->post();
         $message = "some thing went wrong";
         $success = 0;

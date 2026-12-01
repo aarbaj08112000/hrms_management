@@ -19,6 +19,7 @@ class Salary extends MY_controller
     }
     public function index()
     {
+        $this->require_role('admin_roles');
         $current_year = date("Y");
         $start_year = 2020;
         $year_arr = [];
@@ -43,6 +44,7 @@ class Salary extends MY_controller
     }
     public function add_action()
     {
+        $this->require_role('admin_roles');
         $current_year = date("Y");
         $start_year = 2020;
         $year_arr = [];
@@ -72,6 +74,7 @@ class Salary extends MY_controller
 
     public function salary_component_action()
     {
+        $this->require_role('admin_roles');
         $post = $this->input->post();
         // pr($post,1);
         $user_id = $this->session->userdata("employee_id");
@@ -140,6 +143,7 @@ class Salary extends MY_controller
     }
     public function salary_strucuture()
     {
+        $this->require_role('admin_roles');
         $data["company_details"] = $this->salary_model->get_companies();
         $data["selected_company"] = getCompanyId();
         $data["departments"] = [];
@@ -170,6 +174,7 @@ class Salary extends MY_controller
     }
     public function salary_strucuture_action()
     {
+        $this->require_role('admin_roles');
         $get_data = $this->input->get();
         $data = [];
         $data['mode'] = "Add";
@@ -273,6 +278,7 @@ class Salary extends MY_controller
     }
     public function salary_structure_action()
     {
+        $this->require_role('admin_roles');
         $post_data = $this->input->post();
         // pr($post_data,1);
         $message = "Some thing went wrong..!";
@@ -359,6 +365,7 @@ class Salary extends MY_controller
     /* employee extend salary structure */
     public function employee_salary_strucuture()
     {
+        $this->require_role('admin_roles');
         $get_data = $this->input->get();
         $data = [];
         $current_year = date("Y");
@@ -411,6 +418,7 @@ class Salary extends MY_controller
     }
     public function employee_salary_strucuture_action()
     {
+        $this->require_role('admin_roles');
         $get_data = $this->input->get();
         $get_employee_details = $this->salary_model->get_employee_details($get_data['id']);
         $data["employee_details"] = $get_employee_details;
@@ -429,6 +437,7 @@ class Salary extends MY_controller
 
     public function employee_salary_strucuture_update_action()
     {
+        $this->require_role('admin_roles');
         $get_data = $this->input->get();
         $data = [];
         $designation_salary_structure = $this->salary_model->get_employee_salary_structure_data($get_data['id']);
@@ -447,6 +456,7 @@ class Salary extends MY_controller
 
     public function employee_salary_structure_action()
     {
+        $this->require_role('admin_roles');
         $post_data = $this->input->post();
         // pr($post_data,1);
         $user_id = $this->session->userdata("employee_id");
@@ -516,11 +526,11 @@ class Salary extends MY_controller
 
     public function generate_pdf($data = [])
     {
+        
         // $directory_path = FCPATH . "public/uploads/salary_pdfs/".$data['employee_id'] .'/'. $data['year'].'/'.$data['month'];
         // $file_path = $directory_path . '/salary_pdf.pdf';
         $base_directory = FCPATH . "public/uploads/salary_slip";
         $employee_path = $base_directory . '/' . $data['employee_id'];
-
         if (!is_dir($employee_path)) {
             mkdir($employee_path, 0777);
         }
@@ -537,8 +547,15 @@ class Salary extends MY_controller
         $employee_directory = $base_directory . $data['employee_id'] . '/';
         $year_month_directory = $employee_directory . $data['year'] . '/' . $data['month'] . '/';
         $file_path = $year_month_directory . 'salary_pdf.pdf';
-        $htm_str = $this->smarty->fetch("salary_slip.tpl", $data);
-        // pr($htm_str);
+
+        $tpl_name = "salary_slip.tpl";
+
+        /* add for template second (only enable in salary_slip_two_block tpl*/
+        $total_payable_salary = (float) removeNumberFormate($data['total_net_amount']);
+        $data['total_net_amount_in_word'] = amountWordConvertor($total_payable_salary);
+        // pr($data);
+        $htm_str = $this->smarty->fetch($tpl_name, $data); //salary_slip.tpl
+        // pr($htm_str,1)  ;
         $pdf = new TCPDF('P', 'mm', 'A4', true, 'UTF-8', false);
 
         $pdf->SetMargins(0, 7, 7, 0);
@@ -552,7 +569,7 @@ class Salary extends MY_controller
         $pdf->writeHTML($htm_str, true, false, true, false, '');
         $file_path = $month_path . '/salary_slip.pdf';
         $output = $pdf->Output($file_path, 'F');
-        $download_url = $this->config->item('base_url') ."public/uploads/salary_slip/". $data['employee_id'] . '/' . $data['year'] . '/' . $data['month'] . '/' .'salary_slip.pdf';
+        $download_url = $this->config->item('base_url') . "salary/download_payslip/" . (int) $data['employee_id'] . '/' . rawurlencode((string) $data['year']) . '/' . rawurlencode((string) $data['month']);
         $return_arr['url'] = $download_url;
         return  $return_arr;
 
@@ -611,7 +628,8 @@ class Salary extends MY_controller
         
         if (is_valid_array($employee_data)) {
             foreach ($employee_data as $key => $val) {
-                
+                /* employee logo add */
+                $val['company_logo'] = base_url()."public/img/uploads/company_logo/".$val['company_logo'];
                 $income_arr = $deduction_arr = [];
                 $over_time_amount_min_wise = $total_income = $total_deduction = $over_time_min = $leaves_days = $absent_days_count = 0;
                 $over_time_allowed = $val['over_time_allow'];
@@ -691,10 +709,36 @@ class Salary extends MY_controller
                     }
                 }
 
-                $new_amount = $total_income - $total_deduction;
+                $new_amount = $total_income;
                 $per_day = $new_amount / $working_days_data['days_in_month'];
-                $net_amount_with_absent = $new_amount - ($absent_days_count * $per_day) +$over_time_amount_min_wise;
+                $net_amount_with_absent = $new_amount - ($absent_days_count * $per_day) + $over_time_amount_min_wise;
+                $net_amount_with_absent -= $total_deduction;
                 $pdf_data['employee_data'] = $val;
+                // get apsent day wise component value
+
+                $total_income = 0;
+                foreach ($income_arr as $income_key => $income_val) {
+                    $component_value = $income_val['component_value'];
+                    $income_arr[$income_key]['display_component_value'] = $component_value;
+                    $per_day = $component_value / $working_days_data['days_in_month'];
+                    $income_amount_with_absent = $component_value - ($absent_days_count * $per_day);
+                    $income_arr[$income_key]['component_value'] = $income_amount_with_absent;
+                    $total_income += $income_amount_with_absent;
+                }
+                // added extra allowance componnt
+                if($over_time_amount_min_wise > 0){
+                    $count_income_arr = count($income_arr);
+                    $income_arr[$count_income_arr]['component_name'] = "Overtime Allowance";
+                    $income_arr[$count_income_arr]['year'] = $income_arr[0]['year'];
+                    $income_arr[$count_income_arr]['component_value'] = $over_time_amount_min_wise;
+                    $income_arr[$count_income_arr]['component_type'] = "Income";
+                    $income_arr[$count_income_arr]['description'] = "Overtime Allowance";
+                    $income_arr[$count_income_arr]['recevable_amount'] = $income_arr[0]['recevable_amount'];
+                    $income_arr[$count_income_arr]['total_income'] = $over_time_amount_min_wise;
+                    $income_arr[$count_income_arr]['total_deduction'] = 0;
+                    $total_income += $over_time_amount_min_wise;
+                }
+
                 $pdf_data['income_arr'] = $income_arr;
                 $pdf_data['deduction_arr'] = $deduction_arr;
                 $pdf_data['total_income'] = $total_income;
@@ -949,8 +993,45 @@ class Salary extends MY_controller
 
  public function getpdfUrl(){
     $post_data = $this->input->get_post(null,true);
-    $pdf_url = $this->employeeSalaryCalculation('',$post_data['id']);
+    $requested_id = isset($post_data['id']) ? (int) $post_data['id'] : 0;
+    $session_id = (int) $this->session->userdata('employee_id');
+    if (!$this->has_role('admin_roles') && $requested_id !== $session_id) {
+        $this->output
+            ->set_status_header(403)
+            ->set_content_type('application/json')
+            ->set_output(json_encode(['success' => 0, 'message' => 'Forbidden']));
+        return;
+    }
+    $last_date = date("Y-m-t", strtotime($post_data["salary_month_year"]));
+    $pdf_url = $this->employeeSalaryCalculation($last_date, $requested_id);
     echo json_encode($pdf_url);
+ }
+
+ public function download_payslip($employee_id = 0, $year = '', $month = '')
+ {
+    $employee_id = (int) $employee_id;
+    $session_id = (int) $this->session->userdata('employee_id');
+    if (!$this->has_role('admin_roles') && $employee_id !== $session_id) {
+        show_error('Forbidden: you do not have permission to access this payslip.', 403);
+        return;
+    }
+
+    if ($employee_id <= 0 || !preg_match('/^\d{4}$/', (string) $year) || !preg_match('/^[A-Za-z0-9_-]+$/', (string) $month)) {
+        show_404();
+        return;
+    }
+
+    $file_path = FCPATH . "public/uploads/salary_slip/" . $employee_id . "/" . $year . "/" . $month . "/salary_slip.pdf";
+    if (!is_file($file_path)) {
+        show_404();
+        return;
+    }
+
+    header('Content-Type: application/pdf');
+    header('Content-Disposition: inline; filename="salary_slip_' . $employee_id . '_' . $month . '_' . $year . '.pdf"');
+    header('Content-Length: ' . filesize($file_path));
+    readfile($file_path);
+    exit;
  }
 
 }

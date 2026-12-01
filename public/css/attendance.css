@@ -87,6 +87,8 @@
     left: 18px;
     border-radius: 11px !important;
     height: 76% !important;
+    border: 1px solid #eaeaff;
+    box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
 }   
 
 .attendance-in-out-block  .employee-name {
@@ -136,6 +138,9 @@ color: #5D87FF;
     opacity: .8;
     background: #e3dfdf;
 }
+.tab-show-logo {
+        display: none ;
+}
 @media (max-width: 1000px){
     .image-block{
         display: none !important;
@@ -147,6 +152,7 @@ color: #5D87FF;
 }
 
 @media (max-width: 1400px){
+    
      .main-block {
         width: 100% ;
     }
@@ -210,6 +216,9 @@ color: #5D87FF;
         left: 18px;
         border-radius: 11px !important;
         height: 60%;
+    }
+    .attendance-in-block .attendance-lable {
+            width: 89% !important;
     }
 
     

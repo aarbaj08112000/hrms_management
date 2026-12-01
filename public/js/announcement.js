@@ -34,7 +34,8 @@ $(document).ready(function() {
   });
 
   $(".submit-announcement").click(function() {
-    var content = $(".main-middle-container iframe").contents().find("html").html()
+    // var content = $(".main-middle-container iframe").contents().find("html").html()
+    var content = tinymce.activeEditor.getContent();;
     var  announcement_date =$("#announcement_date").val();
     var  title = $("#title").val();
     if (title == "") {

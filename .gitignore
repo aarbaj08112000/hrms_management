@@ -1,0 +1,32 @@
+# Local IDE & Editor History
+.history/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment & Local Credentials
+.env
+.env.*
+credential.txt
+
+# CodeIgniter Local Configs (contain DB/SMTP/Encryption secrets)
+application/config/database.php
+application/config/config.php
+
+# Logs, Cache & Compiled Smarty Templates
+application/logs/*
+!application/logs/index.html
+application/cache/*
+!application/cache/index.html
+application/views/templates_c/*
+!application/views/templates_c/index.html
+
+# Generated Payslip PDFs (keep .htaccess protection)
+public/uploads/salary_slip/*
+!public/uploads/salary_slip/.htaccess

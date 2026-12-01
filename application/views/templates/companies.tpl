@@ -146,7 +146,7 @@
                     </div>
             </div>
                
-            {{if in_array($role,['arom'])}}
+            {{if in_array($role,['super_admin'])}}
 			<div class="timesheet-summary">
 				<div class="timesheet-summary-lst">
 					<a href="add-company.html"><button type="button" class="btn btn-primary add-designation add-leave add-action">
@@ -174,7 +174,7 @@
 							<th scope="col">Email</th>
 							<th scope="col">Date of Founding</th>
 							<th scope="col">GST Number</th>
-							 {{if in_array($role,['arom'])}}
+							 {{if in_array($role,['super_admin'])}}
 							<th scope="col">Action</th>
 							{{/if}}
 							
@@ -189,7 +189,7 @@
 							<td>{$val['company_email']}</td>
 							<td>{$val['date_founded']}</td> 
 							<td>{$val['gst_number']}</td> 
-							{{if in_array($role,['arom'])}}
+							{{if in_array($role,['super_admin'])}}
 							<td><a href = "update-company.html?id={$val['company_id']}"><i class="la-edit ti ti-edit"></a></i></td>
 							{{/if}}
 			  			</tr>

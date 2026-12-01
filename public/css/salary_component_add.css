@@ -109,25 +109,27 @@
 	    text-align: unset ;
 }
 
-.target_rt {
-	    float: right;
-               width: 31%;
-    padding: 10px;
-}
-.target_rt a{
-float: right;
-}
-.target_rt .drop-down-div{
 
-        width: 73%;
-    margin-top: 2px;
-}
 .chosen-container a.chosen-single{
     width: 100%;
 }
-.drop-down-box {
-        float: left;
-    width: 47%;
-    margin-left: 4px;
-        margin-top: 2px;
+.button-action-box .company-box {
+        width: 23%;
+        padding: 0px 10px 0px 10px;
+}
+.action-box {
+   
+     padding: 10px;
+}
+.button-action-box{
+    padding: 10px;
+}
+.button-action-box .chosen-container.chosen-container-single {
+    height: 44px !important;
+}
+.button-action-box .chosen-container.chosen-container-single a {
+    height: 44px !important;
+}
+.chosen-container.chosen-container-single a{
+        line-height: 34px !important;
 }

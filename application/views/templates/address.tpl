@@ -19,18 +19,18 @@
     <div class="row mb-3">
         <div class="col">
             <label for="bank_name" class="form-label">Bank Name <span class="star_required">*</span></label>
-            <input type="text" class="form-control" id="bank_name_{{$index}}" name="bank_name[{$index}]" placeholder="Please enter Bank Name">
+            <input type="text" class="form-control" id="bank_name_{{$index}}" name="bank_name[{$index}]" placeholder="Enter Bank Name">
         </div>
         <div class="col">
-            <label for="bank_address" class="form-label">Bank Address <span class="star_required">*</span></label>
-            <input type="text" class="form-control" id="bank_address_{{$index}}" name="bank_address[{$index}]" placeholder="Please enter Bank Address">
+            <label for="bank_address" class="form-label">Branch Name <span class="star_required">*</span></label>
+            <input type="text" class="form-control" id="bank_address_{{$index}}" name="bank_address[{$index}]" placeholder="Enter Branch Name">
             
         </div>
     </div>
     <div class="row mb-3">
         <div class="col">
             <label for="ifsc_code" class="form-label">IFSC Code<span class="star_required">*</span></label>
-            <input type="text" class="form-control" id="ifsc_code_{{$index}}" name="ifsc_code[{$index}]" placeholder="Please enter IFSC code">
+            <input type="text" class="form-control" id="ifsc_code_{{$index}}" name="ifsc_code[{$index}]" placeholder="Enter IFSC code">
         </div>
         <div class="col">
             <label for="acc_type" class="form-label">Account Type <span class="star_required">*</span></label>
@@ -47,11 +47,11 @@
     <div class="row mb-3">
         <div class="col">
             <label for="acc_numner" class="form-label">Account Number <span class="star_required">*</span></label>
-            <input type="text" class="form-control" id="acc_numner_{{$index}}" name="acc_numner[{$index}]" placeholder="Please enter Account number">
+            <input type="text" class="form-control" id="acc_numner_{{$index}}" name="acc_numner[{$index}]" placeholder="Enter Account Number">
         </div>
         <div class="col">
             <label for="acc_holder" class="form-label">Account Holder Name <span class="star_required">*</span></label>
-            <input type="text" class="form-control" id="acc_holder_{{$index}}" name="acc_holder[{$index}]" placeholder="Pan Number">
+            <input type="text" class="form-control" id="acc_holder_{{$index}}" name="acc_holder[{$index}]" placeholder="Enter Account Holder Name">
 
         </div>
     </div>
@@ -79,18 +79,18 @@
     <div class="row mb-3">
         <div class="col">
             <label for="bank_name" class="form-label">Bank Name <span class="star_required">*</span></label>
-            <input type="text" class="form-control" id="bank_name_{{$index}}" name="bank_name[{$index}]" placeholder="Please enter Bank Name" value="{$item_val['bank_name']}">
+            <input type="text" class="form-control" id="bank_name_{{$index}}" name="bank_name[{$index}]" placeholder="Enter Bank Name" value="{$item_val['bank_name']}">
         </div>
         <div class="col">
-            <label for="bank_address" class="form-label">Bank Address  <span class="star_required">*</span></label>
-            <input type="text" class="form-control" id="bank_address_{{$index}}" name="bank_address[{$index}]" placeholder="Please enter Bank Address" value="{$item_val['branch_address']}">
+            <label for="bank_address" class="form-label">Branch Name  <span class="star_required">*</span></label>
+            <input type="text" class="form-control" id="bank_address_{{$index}}" name="bank_address[{$index}]" placeholder="Enter Branch Name" value="{$item_val['branch_address']}">
             
         </div>
     </div>
     <div class="row mb-3">
         <div class="col">
             <label for="ifsc_code" class="form-label">IFSC Code<span class="star_required">*</span></label>
-            <input type="text" class="form-control" id="ifsc_code_{{$index}}" name="ifsc_code[{$index}]" placeholder="Please enter IFSC code" value="{$item_val['ifsc_code']}">
+            <input type="text" class="form-control" id="ifsc_code_{{$index}}" name="ifsc_code[{$index}]" placeholder="Enter IFSC code" value="{$item_val['ifsc_code']}">
         </div>
         <div class="col">
             <label for="acc_type" class="form-label">Account Type <span class="star_required">*</span></label>
@@ -107,11 +107,11 @@
     <div class="row mb-3">
         <div class="col">
             <label for="acc_numner" class="form-label">Account Number <span class="star_required">*</span></label>
-            <input type="text" class="form-control" id="acc_numner_{{$index}}" name="acc_numner[{$index}]" placeholder="Please enter Account number" value="{$item_val['account_no']}">
+            <input type="text" class="form-control" id="acc_numner_{{$index}}" name="acc_numner[{$index}]" placeholder="Enter Account Number" value="{$item_val['account_no']}">
         </div>
         <div class="col">
             <label for="acc_holder" class="form-label">Account Holder Name <span class="star_required">*</span></label>
-            <input type="text" class="form-control" id="acc_holder_{{$index}}" name="acc_holder[{$index}]" placeholder="Pan Number" value="{$item_val['account_holder_name']}">
+            <input type="text" class="form-control" id="acc_holder_{{$index}}" name="acc_holder[{$index}]" placeholder="Enter Account Holder Name" value="{$item_val['account_holder_name']}">
 
         </div>
     </div>

@@ -340,11 +340,11 @@ table tr table td {
          border: 0px !important;
     border-bottom: 1px solid rgba(0,0,0,0.1)!important;
     box-shadow: none !important;
-    padding: 12px !important;
+   
 
 }
 table tr table td div{
-	font-size: 16px !important;
+	font-size: 16px ;
 }
 table tr td {
     padding: 0px !important;

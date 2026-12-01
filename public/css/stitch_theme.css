@@ -1,0 +1,363 @@
+/* Stitch Design Theme Overrides */
+body,
+.page-wrapper,
+.body-wrapper {
+  background-color: #f4f6fc !important;
+}
+
+/* Top Header */
+.app-header {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+}
+
+.hrms-header-brand-wrap {
+  padding-right: 16px;
+  margin-right: 8px;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+}
+
+.hrms-brand-lockup {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.hrms-brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+  padding: 0px 0px !important;
+}
+
+.app-header .navbar.navbar-expand-lg .logo-img img {
+  padding: 0px 0px !important;
+}
+
+.hrms-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.hrms-company-name {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #334155;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hrms-app-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.left-sidebar .hrms-company-name {
+  max-width: 195px;
+}
+
+/* Left Sidebar */
+.left-sidebar {
+  width: 300px !important;
+  background-color: #ffffff !important;
+  border-right: 1px solid #e5e7eb !important;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.08) !important;
+  z-index: 1050 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+#main-wrapper:not(.show-sidebar) .left-sidebar {
+  left: -305px !important;
+}
+
+#main-wrapper.show-sidebar .left-sidebar {
+  left: 0 !important;
+}
+
+.left-sidebar > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.left-sidebar .brand-logo {
+  border-bottom: 1px solid #eef0f6;
+  padding: 12px 18px !important;
+  flex-shrink: 0;
+}
+
+.left-sidebar .sidebar-nav,
+.left-sidebar .scroll-sidebar {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 0 0 12px 0 !important;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.left-sidebar .scroll-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.left-sidebar .scroll-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.left-sidebar .scroll-sidebar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.left-sidebar .nav-small-cap {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5562ea !important;
+  background-color: #f3f4ff !important;
+  border-radius: 8px !important;
+  padding: 6px 12px !important;
+  margin: 8px 12px 4px 12px !important;
+  border: 0 !important;
+  cursor: pointer;
+  user-select: none;
+}
+
+.left-sidebar .nav-small-cap:first-child {
+  border-top: 0;
+}
+
+.left-sidebar .nav-small-cap .nav-small-cap-icon {
+  display: none !important;
+}
+
+.left-sidebar .nav-small-cap::after {
+  content: "\ea5f";
+  font-family: "tabler-icons" !important;
+  font-size: 13px;
+  color: #94a3b8;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  box-shadow: none !important;
+  transition: transform 0.2s ease;
+}
+
+.left-sidebar .nav-small-cap.collapsed::after {
+  transform: rotate(-90deg);
+}
+
+#sidebarnav .nav-small-cap.collapsed + .sub-menu {
+  display: none !important;
+}
+
+.left-sidebar .sidebar-item .sidebar-link {
+  border-radius: 8px !important;
+  margin: 2px 12px !important;
+  padding: 9px 12px !important;
+  font-size: 13.5px !important;
+  font-weight: 500;
+  color: #1e293b !important;
+  transition: all 0.15s ease;
+}
+
+.left-sidebar .sidebar-item .sidebar-link:hover {
+  background-color: #eef2ff !important;
+  color: #4f46e5 !important;
+}
+
+.left-sidebar .sidebar-item .sidebar-link.active,
+.left-sidebar .sidebar-item.selected > .sidebar-link {
+  background: #5b67e6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(91, 103, 230, 0.25) !important;
+}
+
+.left-sidebar .sidebar-item .sidebar-link.active i,
+.left-sidebar .sidebar-item.selected > .sidebar-link i {
+  color: #ffffff !important;
+}
+
+/* Sidebar Bottom User Profile Card */
+.sidebar-user-footer {
+  border-top: 1px solid #eef0f6;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.sidebar-user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+}
+
+.sidebar-user-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.sidebar-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user-role {
+  font-size: 11.5px;
+  color: #64748b;
+  text-transform: capitalize;
+}
+
+/* Compact Breadcrumb + Sub-header & Action Buttons */
+.sub-header.att-sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px !important;
+  padding-bottom: 14px !important;
+}
+
+.stitch-compact-bc {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #64748b;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.stitch-compact-bc a {
+  color: #64748b;
+  text-decoration: none;
+}
+
+.stitch-compact-bc a:hover {
+  color: #5b67e6;
+}
+
+.stitch-compact-bc .bc-sep {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.stitch-compact-bc .bc-current {
+  color: #5b67e6;
+  font-weight: 600;
+}
+
+.timesheet-summary.icon-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timesheet-summary .top-btn-row,
+.timesheet-summary .dt-buttons .dt-button {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  color: #334155 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  transition: all 0.15s ease;
+}
+
+.timesheet-summary .top-btn-row:hover,
+.timesheet-summary .dt-buttons .dt-button:hover {
+  background: #eef2ff !important;
+  border-color: #c7d2fe !important;
+  color: #4f46e5 !important;
+}
+
+.timesheet-summary .btn-primary.add-action,
+.sub-header .btn-primary.add-action {
+  background: #5b67e6 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(91, 103, 230, 0.22) !important;
+}
+
+.timesheet-summary .btn-primary.add-action:hover,
+.sub-header .btn-primary.add-action:hover {
+  opacity: 0.94;
+}
+
+/* Employee Grid View Cards */
+.grid-block .card {
+  border-radius: 12px !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+  background: #ffffff !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.grid-block .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+}
+
+.grid-block .grid-types .request_type strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.grid-block .other-actions-list-btn .btn {
+  border-radius: 8px !important;
+  border: 1px solid #c7d2fe !important;
+  color: #4f46e5 !important;
+  background: #f8faff !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  padding: 4px 12px !important;
+}
+

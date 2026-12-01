@@ -21,15 +21,13 @@ class User extends MY_controller
     public function login()
     {
         // pr($this->input->cookie("remember_me_user"),1);
-        $remember_data = ["user_name" => "", "password" => ""];
+        $remember_data = ["user_name" => "", "password" => "", "remember_data" => "No"];
         if (array_key_exists("remember_me_user", $this->input->cookie())) {
-            $data = $this->input->cookie("remember_me_user");
-            $remember_data["remember_data"] = "No";
+            $data = $this->input->cookie("remember_me_user", true);
             if ($data != "") {
-                $data = (array) json_decode($data);
-                $remember_data["user_name"] = $data["user_name"];
-                $remember_data["password"] = $data["password"];
-                $remember_data["remember_data"] = "Yes";
+                $data = (array) json_decode($data, true);
+                $remember_data["user_name"] = $data["user_name"] ?? "";
+                $remember_data["remember_data"] = !empty($remember_data["user_name"]) ? "Yes" : "No";
             }
         }
 
@@ -38,8 +36,8 @@ class User extends MY_controller
 
     public function login_action()
     {
-        $email = $this->input->post("username");
-        $password = md5($this->input->post("password"));
+        $email = trim($this->input->post("username"));
+        $password = (string) $this->input->post("password");
         /* get login attempt */
         $user_login_attempt = $this->user_model->check_login_attempt($email);
         /* get login attempt */
@@ -72,7 +70,7 @@ class User extends MY_controller
                             }
                             $company_config  = $this->user_model->get_company_config($user['company_id']);
                             $company_config = array_column($company_config, "value","name");
-                            // pr($company_config['company_prifix'],1);
+                            // pr($company_config,1);
                             $this->config->set_item('company_prefix',$company_config['company_prefix']);
                         }
                         $this->session->set_userdata($user);
@@ -83,15 +81,15 @@ class User extends MY_controller
                         ) {
                             $user_data = [
                                 "user_name" => $email,
-                                "password" => $this->input->post("password"),
                             ];
-                            $this->input->set_cookie(
-                                "remember_me_user",
-                                json_encode($user_data),
-                                time() - 3600
-                            );
+                            $this->input->set_cookie([
+                                "name"     => "remember_me_user",
+                                "value"    => json_encode($user_data),
+                                "expire"   => 86400 * 30,
+                                "httponly" => true,
+                                "samesite" => "Lax",
+                            ]);
                         } else {
-
                             $this->input->set_cookie("remember_me_user", "");
                         }
 
@@ -189,7 +187,7 @@ class User extends MY_controller
     }
     public function verify_user()
     {
-        $email = $this->input->post("username");
+        $email = trim($this->input->post("username"));
         $user = $this->user_model->check_user_email($email);
         $success = 0;
         if ($user["employee_id"] > 0 && $user["sys_record_delete"] != 1) {
@@ -206,7 +204,9 @@ class User extends MY_controller
             );
             if ($affected_row > 0) {
                 $success = 1;
-                $return_arr["email_send_message"] = $this->email_sender($data);
+                $email_notification = $this->user_model->get_compnay_email_notification($user['company_id']);
+                $email_notification = $email_notification =='Yes' ? true :false;
+                $return_arr["email_send_message"] = $this->email_sender($data,$email_notification);
             } else {
                 $message = "Error!";
             }
@@ -229,7 +229,7 @@ class User extends MY_controller
         $user = $this->user_model->verify_employee_otp($email, $otp);
         $success = 0;
         if ($user["employee_id"] > 0) {
-            $password = md5($password);
+            $password = password_hash($password, PASSWORD_DEFAULT);
             $affected_row = $this->user_model->update_employee_password(
                 $user["employee_id"],
                 $password
@@ -325,7 +325,7 @@ class User extends MY_controller
         $data["templete"] = "email_template.tpl";
         $data["type"] = "sign_up_success";
         $data["type"] = "activate_account";
-        $this->email_sender($data);
+        pr($this->email_sender($data));
     }
 
     public function get_child($cat_data, $parent_id)
@@ -423,11 +423,15 @@ class User extends MY_controller
             }
         }
 
-
         $post_data  = $this->input->post();
         if ($upload_error == 0 && $post_data['mode'] == "Add") {
             $last_employee_code = $this->user_model->get_last_employee_code($post_data['company']);
             $company_prifix = $this->user_model->get_compnay_prefix($post_data['company']);
+            if($this->session->userdata('role') == 'super_admin'){
+                $attendance_pin = $this->user_model->get_compnay_attendance_pin($post_data['company']);
+            }else{
+                $attendance_pin = $this->config->item("attendance_pin");
+            }
             // pr($post_data['company'],1);
             $employee_code =
                 $company_prifix .
@@ -439,7 +443,7 @@ class User extends MY_controller
                 "last_name" => $post_data["last_name"],
                 "employee_code" => $employee_code,
                 "role" => $post_data["employement_type"],
-                "email" => $post_data["email"],
+                "email" => trim($post_data["email"]),
                 "phone_code" => $post_data["phone_code"],
                 "mobile_number" => $post_data["mobile_number"],
                 "secondary_mobile_code" => $post_data["secondary_number_code"],
@@ -461,13 +465,13 @@ class User extends MY_controller
                     date_create($post_data["employement_date"]),
                     "Y-m-d"
                 ),
-                "password" => md5($post_data["password"]),
+                "password" => password_hash($post_data["password"], PASSWORD_DEFAULT),
                 "profile_image" => $upload_data["file_name"],
                 "reporting_manager" => $post_data["manager"],
                 "employee_week_off" => $post_data["week_off"],
                 "work_mobile_code" => $post_data["work_mobile_number_code"],
                 "work_mobile_number" => $post_data["work_mobile_number"],
-                "work_email" => $post_data["work_email"],
+                "work_email" => trim($post_data["work_email"]),
                 "over_time_allow" => $post_data["overtime_allow"],
                 "overtime_rate_per_hour"=>removeNumberFormate($post_data['overtime_rate_per_hour']),
                 "education_degree" => $post_data["degree_name"],
@@ -480,7 +484,7 @@ class User extends MY_controller
                 "uan_number" => $post_data["uan_number"],
                 "company_id" => $post_data['company'],
                 "status" => "Pending",
-                "attendance_pin"=>$this->config->item("attendance_pin"),
+                "attendance_pin"=> $attendance_pin,
                 "created_by" => $_SESSION['employee_id'],
                 "created_on" => date("Y-m-d H:i:s"),
             ];
@@ -618,6 +622,7 @@ class User extends MY_controller
         $employee_code = $this->input->post("employee_code");
         $type = $this->input->post("type");
         $company_prifix = $this->input->post("prefix");
+        $company_logo = $this->input->post("logo");
 
         $success = 0;
         $message = "Employee not exit with this code!";
@@ -643,6 +648,8 @@ class User extends MY_controller
                         $user["attendance_in_time"] = "";
                     }
                     $user["type"] = $type;
+                    $user['company_logo'] = $company_logo;
+                    $user["attendance_id"] = isset($user['attendance_id']) ? $user['attendance_id'] : '';
                     $html = $this->smarty->fetch(
                         "attendance_in_out_block.tpl",
                         $user
@@ -662,6 +669,7 @@ class User extends MY_controller
         $return_arr["message"] = $message;
         $return_arr["success"] = $success;
         $return_arr["html"] = $html;
+
         $return_arr["attendance_pin"] = $attendance_pin;
         echo json_encode($return_arr);
         exit();
@@ -671,7 +679,7 @@ class User extends MY_controller
         $type = $this->input->post("type");
         $employee_id = $this->input->post("employee_id");
         $success = 0;
-        $message = "error!";
+        $message = "Something went wrong!";
         if ($employee_id > 0) {
             $employee_details = $this->user_model->get_employee_details(
                 $employee_id
@@ -685,6 +693,7 @@ class User extends MY_controller
                 if (count($attendance_date) > 0) {
                     $date = date("Y-m-d H:i:s");
                     $insert_arr["attendance_in_time"] = $date;
+                    $insert_arr["type"] = "attendance_in";
                     $affected_row = $this->user_model->update_attendance(
                         $insert_arr,
                         $employee_id
@@ -725,6 +734,8 @@ class User extends MY_controller
             if ($type == "Out") {
                 $date = date("Y-m-d H:i:s");
                 $insert_arr["attendance_out_time"] = $date;
+                $insert_arr["attendance_id"] = $this->input->post('attendance_id');
+                $insert_arr["type"] = "attendance_out";
                 $affected_row = $this->user_model->update_attendance(
                     $insert_arr,
                     $employee_id
@@ -792,8 +803,20 @@ class User extends MY_controller
         $data["company_details"] = $this->user_model->get_companies();
         $data["role"] = $_SESSION['role'];
 
-        // pr($data,1);
-        $data['employement_type'] = [0 => ["id"=>"employee","val"=>"Employee"],1 => ["id"=>"manager","val"=>"Manager"],2 => ["id"=>"admin","val"=>"Admin"],3 => ["id"=>"arom","val"=>"AROM"]];
+        $this->load->model('role_model');
+        $active_roles = $this->role_model->get_roles(true);
+        $employement_type = [];
+        $current_role = strtolower((string) $this->session->userdata('role'));
+        foreach ($active_roles as $r) {
+            if ($r['role_code'] === 'super_admin' && $current_role !== 'super_admin') {
+                continue;
+            }
+            $employement_type[] = [
+                'id'  => $r['role_code'],
+                'val' => $r['role_name'],
+            ];
+        }
+        $data['employement_type'] = $employement_type;
 
         // pr($data,1);
         $this->smarty->view("employee_add_update.tpl",$data);
@@ -844,7 +867,7 @@ class User extends MY_controller
             if(count($return_arr) > 0){
                 $data['success'] = 1;
                 $data['message'] = "company data found successfully.";
-                $return_arr[0]['redirect_url'] = base_url().'attendance.html?prefix='.base64_encode($return_arr[0]['value']);
+                $return_arr[0]['redirect_url'] = base_url().'attendance.html?prefix='.base64_encode($return_arr[0]['value']).'&type=Tab';
                 $data['data'] = $return_arr[0];
             }else{
                 $data['success'] = 1;

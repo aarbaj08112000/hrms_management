@@ -256,7 +256,7 @@
 									<label for="shift_name" class="form-label">Shift Name</label>
 									<input type="text" class="form-control shift_name" id="shift_name" name="shift_name"  placeholder="Enter Shift Name">
 								</div>
-								<div class="mb-3 select-box-block select-box col-6" {if $user_data['role'] != 'arom'} style="display: none" {/if}>
+								<div class="mb-3 select-box-block select-box col-6" {if $user_data['role'] != 'super_admin'} style="display: none" {/if}>
                                     <label for="company_id" class="form-label">Company</label>
                                     <select class="form-select company_id" name="company_id" id="company_id">
                                         <option value="">Select Company</option>

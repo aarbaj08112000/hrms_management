@@ -147,7 +147,7 @@
 						</tr>
 					</thead>
 					<tbody id="leave_data_body" tabindex="5001" style="overflow: hidden; outline: none;">
-						{if count($designation) > 0}
+						
 						{foreach $designation as $designation_index => $designation_row}
 						<tr class="leave-request-row">
 							<!-- <td>{$designation_index + 1}</td> -->
@@ -159,17 +159,7 @@
 
 					</tr>
 					{/foreach}
-					{else}
-					<tr>
-						<td colspan="4">
-							<div class="mb-5 no-data-found-block">
-								<img alt="" src="{{$base_url}}public/assets/images/images/no_data_found_new.png" height="150" width="150" class="mt-5" />
-								<br />
-								<span class="mb-4 no-data-found-message">No designation data found!</span>
-							</div>
-						</td>
-					</tr>
-					{/if}
+					
 				</tbody>
 			</table>
 
@@ -201,7 +191,7 @@
 	                                    <p class="fs-5 mb-1 fw-bold attendance-lable">Department</p>
 	                                    <div class=" select-box">
 		                                    <select class="form-select form-control w-100" name="department" id="department">
-
+		                                    	<!-- <option value="" >Select Department</option> -->
 		                                    	{foreach from=$departmen item=department_val}
 		                                            <option value="{$department_val.department_id}" >{$department_val.departmen_name} [{$department_val.department_code}]</option>
 		                                        {/foreach}

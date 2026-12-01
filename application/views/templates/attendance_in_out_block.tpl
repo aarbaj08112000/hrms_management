@@ -1,10 +1,11 @@
 <a href="javascript:void(0)" class="tab-show-logo text-nowrap logo-img text-center  py-3 w-100 mb-4 " {if $type eq 'web'}style="display:none"{/if}>
-    <img src="{{$base_url}}public/assets/images/logos/dark-logo.svg" width="120" alt="">
+    <img src="{{$company_logo}}" width="120" alt="">
 </a>
 <div class="attendance-in-out-block mt-4">
 	<input type="hidden" class="employee_id_val" value="{{$employee_id_val}}">
+    <input type="hidden" id="attendance-id" value="{{$attendance_id}}">
     <div class="card mb-3">
-        <div class="row g-0">
+        <div class="row g-0 pb-3">
             <div class="col-md-3 col-4">
                 <img src="{{$base_url}}public/img/uploads/employee_profile/{{$profile_image}}" class="img-fluid rounded-start" ]/>
             </div>
@@ -56,7 +57,7 @@
             </div>
         </div>
     </div>
-    <div class="text-center mb-3 submit-block mt-5 {{if $attendance_out_time != '' && $attendance_in_time != ''}}hide {{/if}}">
+    <div class="text-center mb-3 submit-block mt-5 ">
         <button class="btn btn-outline-primary  pb-2 pt-2" onclick="window.location.reload()">Cancel</button>
     	{{if  $attendance_in_time == ''}}
         <button class="btn btn-outline-primary  pb-2 pt-2" id="attendance_in_btn">IN</button>

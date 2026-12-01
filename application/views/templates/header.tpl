@@ -59,6 +59,8 @@
     <link rel="stylesheet" href="public/css/plugin/swal_alert/animate.css" />
     <link rel="stylesheet" href="public/css/plugin/swal_alert/sweetalert2.css" />
   <!-- swal alert css -->
+  <link rel="stylesheet" href="public/css/side_drawer_modal.css" />
+  <link rel="stylesheet" href="public/css/stitch_theme.css?v=16" />
 
   <!-- jquey -->
     <script src="public/assets/js/plugins/jquer_file.js"></script>
@@ -113,362 +115,58 @@
 
       <div>
         <div class="brand-logo d-flex align-items-center justify-content-between">
-          <a href="./home.html" class="text-nowrap logo-img">
-            <img src="{{$user_data['comapany_logo']}}" width="120" height="90" alt="" />
+          <a href="./home.html" class="text-nowrap logo-img hrms-brand-lockup">
+            <img src="{{$user_data['comapany_logo']}}" class="hrms-brand-logo" alt="Logo" onerror="this.src='public/assets/images/logos/dark-logo.svg'" />
+            <span class="hrms-brand-text">
+              {{if !empty($user_data['company_name'])}}
+              <span class="hrms-company-name">{{$user_data['company_name']}}</span>
+              {{/if}}
+              <span class="hrms-app-title">HRMS</span>
+            </span>
           </a>
           <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
             <i class="ti ti-x fs-8"></i>
           </div>
         </div>
         <!-- Sidebar navigation-->
-        <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
+        <nav class="sidebar-nav scroll-sidebar">
           <ul id="sidebarnav">
-            <li class="nav-small-cap">
-              <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-              <span class="hide-menu">Home</span>
-            </li>
-            <div class="sub-menu">
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./home.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-layout-dashboard"></i>
-                </span>
-                <span class="hide-menu">Dashboard</span>
-              </a>
-            </li>
-          </div>
-             {{if in_array($role,['admin','arom'])}}
-            <li class="nav-small-cap">
-              <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-              <span class="hide-menu">Master</span>
-            </li>
-          
-           <div class="sub-menu">
-            
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./company.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-building-skyscraper"></i>
-
-                </span>
-                <span class="hide-menu">Companies</span>
-              </a>
-            </li>            <li class="sidebar-item">
-              <a class="sidebar-link" href="./department.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-user"></i>
-                </span>
-                <span class="hide-menu">Departmet</span>
-              </a>
-            </li>
-             <li class="sidebar-item">
-              <a class="sidebar-link" href="./designation.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-users-group"></i>
-                </span>
-                <span class="hide-menu">Designation</span>
-              </a>
-            </li>
-
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./bank-listing.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-building-bank"></i>
-                </span>
-                <span class="hide-menu">Bank</span>
-              </a>
-            </li>
-
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./shift-management.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-user-scan"></i>
-                </span>
-                <span class="hide-menu">Shift Master</span>
-              </a>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./employee-shift.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-users-plus"></i>
-                </span>
-                <span class="hide-menu">Shift Groups</span>
-              </a>
-            </li>
-
-          </div>
-          {{if in_array($role,['admin','arom'])}}
-          <div>
-            <li class="nav-small-cap">
-              <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-              <span class="hide-menu">Salary</span>
-            </li>
-            <div class="sub-menu">
-              <li class="sidebar-item">
-                <a class="sidebar-link" href="./salary-component.html" aria-expanded="false">
-                  <span>
-                    <i class="ti ti-layers-subtract"></i>
-
-                  </span>
-                  <span class="hide-menu">Salary component  </span>
-                </a>
+            {{if !empty($sidebar_menus)}}
+              {{foreach from=$sidebar_menus item=parent_menu}}
+              <li class="nav-small-cap">
+                <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
+                <span class="hide-menu">{{$parent_menu.menu_name}}</span>
               </li>
-              <li class="sidebar-item">
-                <a class="sidebar-link" href="./salary-structure.html" aria-expanded="false">
-                  <span>
-                    <i class="ti ti-license"></i>
-                  </span>
-                  <span class="hide-menu">Salary Structure</span>
-                </a>
-              </li>
-            </div>
-          </div>
-          {{/if}}
-
-
-
-            {{/if}}
-            <li class="nav-small-cap">
-              <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-              <span class="hide-menu">User</span>
-            </li>
-            <div class="sub-menu">
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./employee-details.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-user"></i>
-                </span>
-                <span class="hide-menu">Profile</span>
-              </a>
-            </li>
-            {{if in_array($role,['admin','arom'])}}
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./employee-list.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-user-circle"></i>
-                </span>
-                <span class="hide-menu">Employee Listing</span>
-              </a>
-            </li>
-
-            {{/if}}
-
-          </div>
-            <li class="nav-small-cap">
-              <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-              <span class="hide-menu">Leave</span>
-            </li>
-            <div class="sub-menu">
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./leave-list.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-plane-departure"></i>
-                </span>
-                <span class="hide-menu">Leave</span>
-              </a>
-            </li>
-            {{if in_array($role,['admin','arom'])}}
-               <li class="sidebar-item">
-              <a class="sidebar-link" href="./leave-management-list.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-calendar-user"></i>
-                </span>
-                <span class="hide-menu">Leave Management</span>
-              </a>
-            </li>
-            <li class="sidebar-item">
-           <a class="sidebar-link" href="./leave-allocation.html" aria-expanded="false">
-             <span>
-               <i class="ti ti-browser-plus"></i>
-             </span>
-             <span class="hide-menu">Leave Allocation</span>
-           </a>
-         </li>
-            {{/if}}
-           </div>
-
-           {{if $user_data['over_time_allow'] eq 'No' ||  in_array($role,['admin','arom'])}}
-            <li class="nav-small-cap">
-              <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-              <span class="hide-menu">Combo off</span>
-            </li>
-            <div class="sub-menu">
-              {{if in_array($role,['admin','arom'])}}
-              <li class="sidebar-item">
-                <a class="sidebar-link" href="./combo-off-request.html" aria-expanded="false">
-                  <span>
-                    <i class="ti ti-hourglass"></i>
-                  </span>
-                  <span class="hide-menu">Combo Off Request</span>
-                </a>
-              </li>
-              {{/if}}
-              {{if $user_data['over_time_allow'] eq 'No'}}
+              <div class="sub-menu">
+                {{foreach from=$parent_menu.children item=child_menu}}
+                {{if $child_menu.menu_key != "attendance_in_out" || (isset($config["attendance_pin"]) && $config["attendance_pin"] != "")}}
                 <li class="sidebar-item">
-                  <a class="sidebar-link" href="./combo-off.html" aria-expanded="false">
+                  {{if $child_menu.menu_key == "attendance_in_out"}}
+                  <a class="sidebar-link" href="{{$child_menu.menu_url}}?prefix={base64_encode($config['company_prefix'])}" aria-expanded="false">
+                  {{else}}
+                  <a class="sidebar-link" href="{{$child_menu.menu_url}}" aria-expanded="false">
+                  {{/if}}
                     <span>
-                      <i class="ti ti-hourglass-empty"></i>
+                      <i class="{{$child_menu.icon}}"></i>
                     </span>
-                    <span class="hide-menu">Combo Off</span>
+                    <span class="hide-menu">{{$child_menu.menu_name}}</span>
                   </a>
                 </li>
-              {{/if}}
-            </div>
+                {{/if}}
+                {{/foreach}}
+              </div>
+              {{/foreach}}
             {{/if}}
-
-
-
-            <li class="nav-small-cap">
-              <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-              <span class="hide-menu">Holiday</span>
-            </li>
-            <div class="sub-menu">
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./holiday.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-calendar-month"></i>
-                </span>
-                <span class="hide-menu">Holiday</span>
-              </a>
-            </li>
-            {{if in_array($role,['admin','arom'])}}
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./holiday-management.html" aria-expanded="false">
-                <span>
-                  <i class="ti  ti-calendar-cog"></i>
-                </span>
-                <span class="hide-menu">Holiday Management</span>
-              </a>
-            </li>
-            {{/if}}
-
-          </div>
-            <li class="nav-small-cap">
-              <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-              <span class="hide-menu">Attendance</span>
-            </li>
-            <div class="sub-menu">
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./attendance-sheet.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-calendar-event"></i>
-                </span>
-                <span class="hide-menu">Time Sheet</span>
-              </a>
-            </li>
-            {{if $config['company_prefix'] != ''}}
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./attendance.html?prefix={base64_encode($config['company_prefix'])}" aria-expanded="false">
-                <span>
-                  <i class="ti ti-calendar-time"></i>
-                </span>
-                <span class="hide-menu">Attendance In Out</span>
-              </a>
-            </li>
-            {/if}
-            {{if in_array($role,['admin','arom'])}}
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./attendance-correction.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-calendar-check"></i>
-                </span>
-                <span class="hide-menu">Attendance Correction</span>
-              </a>
-            </li>
-            {/if}
-            </div>
-            {{if in_array($role,['admin'])}}
-            <li class="nav-small-cap">
-              <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-              <span class="hide-menu">Settings</span>
-            </li>
-            <div class="sub-menu">
-              <li class="sidebar-item">
-                <a class="sidebar-link" href="./company-settings" aria-expanded="false">
-                  <span>
-                    <i class="ti ti-settings"></i>
-                  </span>
-                  <span class="hide-menu">Company Settings</span>
-                </a>
-              </li>
-            </div>
-            {{/if}}
-
-            <!-- <li class="sidebar-item">
-              <a class="sidebar-link" href="./ui-alerts.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-alert-circle"></i>
-                </span>
-                <span class="hide-menu">Alerts</span>
-              </a>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./ui-card.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-cards"></i>
-                </span>
-                <span class="hide-menu">Card</span>
-              </a>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./ui-forms.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-file-description"></i>
-                </span>
-                <span class="hide-menu">Forms</span>
-              </a>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./ui-typography.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-typography"></i>
-                </span>
-                <span class="hide-menu">Typography</span>
-              </a> -->
-            </li>
-            <li class="nav-small-cap-auth">
-              <span class="hide-menu">AUTH</span>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link sign-out-btn" href="javascript:void(0)" aria-expanded="false">
-                <span>
-                  <i class="ti ti-login"></i>
-                </span>
-                <span class="hide-menu">Logout</span>
-              </a>
-            </li>
-            <!-- <li class="sidebar-item">
-              <a class="sidebar-link" href="./authentication-register.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-user-plus"></i>
-                </span>
-                <span class="hide-menu">Register</span>
-              </a>
-            </li> -->
-            <!-- <li class="nav-small-cap">
-              <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-              <span class="hide-menu">EXTRA</span>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./icon-tabler.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-mood-happy"></i>
-                </span>
-                <span class="hide-menu">Icons</span>
-              </a>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="./sample-page.html" aria-expanded="false">
-                <span>
-                  <i class="ti ti-aperture"></i>
-                </span>
-                <span class="hide-menu">Sample Page</span>
-              </a>
-            </li> -->
           </ul>
-
         </nav>
         <!-- End Sidebar navigation -->
+        <div class="sidebar-user-footer">
+          <img src="{{if !empty($user_data['profile_image'])}}{{$base_url}}public/img/uploads/employee_profile/{{$user_data['profile_image']}}{{else}}public/assets/images/profile/user-1.jpg{{/if}}" alt="" class="sidebar-user-avatar" onerror="this.src='public/assets/images/profile/user-1.jpg'" />
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">{{$user_data['first_name']}} {{$user_data['middle_name']}} {{$user_data['last_name']}}</div>
+            <div class="sidebar-user-role">{{$role|replace:'_':' '}}</div>
+          </div>
+        </div>
       </div>
       <!-- End Sidebar scroll-->
     </aside>
@@ -478,11 +176,16 @@
       <!--  Header Start -->
       <header class="app-header">
         <nav class="navbar navbar-expand-lg navbar-light">
-          <div>
-            <a href="./home.html" class="text-nowrap logo-img">
-            <img src="{{$user_data['comapany_logo']}}" width="80" alt="">
+          <div class="hrms-header-brand-wrap">
+            <a href="./home.html" class="text-nowrap logo-img hrms-brand-lockup">
+              <img src="{{$user_data['comapany_logo']}}" class="hrms-brand-logo" alt="Logo" onerror="this.src='public/assets/images/logos/dark-logo.svg'" />
+              <span class="hrms-brand-text">
+                {{if !empty($user_data['company_name'])}}
+                <span class="hrms-company-name">{{$user_data['company_name']}}</span>
+                {{/if}}
+                <span class="hrms-app-title">HRMS</span>
+              </span>
             </a>
-
           </div>
           <ul class="navbar-nav">
             <li class="nav-item d-block d-xl-none">
@@ -615,7 +318,7 @@
                               <div class="row g-0 m-3">
                                 <div class="mb-3">
                                   <label for="new_attendance_pin" class="form-label">New Attendance Pin</label>
-                                  <input type="number" class="form-control new_attendance_pin" id="new_attendance_pin" name="new_attendance_pin"  placeholder="Enter Attendance Pin">
+                                  <input type="text" class="form-control new_attendance_pin number-value-formate-box" id="new_attendance_pin" name="new_attendance_pin"  placeholder="Enter Attendance Pin">
                                 </div>
                                 <!-- <div class="mb-3">
                                   <label for="designationName" class="form-label">Confirm Password</label>
@@ -641,3 +344,71 @@
       </header>
       <!--  Header End -->
       <div class="container-fluid ">
+        <script>
+          $(document).ready(function() {
+            var currentPath = window.location.pathname.split('/').pop() || 'home.html';
+            var $activeLink = null;
+            $('#sidebarnav .sidebar-link').each(function() {
+              var href = ($(this).attr('href') || '').replace('./', '').split('?')[0];
+              if (href && href === currentPath) {
+                $activeLink = $(this);
+                $('#sidebarnav .sidebar-link').removeClass('active');
+                $activeLink.addClass('active');
+                return false;
+              }
+            });
+
+            var $subLeft = $('.sub-header.att-sub-header .sub-header-left').first();
+            if ($subLeft.length && currentPath !== 'home.html' && !$subLeft.find('.stitch-compact-bc').length) {
+              var routeMap = {
+                'employee-add.html': { section: 'User', page: 'Employee' },
+                'add-company.html': { section: 'Master', page: 'Companies' },
+                'update-company.html': { section: 'Master', page: 'Companies' },
+                'company-view': { section: 'Master', page: 'Companies' },
+                'salary-component-add.html': { section: 'Salary', page: 'Salary Component' },
+                'salary-structure-add.html': { section: 'Salary', page: 'Salary Structure' },
+                'salary-structure-update.html': { section: 'Salary', page: 'Salary Structure' },
+                'employee-salary-structure.html': { section: 'User', page: 'Employee Salary Structure' },
+                'employee-salary-structure-extend.html': { section: 'User', page: 'Employee Salary Structure' },
+                'employee-salary-structure-update.html': { section: 'User', page: 'Employee Salary Structure' },
+                'announcement.html': { section: 'Communication', page: 'Announcements' },
+                'announcement_list.html': { section: 'Communication', page: 'Announcements' },
+                'announcement_details.html': { section: 'Communication', page: 'Announcements' }
+              };
+
+              var mapped = routeMap[currentPath] || null;
+              var pageLabel = mapped ? mapped.page : ($activeLink
+                ? $.trim($activeLink.find('.hide-menu').text() || $activeLink.text())
+                : $.trim($subLeft.find('h3').first().text()));
+              pageLabel = pageLabel.replace(/\s+(Listing|List)$/i, '');
+
+              var sectionLabel = mapped ? mapped.section : '';
+              if (!sectionLabel && $activeLink) {
+                var $subMenu = $activeLink.closest('.sub-menu');
+                if ($subMenu.length) {
+                  var $cap = $subMenu.prev('.nav-small-cap');
+                  if ($cap.length) {
+                    sectionLabel = $.trim($cap.find('.hide-menu').text() || $cap.text());
+                    sectionLabel = sectionLabel.toLowerCase().replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+                  }
+                }
+              }
+
+              var bcHtml = '<div class="stitch-compact-bc"><a href="./home.html">Dashboard</a>';
+              if (sectionLabel && sectionLabel.toLowerCase() !== 'home') {
+                bcHtml += ' <span class="bc-sep"><i class="ti ti-chevron-right"></i></span> <span>' + sectionLabel + '</span>';
+              }
+              if (pageLabel) {
+                bcHtml += ' <span class="bc-sep"><i class="ti ti-chevron-right"></i></span> <span class="bc-current">' + pageLabel + '</span>';
+              }
+              bcHtml += '</div>';
+              $subLeft.prepend(bcHtml);
+            }
+
+            $(document).on('click', '#sidebarnav .nav-small-cap', function(e) {
+              e.preventDefault();
+              e.stopPropagation();
+              $(this).toggleClass('collapsed');
+            });
+          });
+        </script>

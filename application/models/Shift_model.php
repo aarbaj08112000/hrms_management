@@ -89,33 +89,64 @@ class Shift_model extends CI_Model
   }
   public function employee_shift_action($data,$id)
   {
-    // pr($data,1);
-    if (empty($id)) {
-      $this->db->select("*");
-      $this->db->from("employee_shift");
-      $this->db->where("group_title", $data["group_title"]);
-      $result_obj = $this->db->get();
-      $ret_data = is_object($result_obj)
-      ? $result_obj->result_array()
-      : [];
 
-      if (count($ret_data) > 0) {
-        $insert_id = -1;
-      } else {
-        $this->db->insert("employee_shift", $data);
-        $insert_id = $this->db->insert_id();
-      }
+    // check already exist shift for employee
+    $employee_ids = explode(',', $data['employee_ids']);;
+    $start_date = $data['start_date'];
+    $end_date = $data['end_date'];
+    $this->db->select("*");
+    $this->db->from("employee_shift");
+    $this->db->where("('$start_date' BETWEEN start_date AND end_date OR '$end_date' BETWEEN start_date AND end_date)");
+    if($id > 0){
+        $this->db->where("employee_shift_id !=",$id);
+    }
+    $where_con = '';
+    foreach ($employee_ids as $key=>$value) {
+        if((count($employee_ids) == $key+1) || count($employee_ids) == 1){
+            $where_con .= "FIND_IN_SET('$value', employee_ids) > 0";
+        }else{
+          $where_con .= "FIND_IN_SET('$value', employee_ids) > 0 OR ";
+        }
+        
+    }
+    if($where_con != ''){
+      $this->db->where("(".$where_con.")");
+    }
+    $result_obj = $this->db->get();
+    $ret_data = is_object($result_obj)? $result_obj->result_array(): [];
 
-      return $insert_id;
-    } else {
-      $this->db->where("employee_shift_id", $id);
-      $result = $this->db->update("employee_shift", $data);
-      if ($result == 1) {
-        $updateData = "update";
-      } else {
-        $updateData = "Not update";
-      }
-      return $updateData;
+
+    if(count($ret_data) == 0){
+        if (empty($id)) {
+          $this->db->select("*");
+          $this->db->from("employee_shift");
+          $this->db->where("group_title", $data["group_title"]);
+          $result_obj = $this->db->get();
+          $ret_data = is_object($result_obj)
+          ? $result_obj->result_array()
+          : [];
+
+          if (count($ret_data) > 0) {
+            $insert_id = -1;
+          } else {
+            $this->db->insert("employee_shift", $data);
+            $insert_id = $this->db->insert_id();
+          }
+
+          return $insert_id;
+        } else {
+          $this->db->where("employee_shift_id", $id);
+          $result = $this->db->update("employee_shift", $data);
+          if ($result == 1) {
+            $updateData = "update";
+          } else {
+            $updateData = "Not update";
+          }
+          return $updateData;
+        }
+    }else{
+      $return = "exist";
+      return $return;
     }
   }
   public function get_employee_shift()
@@ -174,7 +205,7 @@ class Shift_model extends CI_Model
   {
     $this->db->select("em.*");
     $this->db->from("employee_master as em");
-    $this->db->where_not_in("em.role ", ["admin","arom"]);
+    $this->db->where_not_in("em.role ", ["admin","super_admin"]);
     $this->db->where("em.sys_record_delete !=", 1);
     $company_id = getCompanyId();
     if($company_id > 0){
@@ -197,7 +228,7 @@ class Shift_model extends CI_Model
     $this->db->select('em.employee_id,CONCAT(em.first_name," ",em.last_name," (",em.employee_code,")") as employee_name');
     $this->db->from("employee_master as em");
     $this->db->where("em.department ", $department_id);
-    $this->db->where_not_in("em.role", ["admin","arom"]);
+    $this->db->where_not_in("em.role", ["super_admin"]);
     $this->db->where("em.sys_record_delete !=", 1);
     $company_id = getCompanyId();
     if($company_id > 0){

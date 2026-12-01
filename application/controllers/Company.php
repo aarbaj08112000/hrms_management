@@ -6,6 +6,7 @@ class Company extends MY_controller
     function __construct()
     {
         parent::__construct();
+        $this->require_role('admin_roles');
         $this->load->model('company_model');
         
     }

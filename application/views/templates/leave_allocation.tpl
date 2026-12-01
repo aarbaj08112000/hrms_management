@@ -62,7 +62,7 @@
 
                                         <li class="sidebar-item">
                                             <div class="input-group">
-                                              <input type="number" id="sick_leave_search" class="form-control" placeholder="Sick Leave">
+                                              <input type="text" id="sick_leave_search" class="form-control number-value-formate-box" placeholder="Sick Leave">
                                             </div>
                                         </li>
                                     </div>
@@ -74,7 +74,7 @@
 
                                         <li class="sidebar-item">
                                             <div class="input-group">
-                                              <input type="number" id="paid_leave_search" class="form-control" placeholder="Paid Leave">
+                                              <input type="text" id="paid_leave_search" class="form-control number-value-formate-box" placeholder="Paid Leave">
                                             </div>
                                         </li>
                                     </div>
@@ -86,7 +86,7 @@
 
                                         <li class="sidebar-item">
                                             <div class="input-group">
-                                              <input type="number" id="casual_leave_search" class="form-control" placeholder="Casual Leave">
+                                              <input type="text" id="casual_leave_search" class="form-control number-value-formate-box" placeholder="Casual Leave">
                                             </div>
                                         </li>
                                     </div>
@@ -235,16 +235,16 @@
 
 								<div class="mb-3 col-6 ">
 									<label for="sick_leave" class="form-label">Sick Leave</label>
-									<input type="number" class="form-control sick_leave" id="sick_leave" name="sick_leave"  placeholder="Enter sick leave">
+									<input type="text" class="form-control sick_leave number-value-formate-box" id="sick_leave" name="sick_leave"  placeholder="Enter Sick Leave">
 								</div>
 
 								<div class="mb-3 col-6">
 									<label for="paid_leave" class="form-label">Paid Leave</label>
-									<input type="number" class="form-control paid_leave" id="paid_leave" name="paid_leave"  placeholder="Enter paid leave" >
+									<input type="text" class="form-control paid_leave number-value-formate-box" id="paid_leave" name="paid_leave"  placeholder="Enter Paid Leave" >
 								</div>
 								<div class="mb-3 col-6">
 									<label for="casual_leave" class="form-label">Casual Leave</label>
-									<input type="number" class="form-control casual_leave" id="casual_leave" name="casual_leave" placeholder="Enter casual leave" >
+									<input type="text" class="form-control casual_leave number-value-formate-box" id="casual_leave" name="casual_leave" placeholder="Enter Casual Leave" >
 								</div>
 								<input type="hidden" class="form-control leave_allocation_id "  name="id" >
 

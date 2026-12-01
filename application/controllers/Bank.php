@@ -6,6 +6,7 @@ class Bank extends MY_controller
     function __construct()
     {
         parent::__construct();
+        $this->require_role('admin_roles');
         $this->load->model("bank_model");
         $base_url = $this->config->item("base_url");
         $this->smarty->assign("base_url", $base_url);

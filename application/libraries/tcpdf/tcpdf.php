@@ -19575,6 +19575,7 @@ Putting 1 is equivalent to putting 0 and calling Ln() just after. Default value:
 							}
 						}
 					}
+					$dom[$trkey]['startpage'] = isset($dom[$trkey]['startpage']) ? $dom[$trkey]['startpage'] : 1;
 					if (isset($prevtrkey) AND ($dom[$trkey]['startpage'] > $dom[$prevtrkey]['endpage'])) {
 						$pgendy = $this->pagedim[$dom[$prevtrkey]['endpage']]['hk'] - $this->pagedim[$dom[$prevtrkey]['endpage']]['bm'];
 						$dom[$prevtrkey]['endy'] = $pgendy;
@@ -19601,6 +19602,7 @@ Putting 1 is equivalent to putting 0 and calling Ln() just after. Default value:
 						$xmax = $parent['cellpos'][(count($parent['cellpos']) - 1)]['endx'];
 					}
 					// for each cell on the row
+					if(isset($parent['cellpos']))
 					foreach ($parent['cellpos'] as $k => $cellpos) {
 						if (isset($cellpos['rowspanid']) AND ($cellpos['rowspanid'] >= 0)) {
 							$cellpos['startx'] = $table_el['rowspans'][($cellpos['rowspanid'])]['startx'];
@@ -19795,7 +19797,7 @@ Putting 1 is equivalent to putting 0 and calling Ln() just after. Default value:
 						$this->y += $table_el['border-spacing']['V'];
 					}
 					$this->Ln(0, $cell);
-					$this->x = $parent['startx'];
+					$this->x = isset($parent['startx']) ? $parent['startx'] : 1;
 					if ($endpage > $startpage) {
 						if (($this->rtl) AND ($this->pagedim[$endpage]['orm'] != $this->pagedim[$startpage]['orm'])) {
 							$this->x += ($this->pagedim[$endpage]['orm'] - $this->pagedim[$startpage]['orm']);

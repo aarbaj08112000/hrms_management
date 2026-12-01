@@ -100,6 +100,9 @@ $route['add-company.html'] = 'company/add';
 $route['update-company.html'] = 'company/add';
 $route['company-view'] = 'company/showViewPage';
 $route['company-settings'] = 'master/company_config';
+$route['role-management.html'] = 'role/index';
+$route['role-access.html'] = 'role/access_management';
+$route['menu-management.html'] = 'role/menu_management';
 
 /* annoucement */
 

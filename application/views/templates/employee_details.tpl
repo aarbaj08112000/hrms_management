@@ -188,7 +188,7 @@
                                     
                                  </div>
                                  <div class="value-div">
-                                    {if in_array($user_data['role'],["arom","admin"])}
+                                    {if in_array($user_data['role'],["super_admin","admin"])}
                                     <span><a href="{get_entiry_url('company','View',$data[0].company_id)}">{{$data[0].company_name}}</a></span>
                                     {else}
                                     <span>{{$data[0].company_name}}</span>
@@ -339,7 +339,7 @@
                               </div>
                               {else}
                                  <div class="col-12 text-center no-data-found-block">
-                                       <img alt="" src="http://localhost/extra_work/HRMS/public/assets/images/images/no_data_found_new.png" height="150" width="150" class="mt-3">
+                                       <img alt="" src="{{$base_url}}public/assets/images/images/no_data_found_new.png" height="150" width="150" class="mt-3">
                                        <br>
                                        <span class="mb-4 no-data-found-message">No shift data found!</span>
                                    </div>

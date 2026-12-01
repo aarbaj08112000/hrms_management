@@ -17,7 +17,7 @@
 	                		<tr class="month-{{strtolower($holiday_index)}}">
 		                         <td colspan="3" width="150" valign="middle" align="left" class="cell-month"><div class="text-left">{{$holiday_index}}</div></td>
 		                    </tr>
-		                    <tr class="month-{{strtolower($holiday_index)}}">
+		                    <tr class="month-{{strtolower($holiday_index)}}" >
 							    <td width="50" valign="middle" align="left">
 							        <table border="0" cellspacing="0" cellpadding="0" class="table">
 							            <tbody>
@@ -31,7 +31,7 @@
 							        </table>
 							    </td>
 
-							    <td width="130" valign="middle" align="left">
+							    <td width="130" valign="middle" align="left" class="holiday-month-row">
 							        <table>
 							            <tbody>
 							            	{foreach $holiday_row as $index => $row}

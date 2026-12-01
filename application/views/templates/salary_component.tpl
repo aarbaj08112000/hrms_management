@@ -271,7 +271,7 @@
 
 						<div class="card mb-3 leave-box">
 							<div class="row g-0 m-3">
-								<div class="mb-3 select-box-block col-6 select-box" {if $user_data['role'] != 'arom'} style="display: none" {/if}>
+								<div class="mb-3 select-box-block col-6 select-box" {if $user_data['role'] != 'super_admin'} style="display: none" {/if}>
                                     <label for="company_id" class="form-label">Company</label>
                                     <select class="form-select company_id" name="company_id" id="company_id">
                                         <option value="">Select Company</option>

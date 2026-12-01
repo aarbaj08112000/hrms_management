@@ -43,7 +43,7 @@
     display:none ;
   }
 </style>
-<script src="https://cloud.tinymce.com/stable/tinymce.min.js?apiKey=qagffr3pkuv17a8on1afax661irst1hbr4e6tbv888sz91jc"></script>
+<script src="https://cloud.tinymce.com/stable/tinymce.min.js?apiKey=i9e2imv487t0kc60h51kifxcwx9rfyt1885tu8hen370pkf6"></script>
 <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
 <script src="public/js/announcement.js"></script>
 {include file="footer.tpl" }

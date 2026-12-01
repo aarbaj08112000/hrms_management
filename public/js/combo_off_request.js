@@ -184,7 +184,7 @@ const combo_off_request = {
 	        info: true,
 	        autoWidth: true,
 	        lengthChange: true,
-	        "scrollY": "68vh",
+	        
 	        ajax: {
 	            data: {'search':data},    
 	            url: "leave/get_combo_off_request",

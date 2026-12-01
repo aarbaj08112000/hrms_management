@@ -192,62 +192,6 @@
 
 					</tr>
 					{/foreach}
-                    {foreach $department as $department_index => $department_row}
-                        <tr class="department-request-row">
-                            <!-- <td>{$designation_index + 1}</td> -->
-                            <td class="departmen_name">{$department_row.departmen_name}</td>
-                            <td class="department_code">{$department_row.department_code}</td>
-                            <td>{display_no_character($department_row.added_by_name)}</td>
-                            <td>{date_formater($department_row.added_date)}</td>
-                            <td>{display_no_character($department_row.updated_by_name)}</td>
-                            <td>{date_formater($department_row.updated_date)}</td>
-                            <td><span class="edit_department me-2 text-secondary cursor" data-id="{$department_row.department_id}" data-company-id="{$department_row.company_id}" title="Edit"><i class=" la-edit ti ti-edit"></i></span></td>
-                            
-
-                    </tr>
-                    {/foreach}
-                    {foreach $department as $department_index => $department_row}
-                        <tr class="department-request-row">
-                            <!-- <td>{$designation_index + 1}</td> -->
-                            <td class="departmen_name">{$department_row.departmen_name}</td>
-                            <td class="department_code">{$department_row.department_code}</td>
-                            <td>{display_no_character($department_row.added_by_name)}</td>
-                            <td>{date_formater($department_row.added_date)}</td>
-                            <td>{display_no_character($department_row.updated_by_name)}</td>
-                            <td>{date_formater($department_row.updated_date)}</td>
-                            <td><span class="edit_department me-2 text-secondary cursor" data-id="{$department_row.department_id}" data-company-id="{$department_row.company_id}" title="Edit"><i class=" la-edit ti ti-edit"></i></span></td>
-                            
-
-                    </tr>
-                    {/foreach}
-                    {foreach $department as $department_index => $department_row}
-                        <tr class="department-request-row">
-                            <!-- <td>{$designation_index + 1}</td> -->
-                            <td class="departmen_name">{$department_row.departmen_name}</td>
-                            <td class="department_code">{$department_row.department_code}</td>
-                            <td>{display_no_character($department_row.added_by_name)}</td>
-                            <td>{date_formater($department_row.added_date)}</td>
-                            <td>{display_no_character($department_row.updated_by_name)}</td>
-                            <td>{date_formater($department_row.updated_date)}</td>
-                            <td><span class="edit_department me-2 text-secondary cursor" data-id="{$department_row.department_id}" data-company-id="{$department_row.company_id}" title="Edit"><i class=" la-edit ti ti-edit"></i></span></td>
-                            
-
-                    </tr>
-                    {/foreach}
-                    {foreach $department as $department_index => $department_row}
-                        <tr class="department-request-row">
-                            <!-- <td>{$designation_index + 1}</td> -->
-                            <td class="departmen_name">{$department_row.departmen_name}</td>
-                            <td class="department_code">{$department_row.department_code}</td>
-                            <td>{display_no_character($department_row.added_by_name)}</td>
-                            <td>{date_formater($department_row.added_date)}</td>
-                            <td>{display_no_character($department_row.updated_by_name)}</td>
-                            <td>{date_formater($department_row.updated_date)}</td>
-                            <td><span class="edit_department me-2 text-secondary cursor" data-id="{$department_row.department_id}" data-company-id="{$department_row.company_id}" title="Edit"><i class=" la-edit ti ti-edit"></i></span></td>
-                            
-
-                    </tr>
-                    {/foreach}
 					
 					{/if}
 				</tbody>
@@ -277,7 +221,7 @@
 									<label for="designationName" class="form-label">Department Name</label>
 									<input type="text" class="form-control department_name" id="department_name" name="department_name"  placeholder="Enter Department Name">
 								</div>
-                                <div class="mb-3 select-box-block" {if $user_data['role'] != 'arom'} style="display: none" {/if}>
+                                <div class="mb-3 select-box-block" {if $user_data['role'] != 'super_admin'} style="display: none" {/if}>
                                     <label for="company_id" class="form-label">Company</label>
                                     <select class="form-select company_id" name="company_id" id="company_id">
                                         <option value="">Select Company</option>

@@ -35,6 +35,7 @@ class Holiday extends MY_controller
 
     public function holiday_management()
     {
+        $this->require_role('admin_roles');
         $current_year = date("Y");
         $start_year = 2020;
         $year_arr = [];
@@ -183,6 +184,7 @@ class Holiday extends MY_controller
     }
     public function holiday_action()
     {
+        $this->require_role('admin_roles');
         // pr($this->input->post(),1);
         if (isset($_POST["id"])) {
             $id = $this->input->post("id");
@@ -242,6 +244,7 @@ class Holiday extends MY_controller
 
     public function delete_holiday()
     {
+        $this->require_role('admin_roles');
         $id = $this->input->post("id");
 
         $result = $this->holiday_model->delete_holiday($id);

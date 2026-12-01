@@ -1,4 +1,7 @@
 /* datatable paggination responsive */
+.holiday-list-body table tr table td { 
+	 padding: 12px !important;
+}
 @media screen and (max-width: 640px) {
     .dataTables_paginate .paginate_button {
         height: 1.9rem !important;
@@ -21,15 +24,15 @@
     	display: block !important;
     }
     .sub-header .top-btn-row{
-    	font-size: 16px !important;
+    	font-size: 20px !important;
     	padding: 0px 9px 0px 6px !important;
     }
     .sub-header .add-action {
-    	font-size: 12px !important;
+    	font-size: 13px !important;
     	padding: 6px;
     }
     .sub-header .add-action i {
-    	font-size: 12px !important;
+    	font-size: 14px !important;
 	}
 	.sub-header .timesheet-summary.icon-box {
 		grid-gap: 0 2px !important;
@@ -42,7 +45,9 @@
 		    max-height: calc(100vh - 400px) !important;
 	}
 	.timesheet-summary .year-drop-down {
-		height: 43px !important;
+		height: 33px !important;
+        margin: 5px;
+
 	}
 	.timesheet-summary .year-drop-down .select2-container--default{
 		width: 80px !important;
@@ -57,7 +62,7 @@
 	
 	.timesheet-summary .icon-box-responsive {
 		display: block !important;
-		    margin: 0px 0px 0px 7px;
+		    margin: 0px 0px 0px 0px;
 	}
 	.timesheet-summary .icon-box-responsive ul.dropdown-menu a,.timesheet-summary .icon-box-responsive a.view-btn{
 		font-size: 23px !important;
@@ -69,13 +74,56 @@
 		padding: 2px 16px 0px 8px  !important;
 		min-width: auto !important;
 		border: 1px solid #e3dbdb !important;
-		height: 44px !important;
+		height: 37px !important;
 	}
 	.icon-box-responsive .dropdown{
-		height: 44px;
+		height: 37px;
 	}
 	.icon-box-responsive .dropdown,.icon-box-responsive ul.dropdown-menu{
 		border: 1px solid #e3dbdb !important;
+	}
+	.timesheet-summary {
+	    display: flex;
+	    grid-gap: 0 10px !important;
+	}
+
+	/* company-settings page */
+	.setting-block {
+		width: 100% !important;
+	}
+	.setting-block .config-box .row {
+	    padding: 5px 0px 7px 0px !important;
+	    margin: 0px !important;
+	}
+	.setting-block .config-box .title-box span {
+    	font-size: 9px;
+    }
+    .setting-block .config-box .title-box label {
+    	    font-size: 13px;
+    }
+    .setting-block .config-box .value-box input[type="text"] {
+	    width: 100% !important;
+	}
+
+	/* holiday list page*/
+	.holiday-list-body table tr table td div {
+		font-size: 11px !important;
+	}
+	.holiday-list-body table tr table td{
+		padding: 6px 0px 0px 6px  !important;
+	}
+	.holiday-list-body .holiday-month-row{
+		    width: 35%;
+	}
+	.holiday-list-body .holiday-month-row table tbody tr td{
+		border-right: 1px solid rgba(0, 0, 0, 0.1) !important;
+    	border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+    	padding-right: 7px !important;
+	}
+
+	/* for all icon in table */
+	.dataTable tbody tr td i{
+		font-size: 20px !important;
 	}
 
 }
@@ -85,9 +133,10 @@
 }
 .timesheet-summary .icon-box-responsive {
 	display: block;
+	padding: 5px;
 }
 
-@media screen and (min-width: 921px) {
+@media screen and (min-width: 641px) {
 	.icon-box-responsive .dropdown {
 		border: unset !important;
 		    border-radius: 0 6px 6px 0 !important;

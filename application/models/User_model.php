@@ -114,11 +114,30 @@ class User_model extends CI_Model
         $this->db->join("department_master as d","d.department_id = em.department","left");
         $this->db->join("designation_master as ds","ds.id = em.designation","left");
         $this->db->where("email", $email);
-        $this->db->where("password", $password);
         $this->db->where("em.sys_record_delete !=", 1);
         $result_obj = $this->db->get();
         $ret_data = is_object($result_obj) ? $result_obj->row_array() : [];
-        return $ret_data;
+        if (empty($ret_data)) {
+            return [];
+        }
+
+        $stored_hash = (string) ($ret_data["password"] ?? "");
+        if (password_verify($password, $stored_hash)) {
+            if (password_needs_rehash($stored_hash, PASSWORD_DEFAULT)) {
+                $this->update_employee_password($ret_data["employee_id"], password_hash($password, PASSWORD_DEFAULT));
+            }
+            return $ret_data;
+        }
+
+        // Support legacy MD5 hashes and transparently upgrade to password_hash()
+        if ($stored_hash !== "" && hash_equals($stored_hash, md5($password))) {
+            $new_hash = password_hash($password, PASSWORD_DEFAULT);
+            $this->update_employee_password($ret_data["employee_id"], $new_hash);
+            $ret_data["password"] = $new_hash;
+            return $ret_data;
+        }
+
+        return [];
     }
     public function get_last_employee_code($company_id = '')
     {
@@ -148,6 +167,26 @@ class User_model extends CI_Model
         $this->db->from("company_variables as c");
         $this->db->where("c.company_id", $company_id);
         $this->db->where("c.name", "company_prefix");
+        $result_obj = $this->db->get();
+        $ret_data = is_object($result_obj) ? $result_obj->row_array() : [];
+        return isset($ret_data['value']) ? $ret_data['value'] : '';
+    }
+    public function get_compnay_attendance_pin($company_id = '')
+    {
+        $this->db->select("c.*");
+        $this->db->from("company_variables as c");
+        $this->db->where("c.company_id", $company_id);
+        $this->db->where("c.name", "attendance_pin");
+        $result_obj = $this->db->get();
+        $ret_data = is_object($result_obj) ? $result_obj->row_array() : [];
+        return isset($ret_data['value']) ? $ret_data['value'] : '';
+    }
+    public function get_compnay_email_notification($company_id = '')
+    {
+        $this->db->select("c.*");
+        $this->db->from("company_variables as c");
+        $this->db->where("c.company_id", $company_id);
+        $this->db->where("c.name", "email_notification");
         $result_obj = $this->db->get();
         $ret_data = is_object($result_obj) ? $result_obj->row_array() : [];
         return isset($ret_data['value']) ? $ret_data['value'] : '';
@@ -195,6 +234,10 @@ class User_model extends CI_Model
                     "attendance_out_time",
                     $insert_arr["attendance_out_time"]
                 );
+            }
+
+            if($insert_arr['type'] == 'attendance_out'){
+                $this->db->where("attendance_id", $insert_arr['attendance_id']);
             }
 
             $this->db->where("employee_id", $employee_id);
@@ -348,7 +391,7 @@ class User_model extends CI_Model
 
         $this->db->select("CONCAT(em.first_name,' ',em.last_name) as name,em.employee_id as employee_id ");
         $this->db->from("employee_master as em");
-        $this->db->where("em.role ", "arom");     
+        $this->db->where("em.role ", "super_admin");     
         $result_obj = $this->db->get();
         $ret_data1 = is_object($result_obj) ? $result_obj->result_array() : [];
 
@@ -403,13 +446,21 @@ class User_model extends CI_Model
     }
     public function check_company_code($company_code = "")
     {
-        $this->db->select("cv.*");
-        $this->db->from("company_variables as cv");
-        $this->db->where("cv.name", 'company_prifix');
-        $this->db->where("cv.value", $company_code);
+        $this->db->select("c.*,cv.*");
+        $this->db->from("companies as c");
+        $this->db->join("company_variables as cv","cv.company_id = c.company_id AND cv.name = 'company_prefix'","inner");
+        $this->db->where("c.company_code", $company_code);
         $result_obj = $this->db->get();
         $ret_data = is_object($result_obj) ? $result_obj->result_array() : [];
         return $ret_data;
+
+        // $this->db->select("cv.*");
+        // $this->db->from("company_variables as cv");
+        // $this->db->where("cv.name", 'company_prefix');
+        // $this->db->where("cv.value", $company_code);
+        // $result_obj = $this->db->get();
+        // $ret_data = is_object($result_obj) ? $result_obj->result_array() : [];
+        // return $ret_data;
     }
     public function get_company_details($company_id = "")
     {

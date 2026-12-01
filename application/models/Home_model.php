@@ -94,7 +94,7 @@ class Home_model extends CI_Model
         $search_params = ""
     ) {
         $this->db->select(
-            'em.employee_id as employee_id,em.profile_image as image, CONCAT(em.first_name," ",IF(em.middle_name != "",em.middle_name, ""),IF(em.middle_name != ""," ", ""),em.last_name) as name,em.employee_code as employee_code,em.employee_code as employee_code,em.employment_date as joining_date,em.email as email,CONCAT(d.departmen_name," (",d.department_code,")") as department,de.designation_name as designation,em.status as status,em.is_edit as is_edit,em.created_by as added_by,em.updated_by as updated_by'
+            'em.employee_id as employee_id,em.profile_image as image, CONCAT(em.first_name," ",IF(em.middle_name != "",em.middle_name, ""),IF(em.middle_name != ""," ", ""),em.last_name) as name,em.employee_code as employee_code,em.employment_date as joining_date,em.email as email,CONCAT(d.departmen_name," (",d.department_code,")") as department,de.designation_name as designation,em.role as employee_type,em.status as status,em.is_edit as is_edit,em.created_by as added_by,em.updated_by as updated_by'
         );
         $this->db->from("employee_master as em");
         $this->db->join("tbl_country_master as tc", "tc.id = em.country",'left');
@@ -458,6 +458,7 @@ class Home_model extends CI_Model
 
     /* get my department department data */
     public function get_department_member($company_id = '',$department_id = '',$employee_id = '',$current_date = ''){
+        
         $this->db->select("CONCAT(em.first_name,' ',IF(em.middle_name != '', CONCAT(em.middle_name,' '), ''),em.last_name) as full_name,ea.attendance_in_time as attendance_in_time,ea.attendance_out_time as attendance_out_time,el.leave_id as leave_id,CONCAT(dm.departmen_name,'(',dm.department_code,')') as department_name,dn.designation_name as designation_name,em.employee_id as employee_id,em.profile_image as profile_image");
         $this->db->from("employee_master as em");
         $this->db->join(
@@ -480,13 +481,19 @@ class Home_model extends CI_Model
             "dn.id = em.designation",
             "left"
         );
-        $this->db->where("em.company_id ",$company_id);
-        $this->db->where("em.department ",$department_id);
+        if($company_id > 0){
+            $this->db->where("em.company_id ",$company_id);
+        }
+        
+        $user_role = $this->session->userdata("role");
+        $role_arr = ['super_admin','admin'];
+        if(!in_array($user_role, $role_arr)){
+            $this->db->where("em.department ",$department_id);
+        }
         $this->db->where("em.employee_id !=",$employee_id);
         $this->db->where("em.status != 'Inactive'");
         $result_obj = $this->db->get();
         $ret_data = is_object($result_obj) ? $result_obj->result_array() : [];
-        // pr($this->db->last_query());
         return $ret_data;
     }
 
@@ -542,6 +549,14 @@ class Home_model extends CI_Model
         $result_obj = $this->db->get();
         $ret_data = is_object($result_obj) ? $result_obj->result_array() : [];
         // pr($this->db->last_query(),1);
+        return $ret_data;
+    }
+    public function get_company_details($company_id = ""){
+        $this->db->select("c.company_logo as company_logo");
+        $this->db->from("companies as c");
+        $this->db->where("c.company_id ",$company_id);
+        $result_obj = $this->db->get();
+        $ret_data = is_object($result_obj) ? $result_obj->row_array() : [];
         return $ret_data;
     }
 

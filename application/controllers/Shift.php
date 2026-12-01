@@ -6,6 +6,7 @@ class Shift extends MY_controller
     function __construct()
     {
         parent::__construct();
+        $this->require_role('admin_roles');
         $this->load->library("session");
         $this->load->model("Shift_model");
         $base_url = $this->config->item("base_url");
@@ -82,8 +83,13 @@ class Shift extends MY_controller
         $time1 = new DateTime($attendance_date . $in_time);
         $time2 = new DateTime($attendance_date . $out_time);
         $difference = (array) $time1->diff($time2);
+        $date1 = DateTime::createFromFormat('g:i A', $in_time);
+        $date2 = DateTime::createFromFormat('g:i A', $out_time);
 
-        if ($difference["invert"] == 0 && ($difference["h"] > 0 || $difference["i"] > 0)) {
+        // Calculate the difference
+        $interval = $date1->diff($date2);
+        // $difference["invert"] == 0 &&
+        if (($difference["h"] > 0 || $difference["i"] > 0)) {
           if ($id == "") {
               $data = [
                   "company_id" => $this->input->post('company_id'),
@@ -110,6 +116,7 @@ class Shift extends MY_controller
           }
           $result = $this->Shift_model->shift_action($data);
           // print_r($data);
+          // pr($this->db->last_query(),1);
           if ($result < 0) {
               $success = -1;
               $message = "Shift Already Exits for this configration.";
@@ -294,15 +301,18 @@ class Shift extends MY_controller
     if ($result < 0) {
       $success = -1;
       $message = "Group Name Already Exits.";
-    } elseif ($result == "update") {
+    }elseif ($result == 'exist') {
+      $success = 0;
+      $message = "Employee has already been added to the shift between the two dates!";
+    }elseif ($result == "update") {
       $success = 1;
       $message = "Employee Shift Updated successfully!";
     } elseif ($result > 0) {
       $success = 1;
       $message = "Employee Shift added successfully!";
-    } else {
+    }else {
       $success = 0;
-      $message = "Error add data.";
+      $message = "Some thing went wrong.";
     }
 
     $return_arr["message"] = $message;

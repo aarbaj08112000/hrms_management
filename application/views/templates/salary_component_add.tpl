@@ -29,12 +29,26 @@
 					    <h2 id="cc_sh_sys_static_field_3">
 					        <span>Salary Component</span>
 					    </h2>
-					    <div class="target_rt">
-					    
-					    	
-
-							<div class="drop-down-div">
-								<div class="drop-down-box">
+					    <div class="btn-box-ele float-right action-box">
+					    		<a href="javascript:void(0)" class="btn btn-primary add-action ps-4 pe-4">
+									<i class="ti ti-plus"></i>
+									<span>Add New</span>
+								</a>
+					    </div>
+					    <div class="button-action-box float-right w-50">
+					    	<div class="btn-box-ele float-right company-box">
+					    		<select class="form-select form-control" name="year_drop_down" id="year_drop_down">
+					                    {foreach from=$year_arr key=key_val item=year}
+					                        {{if $key_val+1 == count($year_arr)}}
+					                            <option value="{$year}" selected>{$year}</option>
+					                        {{else}}
+					                         <option value="{$year}" >{$year}</option>
+					                        {{/if}}
+					                    {/foreach}
+					                </select>
+					    	</div>
+					    	<div class="btn-box-ele float-right company-box">
+					    		<div class="drop-down-box  {if $user_data['role'] neq 'super_admin'}hide{/if}">
 						    	<select class="form-select company_id" name="company_id" id="company_id"  >
 	                                        <option value="">Select Company</option>
 	                                        {foreach from=$company_details item=company_name}
@@ -46,24 +60,10 @@
 	                                        {/foreach}
                                     </select>
                                 </div>
-                                <div class="drop-down-box">
-                                	<select class="form-select form-control" name="year_drop_down" id="year_drop_down">
-					                    {foreach from=$year_arr key=key_val item=year}
-					                        {{if $key_val+1 == count($year_arr)}}
-					                            <option value="{$year}" selected>{$year}</option>
-					                        {{else}}
-					                         <option value="{$year}" >{$year}</option>
-					                        {{/if}}
-					                    {/foreach}
-					                </select>
-                                </div>
-                           	</div>
-                           		<a href="javascript:void(0)" class="btn btn-primary add-action">
-								<i class="ti ti-plus"></i>
-								<span>Add New</span>
-							</a>
-						    
-						</div>
+					    	</div>
+					    	
+					    </div>
+					   
 					</div>
                     <div class="content noPad form-table-row" style="display: block;">
 						    <table class="responsive table table-bordered" id="component-table">

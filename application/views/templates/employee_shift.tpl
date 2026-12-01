@@ -311,7 +311,7 @@
                                     	<span class="input-group-text date-picker-addon"><i class="las la-calendar-alt"></i></span>
                                     </div>
                                 </div>
-                                <div class="col-6  mb-3 select-box-block select-box" {if $user_data['role'] != 'arom'} style="display: none" {/if}>
+                                <div class="col-6  mb-3 select-box-block select-box" {if $user_data['role'] != 'super_admin'} style="display: none" {/if}>
                                     <label for="company_id" class="form-label">Company</label>
                                     <select class="form-select company_id" name="company_id" id="company_id">
                                         <option value="">Select Company</option>

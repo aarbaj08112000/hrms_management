@@ -11,7 +11,7 @@
             <div class="timesheet-summary-lst year-drop-down ">
                 <select class="form-select form-control" name="month_drop_down" id="month_drop_down">
                     {foreach from=$months key=key_val item=month}
-                        {{if $key_val+1 == count($months)}}
+                        {{if $key_val+1 == $selected_month}}
                             <option value="{$month}" selected>{$month}</option>
                         {{else}}
                          <option value="{$month}" >{$month}</option>
@@ -187,7 +187,7 @@
                                     <p class="fs-5 mb-1 fw-bold attendance-lable">Start Date</p>
                                     <span >
                                     	<div class="input-group ">
-										  <input type="text" class="form-control" id="start_date"  placeholder="Start Date">
+										  <input type="text" class="form-control" id="start_date"  placeholder="Select Start Date">
 										  <span class="input-group-text date-picker-addon"><i class="las la-calendar-alt"></i></span>
 										</div>
                                     	
@@ -198,7 +198,7 @@
                                 <p class="fs-5 mb-1 fw-bold attendance-lable">End Date</p>
                                 <span >
                                     	<div class="input-group ">
-										  <input type="text" class="form-control" id="end_date"  placeholder="End Date">
+										  <input type="text" class="form-control" id="end_date"  placeholder="Select End Date">
 										  <span class="input-group-text date-picker-addon"><i class="las la-calendar-alt"></i></span>
 										</div>
                                     	
@@ -236,7 +236,7 @@
                             	<div class="">
 	                                <p class="fs-5 mb-1 fw-bold attendance-lable">Leave Reason</p>
 	                                <span >
-	                                    	<textarea class="form-control" id="leave_reason" placeholder="Leave reason" ></textarea>
+	                                    	<textarea class="form-control" id="leave_reason" placeholder="Enter Leave reason" ></textarea>
 	                                    	
 	                                </span>
 	                            </div>  

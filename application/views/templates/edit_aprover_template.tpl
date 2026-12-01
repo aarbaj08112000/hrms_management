@@ -133,7 +133,11 @@
                             {{if $data['new_employe_data']['overtime_allow'] eq 'Yes'}}
                             <div class="col-3 p-1 to-date-block">
                                 <span class="title-box">Overtime Rate (Per Hour) </span>
-                                <span class="val-box">{getNumberFormate($data['new_employe_data']['overtime_rate_per_hour'])}</span>
+                                {{if isset($data['new_employe_data']['overtime_rate_per_hour'])}}
+                                    <span class="val-box">{getNumberFormate($data['new_employe_data']['overtime_rate_per_hour'])}</span>
+                                {{else}}
+                                    <span class="val-box">{getNumberFormate(0)}</span>
+                                {{/if}}
                             </div>
                             {{/if}}
                             <div class="col-3 p-1 to-date-block">

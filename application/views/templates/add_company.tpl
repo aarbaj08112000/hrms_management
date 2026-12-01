@@ -55,12 +55,12 @@
                             <div class="row mb-3">
                                 <div class="col">
                                     <label for="company_name" class="form-label">Company Name <span class="star_required">*</span></label>
-                                    <input type="text" class="form-control" id="company_name" name="company_name" placeholder="Company Name" value="{$company_data['company_name']}">
+                                    <input type="text" class="form-control" id="company_name" name="company_name" placeholder="Enter Company Name" value="{$company_data['company_name']}">
                                 </div>
                             
                                 <div class="col">
                                     <label for="company_email" class="form-label">Email <span class="star_required">*</span></label>
-                                    <input type="text" value="{$company_data['company_email']}"" class="form-control" id="company_email" name="company_email" placeholder="Email">
+                                    <input type="text" value="{$company_data['company_email']}"" class="form-control" id="company_email" name="company_email" placeholder="Enter Email">
                                     
                                 </div>
 
@@ -71,12 +71,12 @@
                             <div class="row mb-3">
                               <div class="col">
                                   <label for="company_prefix" class="form-label">Prefix <span class="star_required">*</span></label>
-                                  <input type="text" class="form-control" id="company_prefix" name="company_prefix" placeholder="Please enter Company Prefix" value="">
+                                  <input type="text" class="form-control" id="company_prefix" name="company_prefix" placeholder="Enter Company Prefix" value="">
                               </div>
                           
                               <div class="col">
                                   <label for="attendance_pin" class="form-label">Attendence Pin <span class="star_required">*</span></label>
-                                  <input type="text" value="" class="form-control" id="attendance_pin" name="attendance_pin" placeholder="Please enter Attendence Pin">
+                                  <input type="text" value="" class="form-control" id="attendance_pin" name="attendance_pin" placeholder="Enter Attendence Pin">
                                   
                               </div>
 
@@ -86,7 +86,7 @@
                             <div class="row mb-3">
                                 <div class="col">
                                     <label for="company_code" class="form-label">Company Code </label>
-                                    <input type="text" value ="{$company_data['company_code']}" class="form-control" id="company_code" name="company_code" style="text-transform: uppercase;">
+                                    <input type="text" value ="{$company_data['company_code']}" class="form-control" id="company_code" placeholder="" name="company_code" style="text-transform: uppercase;">
                                 </div>
                                 <div class="col">
                                     <label for="company_logo" class="form-label">Company Logo<span class="star_required">*</span></label>
@@ -124,13 +124,13 @@
                                 <div class="col">
 
                                     <label for="contact_person" class="form-label">Contact Person <span class="star_required">*</span></label>
-                                    <input type="text" class="form-control" value="{$company_data['contact_person']}" id="contact_person" name="contact_person" placeholder=" Please enter Contact Person">
+                                    <input type="text" class="form-control" value="{$company_data['contact_person']}" id="contact_person" name="contact_person" placeholder="Enter Contact Person">
 
                                 </div>
                                 <div class="col mobile_number">
                                     <div class="form-group mb-1">
                                         <label for="contact_number" class="w-100 form-label"> Contact Number <span class="star_required">*</span></label>
-                                        <input type="text" class="form-control tel-input" value="{$company_data['contact_number']}" id="contact_number" name="contact_number" placeholder=" Please enter Contact Number">
+                                        <input type="text" class="form-control tel-input" value="{$company_data['contact_number']}" id="contact_number" name="contact_number" placeholder="Enter Contact Number">
                                     </div>
 
                                 </div>
@@ -169,22 +169,22 @@
                             <div class="row mb-3">
                                 <div class="col">
                                     <label for="city" class="form-label">City </label>
-                                    <input type="text" class="form-control" id="city" name="city" placeholder="Please enter City" value="{$company_data['city']}">
+                                    <input type="text" class="form-control" id="city" name="city" placeholder="Enter City" value="{$company_data['city']}">
                                 </div>
                                 <div class="col">
                                     <label for="address" class="form-label">Address <span class="star_required">*</span></label>
-                                    <input type="text" class="form-control" id="address" name="address" placeholder="Please enter Address" value="{$company_data['company_address']}">
+                                    <input type="text" class="form-control" id="address" name="address" placeholder="Enter Address" value="{$company_data['company_address']}">
                                 </div>
 
                             </div>
                             <div class="row mb-3">
                                 <div class="col">
                                     <label for="zipcode" class="form-label">Zipcode <span class="star_required">*</span></label>
-                                    <input type="text" class="form-control" id="zipcode" name="zipcode" placeholder="Please enter Zipcode" value="{$company_data['zip_code']}">
+                                    <input type="text" class="form-control" id="zipcode" name="zipcode" placeholder="Enter Zipcode" value="{$company_data['zip_code']}">
                                 </div>
                                 <div class="col">
                                     <label for="website" class="form-label">Website </label>
-                                    <input type="text" class="form-control" id="website" name="website" placeholder="Please enter Website" value="{$company_data['website']}">
+                                    <input type="text" class="form-control" id="website" name="website" placeholder="Enter Website" value="{$company_data['website']}">
                                     
                                 </div>
 
@@ -192,13 +192,13 @@
                             <div class="row mb-3">
                                 <div class="col">
                                     <label for="gst_number" class="form-label">GST Number <span class="star_required">*</span></label>
-                                    <input type="text" class="form-control" id="gst_number" name="gst_number" placeholder="Please enter GST Number" value="{$company_data['gst_number']}">
+                                    <input type="text" class="form-control" id="gst_number" name="gst_number" placeholder="Enter GST Number" value="{$company_data['gst_number']}">
                                 </div>
                                 <div class="col">
                                     <label for="founding_date" class="form-label">Date of Founding<span class="star_required">*</span></label>
                                     
                                     <div class="input-group">
-                                    <input type="text" class="form-control custom_error" id="founding_date" name="founding_date" placeholder="Select date of birth" value="{$company_data['date_founded']}">
+                                    <input type="text" class="form-control custom_error" id="founding_date" name="founding_date" placeholder="Select Date of Founding" value="{$company_data['date_founded']}">
                                     <span class="input-group-text date-picker-addon"><i class="las la-calendar-alt"></i></span>
                                     
                                     </div>
@@ -210,11 +210,11 @@
                             <div class="row mb-3">
                                 <div class="col">
                                     <label for="tan_number" class="form-label">TAN Number </label>
-                                    <input type="text" class="form-control" id="tan_number" name="tan_number" placeholder="Please enter TAN Nuber" value="{$company_data['tan_number']}">
+                                    <input type="text" class="form-control" id="tan_number" name="tan_number" placeholder="Enter TAN Number" value="{$company_data['tan_number']}">
                                 </div>
                                 <div class="col">
                                     <label for="pan_number" class="form-label">PAN Number <span class="star_required">*</span></label>
-                                    <input type="text" class="form-control" id="pan_number" name="pan_number" placeholder="Please enter Pan Number" value="{$company_data['pan_number']}"> 
+                                    <input type="text" class="form-control" id="pan_number" name="pan_number" placeholder="Enter Pan Number" value="{$company_data['pan_number']}"> 
                                     
                                 </div>
 
@@ -223,7 +223,7 @@
                                 
                                 <div class="col-6">
                                     <label for="description" class="form-label">Description </label>
-                                    <textarea type="text" class="form-control" id="description" name="description" placeholder="Plese enter discription" value="">{$company_data['description']} </textarea>
+                                    <textarea type="text" class="form-control" id="description" name="description" placeholder="Enter discription" value="">{$company_data['description']} </textarea>
                                 </div>
                                 
 

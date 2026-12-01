@@ -2,8 +2,10 @@
 
 function getCompanyId(){
 	$company_id = '';
-	if($_SESSION["role"] != "arom"){
-            $company_id = $_SESSION["company_id"];
+	if(isset($_SESSION["role"])){
+		if($_SESSION["role"] != "super_admin"){
+	            $company_id = $_SESSION["company_id"];
+	    }
     }
 
 	return $company_id;
@@ -50,7 +52,7 @@ function get_entiry_url($module_name = '',$mode = '',$id=""){
 		case 'employee_leave':
 			switch ($mode) {
 				case 'List':
-					$url = base_url()."leave-allocation.html";
+					$url = base_url()."leave-list.html";
 					break;
 			}
 			break;
@@ -247,6 +249,57 @@ function getNumberFormate($value = ''){
 }
 function removeNumberFormate($value = ''){
 	return str_replace(",", "",$value);
+}
+function amountWordConvertor($amount = 0){
+	$no = floor($amount);
+   	$point = round($amount - $no, 2) * 100;;
+   	$amount_val = wordConvertor($no);
+   	$amount_in_word = $amount_val."Only";
+   	$paisa_in_word = '';
+   	if($point > 0){
+   		$paisa_val = wordConvertor($point);
+   		$paisa_in_word = " And ".$paisa_val . " Paise";
+   	}
+   	$word_val = "Indian Rupee ".$amount_in_word.$paisa_in_word;
+   	return $word_val;
+   	
+}
+function wordConvertor($amount = 0){
+	$no = $amount;
+   $hundred = null;
+   $digits_1 = strlen($no);
+   $i = 0;
+   $str = array();
+   $words = array('0' => '', '1' => 'One', '2' => 'Two',
+    '3' => 'Three', '4' => 'Four', '5' => 'Five', '6' => 'Six',
+    '7' => 'Seven', '8' => 'Eight', '9' => 'Nine',
+    '10' => 'Ten', '11' => 'Eleven', '12' => 'Twelve',
+    '13' => 'Thirteen', '14' => 'Fourteen',
+    '15' => 'Fifteen', '16' => 'Sixteen', '17' => 'Seventeen',
+    '18' => 'Eighteen', '19' =>'Nineteen', '20' => 'Twenty',
+    '30' => 'Thirty', '40' => 'Forty', '50' => 'Fifty',
+    '60' => 'Sixty', '70' => 'Seventy',
+    '80' => 'Eighty', '90' => 'Ninety');
+   $digits = array('', 'Hundred', 'Thousand', 'Lakh', 'Crore');
+   while ($i < $digits_1) {
+     $divider = ($i == 2) ? 10 : 100;
+     $number = floor($no % $divider);
+     $no = floor($no / $divider);
+     $i += ($divider == 10) ? 1 : 2;
+     if ($number) {
+        $plural = (($counter = count($str)) && $number > 9) ? 's' : null;
+        $hundred = ($counter == 1 && $str[0]) ? ' And ' : null;
+        $str [] = ($number < 21) ? $words[$number] .
+            " " . $digits[$counter] . $plural . " " . $hundred
+            :
+            $words[floor($number / 10) * 10]
+            . " " . $words[$number % 10] . " "
+            . $digits[$counter] . $plural . " " . $hundred;
+     } else $str[] = null;
+  }
+  $str = array_reverse($str);
+  $result = implode('', $str);
+  return $result;
 }
 
 

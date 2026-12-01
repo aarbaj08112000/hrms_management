@@ -5,7 +5,7 @@
         </div>
         <div class="sub-header-right pull-right">
           <div class="timesheet-summary icon-box">
-            {if in_array($user_data['role'],["arom"])}
+            {if in_array($user_data['role'],["super_admin"])}
             <div class="timesheet-summary-lst"  >
               <a href="add-company.html?id={$id}" title="Edit"><button type="button" class="btn btn-primary add-designation add-leave add-action">
                 <span>Edit</span>

@@ -1,3 +1,4 @@
+
 :root{
   --even-row-bg:#f9f9f9;
   --odd-row-bg:#ffffff;
@@ -262,44 +263,44 @@ body.dashboard-page-body .main-middle-container .sub-header{
   font-size: 20px !important;
 }
 .container-fluid i.la-edit {
-  font-size: 25px !important;
+  /*font-size: 25px !important;*/
   color: #5D87FF !important;
   cursor: pointer;
 }
 .container-fluid i.la-check-circle {
-   font-size: 33px !important;
+   /*font-size: 33px !important;*/
     color: #62b862 !important;
     cursor: pointer;
 }
 .container-fluid i.la-check-circle {
-   font-size: 33px !important;
+   /*font-size: 33px !important;*/
     color: #62b862 !important;
     cursor: pointer;
 }
 .container-fluid i.la-times-circle {
-  font-size: 33px !important;
+  /*font-size: 33px !important;*/
     color: #ff0000 !important;
     cursor: pointer;
 }
 .container-fluid i.ti-user-edit {
-  font-size: 33px !important;
+  /*font-size: 33px !important;*/
     color: #11d611 !important;
     cursor: pointer;
 }
 .container-fluid i.ti-trash {
-  font-size: 33px !important;
+  /*font-size: 33px !important;*/
     color: #f71919 !important;
     cursor: pointer;
 }
 
 .container-fluid i.ti-download {
-  font-size: 33px !important;
+  /*font-size: 33px !important;*/
     color: #0080FF !important;
     cursor: pointer;
 }
 
 .container-fluid i.ti-license {
-  font-size: 33px !important;
+  /*font-size: 33px !important;*/
     color: #f71919 !important;
     cursor: pointer;
 }
@@ -463,11 +464,12 @@ body.dashboard-page-body .main-middle-container .sub-header{
  background: #5D87FF !important;
 }
 .year-drop-down {
-  background: #ffffff !important;
+  /*background: #ffffff !important;*/
       border-radius: 6px;
 }
 .year-drop-down  .selection .select2-selection {
   border: none !important;
+      height: 44px !important;
 }
 .year-drop-down  .select2-container--default  {
       width: 205px !important;
@@ -490,11 +492,13 @@ body.dashboard-page-body .main-middle-container .sub-header{
       padding-left: 19px !important;
 }
 .timesheet-container .custom-content-table-with-fixed-column.data_table_block {
-    overflow-y: auto;
-    height: calc(100vh - 185px);
+    /*overflow-y: auto;*/
+    /*height: calc(100vh - 185px);*/
 }
 
 
 .modal-body label.error{
   font-size: 15px;
 }
+
+

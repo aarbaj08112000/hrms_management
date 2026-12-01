@@ -170,7 +170,7 @@ const company_address = {
         $('#bank_address_'+index).rules('add', {
             required: true,
             messages: {
-                required: "Please enter bank address."
+                required: "Please enter branch name."
             }
         });
         $('#ifsc_code_'+index).rules('add', {
@@ -444,7 +444,7 @@ const company_address = {
                         }, 2000);
                       } else {
                         // toastr.error(msg);
-                        toaster("fails",msg);
+                        toaster("warning",msg);
                       }
                      },1000)
                   },

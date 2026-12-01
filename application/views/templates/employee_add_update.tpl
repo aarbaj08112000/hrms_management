@@ -1,11 +1,10 @@
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css" />
 <link rel="stylesheet" href="public/css/employee.css" />
 <link rel="stylesheet" href="public/css/steper.css" />
 <div class="main-middle-container">
 	<div class="sub-header att-sub-header">
     <div class="sub-header-left pull-left">
-        <h3>{if $mode == 'Add'}Add Employee{else}Update Employee{/if}</h3>
+        <h3>{if $mode == 'Add'}Add{else}Update{/if}</h3>
         
     </div>
     <div class="sub-header-right pull-right">
@@ -58,22 +57,22 @@
                                                 <div class="row mb-3">
                                                     <div class="col">
                                                         <label for="first_name" class="form-label">First Name <span class="star_required">*</span></label>
-                                                        <input type="text" class="form-control" id="first_name" name="first_name" value="{$employee_data['first_name']}" placeholder="First Name" />
+                                                        <input type="text" class="form-control" id="first_name" name="first_name" value="{$employee_data['first_name']}" placeholder="Enter First Name" />
                                                     </div>
                                                     <div class="col">
                                                         <label for="middle_name" class="form-label">Middle Name </label>
-                                                        <input type="text" class="form-control" id="middle_name" name="middle_name" value="{$employee_data['middle_name']}" placeholder=" Middle Name" />
+                                                        <input type="text" class="form-control" id="middle_name" name="middle_name" value="{$employee_data['middle_name']}" placeholder="Enter Middle Name" />
                                                     </div>
                                                     <div class="col">
                                                         <label for="last_name" class="form-label">Last Name <span class="star_required">*</span></label>
-                                                        <input type="text" class="form-control" id="last_name" name="last_name" value="{$employee_data['last_name']}" placeholder="Last Name" />
+                                                        <input type="text" class="form-control" id="last_name" name="last_name" value="{$employee_data['last_name']}" placeholder="Enter Last Name" />
                                                     </div>
                                                 </div>
 
                                                 <div class="row mb-3">
                                                     <div class="col">
                                                         <label for="email" class="form-label">Email <span class="star_required">*</span></label>
-                                                        <input type="email" class="form-control" id="email" name="email" value="{$employee_data['email']}" placeholder="Email" />
+                                                        <input type="email" class="form-control" id="email" name="email" value="{$employee_data['email']}" placeholder="Enter Email" />
                                                     </div>
 
                                                     <div class="col dob">
@@ -90,14 +89,14 @@
                                                     <div class="col mobile_number">
                                                         <div class="form-group mb-1">
                                                             <label for="mobile_number" class="w-100 form-label">Mobile Number <span class="star_required">*</span></label>
-                                                            <input type="text" class="form-control tel-input" id="mobile_number" name="mobile_number" placeholder="Mobile Number" value="{$employee_data['mobile_number']}"/>
+                                                            <input type="text" class="form-control tel-input" id="mobile_number" name="mobile_number" placeholder="Enter Mobile Number" value="{$employee_data['mobile_number']}"/>
                                                         </div>
                                                     </div>
 
                                                     <div class="col secondary_number">
                                                         <div class="form-group mb-1">
                                                             <label for="secondary_number" class="w-100 form-label">Secondary Mobile Number </label>
-                                                            <input type="text" class="form-control tel-input" id="secondary_number" name="secondary_number" placeholder="Secondary Mobile Number" value="{$employee_data['secondary_mobile_number']}" />
+                                                            <input type="text" class="form-control tel-input" id="secondary_number" name="secondary_number" placeholder="Enter Secondary Mobile Number" value="{$employee_data['secondary_mobile_number']}" />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -201,7 +200,7 @@
                                             </div>
                                             <div class="form-contain">
                                                 <div class="row mb-3">
-                                                    <div class="col-6" {if $role != 'arom'} style="display: none" {/if}>
+                                                    <div class="col-6" {if $role != 'super_admin'} style="display: none" {/if}>
                                                         <label for="country" class="form-label">Company <span class="star_required">*</span></label>
                                                         <select class="form-select form-control" name="company" id="company">
                                                             <option value="">Select Company</option>
@@ -283,14 +282,14 @@
 
                                                 <div class="row mb-3">
                                                 	<div class="col employement_date">
-                                                        <label for="dob" class="form-label">Joning Date <span class="star_required">*</span></label>
+                                                        <label for="dob" class="form-label">Joining Date <span class="star_required">*</span></label>
                                                         <div class="input-group">
-                                                            <input type="text" class="form-control" id="employement_date" name="employement_date" placeholder="Joning Date" value="{getDatePickerFormat($employee_data['employment_date'])}" />
+                                                            <input type="text" class="form-control" id="employement_date" name="employement_date" placeholder="Select Joining Date" value="{getDatePickerFormat($employee_data['employment_date'])}" />
 
                                                             <span class="input-group-text date-picker-addon"><i class="las la-calendar-alt"></i></span>
                                                         </div>
                                                     </div>
-                                                    <div class="col ">
+                                                    <div class="col col-6 ">
                                                         <div>
                                                             <label for="week_off" class="form-label">Week Off <span class="star_required">*</span></label>
                                                         </div>
@@ -311,13 +310,13 @@
                                                     <div class="col col-6 work_mobile_number">
                                                         <div class="form-group mb-1">
                                                             <label for="work_mobile_number" class="w-100 form-label">Work Mobile Number <span class="star_required">*</span></label>
-                                                            <input type="text" class="form-control tel-input" id="work_mobile_number" name="work_mobile_number" placeholder="Work Mobile Number" value="{$employee_data['work_mobile_number']}"/>
+                                                            <input type="text" class="form-control tel-input" id="work_mobile_number" name="work_mobile_number" placeholder="Enter Work Mobile Number" value="{$employee_data['work_mobile_number']}"/>
                                                         </div>
                                                     </div>
                                                 
                                                 	<div class="col col-6 ">
                                                         <label for="work_email" class="form-label">Work Email <span class="star_required">*</span></label>
-                                                        <input type="email" class="form-control" id="work_email" name="work_email" placeholder="Work Email" value="{$employee_data['work_email']}"/>
+                                                        <input type="email" class="form-control" id="work_email" name="work_email" placeholder="Enter Work Email" value="{$employee_data['work_email']}"/>
                                                     </div>
                                                     
                                                 </div>
@@ -326,7 +325,7 @@
                                                         <div class="form-group mb-0">
                                                             <label for="overtime_allow" class="form-label">Overtime Allowed <span class="star_required">*</span></label><br />
                                                             <div class="form-check form-check-inline mt-2">
-                                                                <input class="form-check-input form-control" type="radio" name="overtime_allow" id="yes" value="Yes" {{if $employee_data['over_time_allow'] == 'Yes'}} checked {{/if}}/>
+                                                                <input class="form-check-input form-control" type="radio" name="overtime_allow" id="yes" value="Yes" {{if $employee_data['over_time_allow'] == 'Yes' || $mode == 'Add'}} checked {{/if}}/>
                                                                 <label class="form-check-label" for="yes">Yes</label>
                                                             </div>
                                                             <div class="form-check form-check-inline mt-2">
@@ -339,7 +338,7 @@
                                                         <label for="work_email" class="form-label">Overtime Rate (Per Hour) <span class="star_required">*</span></label>
                                                         <div class="input-group ">
                                                             <span class="input-group-text prefix-block"><i class="ti ti-currency-rupee"></i></span>
-                                                            <input type="text" class="form-control w-auto number-formatter" id="overtime_rate_per_hour" name="overtime_rate_per_hour" placeholder="Overtime Rate" value="{getNumberFormate($employee_data['overtime_rate_per_hour'])}"/>
+                                                            <input type="text" class="form-control w-auto number-formatter" id="overtime_rate_per_hour" name="overtime_rate_per_hour" placeholder="Enter Overtime Rate" value="{getNumberFormate($employee_data['overtime_rate_per_hour'])}"/>
                                                             
                                                         </div>
                                                     </div>
@@ -386,18 +385,18 @@
                                                 <div class="row mb-3">
                                                     <div class="col-6">
                                                         <label for="city" class="form-label">City <span class="star_required">*</span></label>
-                                                        <input type="text" class="form-control" id="city" name="city" placeholder="City" value="{$employee_data['city']}"/>
+                                                        <input type="text" class="form-control" id="city" name="city" placeholder="Enter City" value="{$employee_data['city']}"/>
                                                     </div>
                                                     <div class="col-6">
                                                         <label for="address" class="form-label">Address <span class="star_required">*</span></label>
-                                                        <input type="text" class="form-control" id="address" name="address" placeholder="Address" 
+                                                        <input type="text" class="form-control" id="address" name="address" placeholder="Enter Address" 
                                                         value="{$employee_data['address']}" />
                                                     </div>
                                                 </div>
                                                 <div class="row mb-3">
                                                     <div class="col-6 col">
                                                         <label for="zipcode" class="form-label">Zip code <span class="star_required">*</span></label>
-                                                        <input type="text" class="form-control" id="zipcode" name="zipcode" placeholder="Zip code"  value="{$employee_data['zipcode']}"/>
+                                                        <input type="text" class="form-control" id="zipcode" name="zipcode" placeholder="Enter Zip code"  value="{$employee_data['zipcode']}"/>
                                                     </div>
                                                 </div>
                                             </div>
@@ -409,21 +408,21 @@
                                                 <div class="row mb-3">
                                                     <div class="col">
                                                         <label for="aadhar_number" class="form-label">Aadhar Number <span class="star_required">*</span></label>
-                                                        <input type="text" class="form-control" id="aadhar_number" name="aadhar_number" placeholder="Aadhar Number" value="{$employee_data['aadhar_number']}"/>
+                                                        <input type="text" class="form-control" id="aadhar_number" name="aadhar_number" placeholder="Enter Aadhar Number" value="{$employee_data['aadhar_number']}"/>
                                                     </div>
                                                     <div class="col">
                                                         <label for="pan_card_number" class="form-label">PAN Card Number <span class="star_required">*</span></label>
-                                                        <input type="text" class="form-control" id="pan_card_number" name="pan_card_number" placeholder="PAN Card Number" value="{$employee_data['pan_card_number']}"/>
+                                                        <input type="text" class="form-control" id="pan_card_number" name="pan_card_number" placeholder="Enter PAN Card Number" value="{$employee_data['pan_card_number']}"/>
                                                     </div>
                                                 </div>
                                                 <div class="row mb-3">
                                                     <div class="col">
                                                         <label for="pf_number" class="form-label">PF Number </label>
-                                                        <input type="text" class="form-control" id="pf_number" name="pf_number" placeholder="PF Number " value="{$employee_data['pf_number']}"/>
+                                                        <input type="text" class="form-control" id="pf_number" name="pf_number" placeholder="Enter PF Number " value="{$employee_data['pf_number']}"/>
                                                     </div>
                                                     <div class="col">
                                                         <label for="uan_number" class="form-label">UAN Number </label>
-                                                        <input type="text" class="form-control" id="uan_number" name="uan_number" placeholder="UAN Number " value="{$employee_data['uan_number']}"/>
+                                                        <input type="text" class="form-control" id="uan_number" name="uan_number" placeholder="Enter UAN Number " value="{$employee_data['uan_number']}"/>
                                                     </div>
                                                 </div>
                                             </div>
@@ -435,21 +434,21 @@
                                                 <div class="row mb-3">
                                                     <div class="col">
                                                         <label for="degree_name" class="form-label">Degree<span class="star_required">*</span></label>
-                                                        <input type="text" class="form-control" id="degree_name" name="degree_name" placeholder="Degree" value="{$employee_data['education_degree']}"/>
+                                                        <input type="text" class="form-control" id="degree_name" name="degree_name" placeholder="Enter Degree" value="{$employee_data['education_degree']}"/>
                                                     </div>
                                                     <div class="col">
                                                         <label for="education_field" class="form-label">Field <span class="star_required">*</span></label>
-                                                        <input type="text" class="form-control" id="education_field" name="education_field" placeholder="Field" value="{$employee_data['education_feild']}"/>
+                                                        <input type="text" class="form-control" id="education_field" name="education_field" placeholder="Enter Field" value="{$employee_data['education_feild']}"/>
                                                     </div>
                                                 </div>
                                                 <div class="row mb-3">
                                                     <div class="col">
                                                         <label for="college_name" class="form-label">College Name<span class="star_required">*</span></label>
-                                                        <input type="text" class="form-control" id="college_name" name="college_name" placeholder="College Name" value="{$employee_data['education_college']}"/>
+                                                        <input type="text" class="form-control" id="college_name" name="college_name" placeholder="Enter College Name" value="{$employee_data['education_college']}"/>
                                                     </div>
                                                     <div class="col">
                                                         <label for="pass_out_year" class="form-label">Pass Out Year <span class="star_required">*</span></label>
-                                                        <input type="number" class="form-control" id="pass_out_year" name="pass_out_year" placeholder="Pass Out Year" value="{$employee_data['education_pass_out_year']}"/>
+                                                        <input type="number" class="form-control" id="pass_out_year" name="pass_out_year" placeholder="Enter Pass Out Year" value="{$employee_data['education_pass_out_year']}"/>
                                                     </div>
                                                 </div>
                                             </div>

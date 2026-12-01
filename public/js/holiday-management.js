@@ -317,7 +317,7 @@ function makeTable(data) {
         info: true,
         autoWidth: true,
         lengthChange: true,
-        "scrollY": "68vh",
+        
         ajax: {
             data: {'search':data},    
             url: "holiday/holiday_management_data",

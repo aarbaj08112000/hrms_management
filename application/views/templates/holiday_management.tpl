@@ -118,8 +118,7 @@
 <link rel="stylesheet" href="public/css/holiday_management.css" />
 <style type="text/css">
 	.timesheet-container .custom-content-table-with-fixed-column {
-    overflow-y: auto;
-    height: unset;
+    
 
 }
 </style>

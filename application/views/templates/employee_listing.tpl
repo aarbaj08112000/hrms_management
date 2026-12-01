@@ -1,3 +1,7 @@
+<!-- salary calender  -->
+<link rel="stylesheet" href="public/css/plugin/SemanticCalender/semantic_calender.css" />
+<script src="public/js/plugin/SemanticCalender/semantic_calender.js"></script>
+<!-- salary calender  -->
 <div class="main-middle-container">
     <aside class="right-sidebar">
     <!-- Sidebar scroll-->
@@ -139,7 +143,7 @@
 </aside>
     <div class="sub-header att-sub-header">
         <div class="sub-header-left pull-left">
-            <h3>Employee List</h3>
+            <h3>Listing</h3>
         </div>
         <div class="sub-header-right pull-right">
           <div class="timesheet-summary icon-box">
@@ -269,27 +273,38 @@
       </div>
     </div>
 </div>
-<div class="modal fade" id="active_block" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+<div class="modal fade" id="salary_block" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
-      <input type="hidden" value="" id="activate-employee-id">
-      <input type="hidden" value="" id="mode-action">
       <div class="modal-header border-bottom">
-        <h4 class="modal-title" id="exampleModalToggleLabel">Employee Account Activation</h4>
+        <h4 class="modal-title" id="exampleModalToggleLabel">Employee Salary Slip</h4>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body border-bottom" style="font-size: 26px;font-weight: 600;">
-        Are you sure want to activate this account?
+      <div class="modal-body " style="font-size: 26px;font-weight: 600;">
+       
+        <div class="row mt-3">
+            <div class="col-5 text-end">
+                <input type="hidden" value="1" id="employee-id-val">
+                <div class="ms-3 mt-2">
+                    <p class="fs-3  fw-bold">Month/Year </p>                                   
+                </div>
+            </div>
+            <div class="col-7 text-start ">
+                <div class="input-group ui calendar w-75" id="salary_month_year">
+                    <input type="text"  placeholder="Salary slip month" class="form-control hasDatepicker valid"> 
+                    <span class="input-group-text time-picker-addon"><i class="las ti ti-calendar-month"></i></span>
+                </div>
+                <label class="error salary_month_year_error" style="display: none;">Please select salary slip month.</label>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <button class="btn btn-primary submit-salary-date" style="font-size: 15px;">Pay Slip Download</button>
+        </div>
       </div>
-      <div class="modal-footer">
-        
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="font-size: 19px;">No</button>
-        <button class="btn btn-primary submit-active" style="font-size: 19px;">Yes</button>
-      </div>
+      
     </div>
   </div>
 </div>
-
 <div class="modal fade" id="edit_approve_block" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered modal-xl">
     <div class="modal-content">
@@ -335,5 +350,5 @@
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
-<script type="text/javascript" src="public/js/employee_listing.js"></script>
+<script type="text/javascript" src="public/js/employee_listing.js?v=2"></script>
 {include file="footer.tpl" }
