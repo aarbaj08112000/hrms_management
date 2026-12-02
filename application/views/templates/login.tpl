@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HRMS — Sign In</title>
-  <link rel="shortcut icon" type="image/png" href="public/assets/images/logos/favicon.png" />
+  <title>{{if !empty($company_name)}}{{$company_name}} — {{/if}}HRMS — Sign In</title>
+  <link rel="icon" type="image/png" href="public/assets/images/logos/favicon.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="public/assets/images/logos/favicon.png?v=2" />
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   {literal}
   <script id="tailwind-config">

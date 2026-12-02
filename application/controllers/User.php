@@ -27,6 +27,11 @@ class User extends MY_controller
             if ($data != "") {
                 $data = (array) json_decode($data, true);
                 $remember_data["user_name"] = $data["user_name"] ?? "";
+                if (!empty($data["password"])) {
+                    $this->load->library("encryption");
+                    $decrypted = $this->encryption->decrypt($data["password"]);
+                    $remember_data["password"] = ($decrypted !== false) ? $decrypted : "";
+                }
                 $remember_data["remember_data"] = !empty($remember_data["user_name"]) ? "Yes" : "No";
             }
         }
@@ -85,8 +90,10 @@ class User extends MY_controller
                         if (
                             array_key_exists("remember", $this->input->post())
                         ) {
+                            $this->load->library("encryption");
                             $user_data = [
                                 "user_name" => $email,
+                                "password"  => $this->encryption->encrypt($password),
                             ];
                             $this->input->set_cookie([
                                 "name"     => "remember_me_user",

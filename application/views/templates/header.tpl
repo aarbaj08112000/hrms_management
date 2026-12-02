@@ -5,8 +5,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HRMS</title>
-  <link rel="shortcut icon" type="image/png" href="public/assets/images/logos/favicon.png" />
+  <title>{{if !empty($user_data['company_name'])}}{{$user_data['company_name']}} — {{/if}}HRMS</title>
+  <link rel="icon" type="image/png" href="public/assets/images/logos/favicon.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="public/assets/images/logos/favicon.png?v=2" />
   <link rel="stylesheet" href="public/assets/css/styles.min.css" />
   <link rel="stylesheet" href="public/assets/css/responsive_page.css" />
   <link href="public/css/plugin/line_awesome/line_awesome.css" rel="stylesheet" />
