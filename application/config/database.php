@@ -97,24 +97,8 @@ $db['default'] = array(
 
 // https://databases.000webhost.com/index.php?route=/sql&db=id21941327_hrms&table=employee_attendance&pos=0
 
-// $db['default'] = array(
-// 	'dsn'	=> '',
-// 	'hostname' => 'localhost',
-//     'username' => 'id21941327_hrms',
-//     'password' => 'Hrms@123',
-// 	'database' => 'id21941327_hrms',
-// 	'dbdriver' => 'mysqli',
-// 	'dbprefix' => '',
-// 	'pconnect' => FALSE,
-// 	'db_debug' => (ENVIRONMENT !== 'production'),
-// 	'cache_on' => FALSE,
-// 	'cachedir' => '',
-// 	'char_set' => 'utf8',
-// 	'dbcollat' => 'utf8_general_ci',
-// 	'swap_pre' => '',
-// 	'encrypt' => FALSE,
-// 	'compress' => FALSE,
-// 	'stricton' => FALSE,
-// 	'failover' => array(),
-// 	'save_queries' => TRUE
-// );
+if($_SERVER['SERVER_NAME'] == 'hrms.codecrafterinfotech.in'){
+	$db['default']['username'] = 'u875583157_hrms_managment';
+	$db['default']['password'] = 'Hrms@#2022';
+	$db['default']['database'] = 'u875583157_hrms_managment';
+}	
