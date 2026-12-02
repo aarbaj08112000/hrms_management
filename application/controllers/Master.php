@@ -311,4 +311,51 @@ class Master extends MY_controller
         
     }
 
+    /**
+     * Return JSON summary for the Department right-side Quick View drawer.
+     */
+    public function department_quick_view()
+    {
+        $id = (int) $this->input->get('id');
+        if ($id <= 0) {
+            echo json_encode(['success' => 0]);
+            exit();
+        }
+        $dept = $this->db->select('dm.*, cm.company_name, CONCAT(add_emp.first_name, " ", add_emp.last_name) as added_by_name')
+            ->from('department_master as dm')
+            ->join('companies as cm', 'cm.company_id = dm.company_id', 'left')
+            ->join('employee_master as add_emp', 'add_emp.employee_id = dm.added_by', 'left')
+            ->where('dm.department_id', $id)
+            ->get()
+            ->row_array();
+
+        if (empty($dept)) {
+            echo json_encode(['success' => 0]);
+            exit();
+        }
+
+        $emp_count = (int) $this->db->where('department', $id)->where('sys_record_delete !=', 1)->count_all_results('employee_master');
+        $designations = $this->db->select('designation_name, grads')
+            ->from('designation_master')
+            ->where('department_id', $id)
+            ->get()
+            ->result_array();
+
+        echo json_encode([
+            'success' => 1,
+            'data' => [
+                'department_id' => $id,
+                'department_name' => $dept['departmen_name'] ?? '',
+                'department_code' => $dept['department_code'] ?? '',
+                'company_name' => $dept['company_name'] ?? '',
+                'added_by' => trim((string) ($dept['added_by_name'] ?? '')) ?: '--',
+                'added_date' => !empty($dept['added_date']) ? date('d M Y', strtotime($dept['added_date'])) : '--',
+                'updated_date' => !empty($dept['updated_date']) ? date('d M Y', strtotime($dept['updated_date'])) : '--',
+                'employee_count' => $emp_count,
+                'designations' => $designations,
+            ]
+        ]);
+        exit();
+    }
+
 }

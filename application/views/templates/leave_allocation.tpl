@@ -157,7 +157,7 @@
 		<div class="timesheet-container">
 
 			<div class="custom-modal-content custom-content-table-with-fixed-column ">
-				<table width="100%" border="1" cellspacing="0" cellpadding="0" class="table leave-list-table" style="border-collapse: collapse;" border-color="#e1e1e1" id="leave-allocation-table">
+				<table width="100%" border="1" cellspacing="0" cellpadding="0" class="table leave-list-table stitch-qv-table" data-qv-col="0" data-qv-title="Leave Allocation Details" data-qv-icon="ti ti-calendar-plus" data-qv-edit=".edit_leave_allocation" data-qv-edit-label="Edit Allocation" style="border-collapse: collapse;" border-color="#e1e1e1" id="leave-allocation-table">
 					<thead>
 						<tr class="text-center">
 							<th scope="col">Department Name</th>
@@ -174,7 +174,7 @@
 						{foreach $data as $data_index => $data_row}
 						<tr class="leave-request-row">
 							<td>{$data_row.departmen_name} ({$data_row.department_code})</td>
-							<td>{$data_row.designation_name} (Grade - {$data_row.grads})</td>
+							<td class="stitch-qv-cell" data-qv-type="designation-cell">{$data_row.designation_name} (Grade - {$data_row.grads})</td>
 							<td>{$data_row.sick_leave}</td>
 							<td>{$data_row.paid_leave}</td>
 							<td>{$data_row.casual_leave}</td>

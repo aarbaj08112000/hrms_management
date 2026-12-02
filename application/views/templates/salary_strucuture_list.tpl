@@ -210,8 +210,8 @@
 
 						{foreach $salary_strucuture as $salary_strucuture_index => $salary_strucuture_row}
 							<tr class="department-request-row">
-								<td>{{$salary_strucuture_row.department}}</td>
-								<td>{{$salary_strucuture_row.designation}}</td>
+								<td class="stitch-qv-cell" data-qv-type="auto" data-qv-title="Salary Structure Details" data-qv-icon="ti ti-file-invoice" data-qv-edit="a" data-qv-edit-label="Edit Structure">{{$salary_strucuture_row.department}}</td>
+								<td class="stitch-qv-cell" data-qv-type="designation-cell">{{$salary_strucuture_row.designation}}</td>
 								<td>{{getNumberFormate($salary_strucuture_row.ctc_value)}}</td>
 								<td>{{$salary_strucuture_row.added_by_name}}</td>
 								<td>{{date_formater($salary_strucuture_row.added_date)}}</td>

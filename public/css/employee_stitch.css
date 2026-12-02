@@ -1,0 +1,1021 @@
+/* Stitch Add/Update Employee Design (CSS-only, preserves all existing JS & validation) */
+.main-middle-container {
+  max-width: 1755px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+  padding-bottom: 48px !important;
+}
+
+.main-middle-container .inner-container .outer-div-box {
+  min-height: auto !important;
+  align-items: flex-start !important;
+}
+
+.main-middle-container .inner-container .row.justify-content-center {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  --bs-gutter-x: 0;
+}
+
+.main-middle-container .col-xxl-11 {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 !important;
+}
+
+.main-middle-container .card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.main-middle-container .card > .card-body {
+  padding: 0 !important;
+}
+
+/* 3-Step Horizontal Stitch Progress Stepper */
+.step-bar {
+  background: #ffffff;
+  border: 1px solid #e2e0ec;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+#progressbar {
+  width: 100% !important;
+  left: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  overflow: visible !important;
+}
+
+#progressbar li {
+  width: 100% !important;
+  float: none !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f8f7fc;
+  border: 1px solid #e2e0ec;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 600;
+  color: #1b1b24 !important;
+  transition: all 0.15s ease;
+}
+
+#progressbar li::before,
+#progressbar li::after {
+  display: none !important;
+  content: none !important;
+}
+
+#progressbar li .icon-div {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  border: 0 !important;
+  background: #e4e1ee !important;
+  color: #464555 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#progressbar li .icon-div i {
+  font-size: 17px !important;
+}
+
+#progressbar li.active_step {
+  background: #eef2ff !important;
+  border-color: #4f46e5 !important;
+}
+
+#progressbar li.active_step .icon-div {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+#progressbar li.active:not(.active_step) {
+  background: #ffffff !important;
+  border-color: #e2e0ec !important;
+}
+
+#progressbar li.active:not(.active_step) .icon-div {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  position: relative;
+}
+
+#progressbar li.active:not(.active_step) .icon-div i {
+  display: none !important;
+}
+
+#progressbar li.active:not(.active_step) .icon-div::before {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 6px;
+  border-left: 2.5px solid #ffffff;
+  border-bottom: 2.5px solid #ffffff;
+  transform: rotate(-45deg);
+  margin-top: -2px;
+}
+
+#progressbar li.step-first-block::after {
+  display: inline-block !important;
+  content: "1. Personal & Work" !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  color: #1b1b24;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#progressbar li.step-second-block::after {
+  display: inline-block !important;
+  content: "2. Address & Education" !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  color: #1b1b24;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#progressbar li.step-third-block::after {
+  display: inline-block !important;
+  content: "3. Bank Details" !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  color: #1b1b24;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Main Form Card */
+#employee_registration {
+  background: #ffffff;
+  border: 1px solid #e2e0ec;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+#employee_registration .title-block {
+  border-bottom: 1px solid #e2e0ec;
+  padding-bottom: 10px;
+  margin: 0 0 18px 0 !important;
+}
+
+#employee_registration .title-block label.h3 {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #1b1b24 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Validation Error Spacing (scoped to this form only) */
+#employee_registration .error {
+  margin-bottom: 0px !important;
+}
+
+/* Labels & Inputs */
+#employee_registration .form-label {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #1b1b24 !important;
+  margin-bottom: 6px !important;
+}
+
+#employee_registration .form-control,
+#employee_registration .form-select {
+  min-height: 42px;
+  border-radius: 8px !important;
+  border: 1px solid #e2e0ec !important;
+  background-color: #ffffff !important;
+  font-size: 14px !important;
+  color: #1b1b24 !important;
+  padding: 8px 14px;
+}
+
+#employee_registration .form-control:focus,
+#employee_registration .form-select:focus {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px #eef2ff !important;
+  outline: none;
+}
+
+/* Input Groups (Overtime Rate rupee prefix, Date Picker addon, Password eye) */
+#employee_registration .input-group {
+  flex-wrap: nowrap;
+  align-items: center;
+  border: 1px solid #e2e0ec !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#employee_registration .input-group:focus-within {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px #eef2ff !important;
+}
+
+#employee_registration .input-group > .form-control {
+  height: 40px !important;
+  min-height: 40px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+#employee_registration .input-group .prefix-block {
+  background: #f8f7fc !important;
+  border: 0 !important;
+  border-right: 1px solid #e2e0ec !important;
+  border-radius: 0 !important;
+  color: #64748b !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  height: 40px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+#employee_registration .input-group .number-formatter {
+  flex: 1 1 auto !important;
+  width: 1% !important;
+}
+
+#employee_registration .input-group .date-picker-addon {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #464555 !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#employee_registration .input-group .date-picker-addon i {
+  line-height: 1 !important;
+  font-size: 18px !important;
+}
+
+#employee_registration .form-check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 0 !important;
+  margin-right: 18px;
+}
+
+#employee_registration .form-check-inline .form-check-label {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: #1b1b24 !important;
+  cursor: pointer;
+}
+
+#employee_registration input[type="radio"].form-check-input {
+  width: 16px !important;
+  height: 16px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  float: none !important;
+  flex-shrink: 0;
+  border-radius: 50% !important;
+  border: 1.5px solid #cbd5e1 !important;
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+#employee_registration input[type="radio"].form-check-input:checked {
+  background-color: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+}
+
+#employee_registration .select2-container {
+  width: 100% !important;
+}
+
+#employee_registration .select2-container--default .select2-selection--single {
+  display: flex;
+  align-items: center;
+  height: 42px !important;
+  border-radius: 8px !important;
+  border: 1px solid #e2e0ec !important;
+  background-color: #ffffff !important;
+}
+
+#employee_registration .select2-container--default .select2-selection--single .select2-selection__rendered {
+  line-height: 40px !important;
+  padding-left: 14px !important;
+  font-size: 14px !important;
+  color: #1b1b24 !important;
+}
+
+#employee_registration .select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 40px !important;
+  top: 1px !important;
+}
+
+/* Form Action Buttons */
+#employee_registration .next,
+#employee_registration .previous,
+#employee_registration .discard {
+  width: auto !important;
+  min-width: auto !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+#employee_registration .next i,
+#employee_registration .previous i {
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+#employee_registration .btn-primary,
+#employee_registration .next,
+#employee_registration .submit {
+  background: #4f46e5 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  padding: 9px 22px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22);
+}
+
+#employee_registration .btn-primary:hover,
+#employee_registration .next:hover,
+#employee_registration .submit:hover {
+  background: #3525cd !important;
+}
+
+#employee_registration .btn-secondary,
+#employee_registration .previous {
+  background: #ffffff !important;
+  border: 1px solid #e2e0ec !important;
+  border-radius: 8px !important;
+  padding: 9px 22px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #1b1b24 !important;
+}
+
+#employee_registration .btn-secondary:hover,
+#employee_registration .previous:hover {
+  background: #f8f7fc !important;
+}
+
+/* Sub-header alignment */
+.main-middle-container .sub-header.att-sub-header {
+  box-shadow: none;
+  background: var(--body-bg);
+  height: 70px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 0px 0px 3px !important;
+  margin: 0px 0px !important;
+  width: calc(100% - 0px);
+}
+
+/* Back to List Header Button */
+.sub-header-right .timesheet-summary,
+.sub-header-right .timesheet-summary-lst,
+.sub-header-right .grid-drop-down {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.sub-header-right .stitch-back-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  min-width: auto !important;
+  height: 38px !important;
+  white-space: nowrap !important;
+  padding: 0 16px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e0ec !important;
+  border-radius: 8px !important;
+  color: #1b1b24 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+.sub-header-right .stitch-back-btn i {
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+.sub-header-right .stitch-back-btn:hover {
+  background: #f8f7fc !important;
+}
+
+/* Section Headers */
+.stitch-section-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+}
+
+.stitch-section-header label.h3 {
+  width: auto !important;
+  float: none !important;
+}
+
+.stitch-required-hint {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Step 1 Profile Avatar Card + Fields */
+.stitch-personal-top {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.stitch-avatar-card {
+  flex: 0 0 220px !important;
+  width: 220px !important;
+  background: #f8f7fc;
+  border: 1px solid #e2e0ec;
+  border-radius: 12px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.stitch-avatar-wrapper {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 10px;
+}
+
+.stitch-avatar-circle {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e4e1ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  position: relative;
+}
+
+.stitch-avatar-placeholder {
+  font-size: 38px;
+  color: #64748b;
+}
+
+.stitch-avatar-circle .update-imeg-file {
+  position: absolute;
+  inset: 0;
+  width: 88px !important;
+  height: 88px !important;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.stitch-avatar-circle .update-imeg-file img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stitch-avatar-cam {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+  cursor: pointer;
+}
+
+.stitch-avatar-cam i {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  display: block;
+}
+
+.stitch-avatar-title {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  margin-bottom: 2px !important;
+}
+
+.stitch-avatar-sub {
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.stitch-file-input {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  pointer-events: none;
+}
+
+.stitch-personal-fields {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+/* Step 3 Bank Details */
+.stitch-bank-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e2e0ec;
+  padding-bottom: 16px;
+}
+
+.stitch-bank-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1b1b24;
+  margin: 0 0 4px 0;
+}
+
+.stitch-bank-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.stitch-add-bank-btn {
+  background: #ffffff !important;
+  color: #4f46e5 !important;
+  border: 1px solid #818cf8 !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: none !important;
+}
+
+.stitch-add-bank-btn:hover {
+  background: #eef2ff !important;
+}
+
+.stitch-bank-card {
+  border: 1px solid #818cf8;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.stitch-bank-card-header {
+  background: #f8f7fc;
+  border-bottom: 1px solid #e2e0ec;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stitch-bank-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b1b24;
+}
+
+.stitch-bank-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #eef2ff;
+  color: #4f46e5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.stitch-bank-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stitch-default-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1b1b24;
+  cursor: pointer;
+  margin: 0 !important;
+}
+
+.stitch-delete-bank {
+  font-size: 18px;
+  color: #dc2626;
+}
+
+.stitch-bank-card-body {
+  padding: 20px;
+}
+
+/* Footer Action Bar */
+.stitch-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8f7fc;
+  border-top: 1px solid #e2e0ec;
+  margin: 24px -28px -24px -28px;
+  padding: 16px 28px;
+  border-radius: 0 0 12px 12px;
+}
+
+.stitch-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#employee_registration .discard {
+  background: #ffffff !important;
+  border: 1px solid #fca5a5 !important;
+  color: #dc2626 !important;
+  border-radius: 8px !important;
+  padding: 9px 20px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+#employee_registration .discard:hover {
+  background: #fef2f2 !important;
+}
+
+@media (max-width: 991.98px) {
+  .stitch-personal-top {
+    flex-direction: column;
+  }
+  .stitch-avatar-card {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* Company Add/Update Page Overrides (2-Step Stepper & #company_form parity) */
+.company-add-page #progressbar {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.company-add-page #progressbar li.step-first-block::after {
+  content: "1. Company Details" !important;
+}
+
+.company-add-page #progressbar li.step-second-block::after {
+  content: "2. Bank Details" !important;
+}
+
+.company-add-page #progressbar:has(li.step-second-block.active_step) li.step-first-block {
+  background: #ffffff !important;
+  border-color: #e2e0ec !important;
+}
+
+.company-add-page #progressbar:has(li.step-second-block.active_step) li.step-first-block .icon-div {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  position: relative;
+}
+
+.company-add-page #progressbar:has(li.step-second-block.active_step) li.step-first-block .icon-div i {
+  display: none !important;
+}
+
+.company-add-page #progressbar:has(li.step-second-block.active_step) li.step-first-block .icon-div::before {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 6px;
+  border-left: 2.5px solid #ffffff;
+  border-bottom: 2.5px solid #ffffff;
+  transform: rotate(-45deg);
+  margin-top: -2px;
+}
+
+#company_form {
+  background: #ffffff;
+  border: 1px solid #e2e0ec;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+#company_form .title-block {
+  border-bottom: 1px solid #e2e0ec;
+  padding-bottom: 10px;
+  margin: 0 0 18px 0 !important;
+}
+
+#company_form .title-block label.h3 {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #1b1b24 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#company_form .error {
+  margin-bottom: 0px !important;
+}
+
+#company_form .form-label {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #1b1b24 !important;
+  margin-bottom: 6px !important;
+}
+
+#company_form .form-control,
+#company_form .form-select {
+  min-height: 42px;
+  border-radius: 8px !important;
+  border: 1px solid #e2e0ec !important;
+  background-color: #ffffff !important;
+  font-size: 14px !important;
+  color: #1b1b24 !important;
+  padding: 8px 14px;
+}
+
+#company_form .form-control:focus,
+#company_form .form-select:focus {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px #eef2ff !important;
+  outline: none;
+}
+
+#company_form .input-group {
+  flex-wrap: nowrap;
+  align-items: center;
+  border: 1px solid #e2e0ec !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#company_form .input-group:focus-within {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px #eef2ff !important;
+}
+
+#company_form .input-group > .form-control {
+  height: 40px !important;
+  min-height: 40px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+#company_form .input-group .date-picker-addon {
+  background: transparent !important;
+  border: 0 !important;
+  color: #464555 !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#company_form .input-group .date-picker-addon i {
+  line-height: 1 !important;
+  font-size: 18px !important;
+}
+
+#company_form .select2-container {
+  width: 100% !important;
+}
+
+#company_form .select2-container--default .select2-selection--single {
+  display: flex;
+  align-items: center;
+  height: 42px !important;
+  border-radius: 8px !important;
+  border: 1px solid #e2e0ec !important;
+  background-color: #ffffff !important;
+}
+
+#company_form .select2-container--default .select2-selection--single .select2-selection__rendered {
+  line-height: 40px !important;
+  padding-left: 14px !important;
+  font-size: 14px !important;
+  color: #1b1b24 !important;
+}
+
+#company_form .select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 40px !important;
+  top: 1px !important;
+}
+
+#company_form .next,
+#company_form .back,
+#company_form .discard,
+#company_form .submit {
+  width: auto !important;
+  min-width: auto !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+#company_form .next i,
+#company_form .back i {
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+#company_form .btn-primary,
+#company_form .next,
+#company_form .submit {
+  background: #4f46e5 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  padding: 9px 22px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22);
+}
+
+#company_form .btn-primary:hover,
+#company_form .next:hover,
+#company_form .submit:hover {
+  background: #3525cd !important;
+}
+
+#company_form .btn-outline-secondary,
+#company_form .back {
+  background: #ffffff !important;
+  border: 1px solid #e2e0ec !important;
+  border-radius: 8px !important;
+  padding: 9px 22px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #1b1b24 !important;
+}
+
+#company_form .btn-outline-secondary:hover,
+#company_form .back:hover {
+  background: #f8f7fc !important;
+}
+
+#company_form .discard {
+  background: #ffffff !important;
+  border: 1px solid #fca5a5 !important;
+  color: #dc2626 !important;
+  border-radius: 8px !important;
+  padding: 9px 20px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+#company_form .discard:hover {
+  background: #fef2f2 !important;
+}
+
+.company-add-page .stitch-avatar-circle .company-logo-preview {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.company-add-page .stitch-avatar-circle .company-logo-preview img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 767.98px) {
+  #progressbar {
+    grid-template-columns: 1fr;
+  }
+  #employee_registration {
+    padding: 18px 16px;
+  }
+  .stitch-bank-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+

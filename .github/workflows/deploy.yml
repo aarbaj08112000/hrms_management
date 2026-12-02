@@ -12,9 +12,20 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Restore last deployed commit SHA
+        id: deploy_cache
+        uses: actions/cache@v4
+        with:
+          path: .deploy-state
+          key: ${{ runner.os }}-hrms-deploy-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-hrms-deploy-
 
       - name: Deploy changed files via lftp
         env:
@@ -22,7 +33,47 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<'EOF'
+          LAST_SHA=""
+          if [ -f .deploy-state/last_sha ]; then
+            LAST_SHA=$(cat .deploy-state/last_sha)
+          fi
+
+          if [ -n "$LAST_SHA" ] && git cat-file -e "$LAST_SHA^{commit}" 2>/dev/null; then
+            echo "Incremental deploy from $LAST_SHA to $GITHUB_SHA"
+            CHANGED_FILES=$(git diff --name-only --diff-filter=ACMRT "$LAST_SHA" HEAD | grep -vE '^(\.git|\.github/|\.history/|node_modules/|README\.md$|SUGGESTED_FEATURES\.md$|credential\.(md|txt)$|application/views/templates_c/|application/logs/|application/cache/|public/uploads/salary_slip/)' || true)
+
+            if [ -z "$CHANGED_FILES" ]; then
+              echo "No deployable files changed."
+            else
+              CMDS="set cmd:fail-exit yes
+          set net:max-retries 3
+          set net:reconnect-interval-base 5
+          set ftp:passive-mode true
+          set ftp:prefer-epsv false
+          set ftp:ssl-allow true
+          set ftp:ssl-force false
+          set ssl:verify-certificate false"
+
+              while IFS= read -r file; do
+                [ -f "$file" ] || continue
+                dir=$(dirname "$file")
+                if [ "$dir" = "." ]; then
+                  CMDS="$CMDS
+          put -O /public_html/ \"$file\""
+                else
+                  CMDS="$CMDS
+          mkdir -p \"/public_html/$dir\" || true
+          put -O \"/public_html/$dir/\" \"$file\""
+                fi
+              done <<< "$CHANGED_FILES"
+
+              CMDS="$CMDS
+          bye"
+              echo "$CMDS" | lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER"
+            fi
+          else
+            echo "First deploy: syncing all files..."
+            lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<'EOF'
           set cmd:fail-exit yes
           set net:max-retries 3
           set net:reconnect-interval-base 5
@@ -31,11 +82,12 @@ jobs:
           set ftp:ssl-allow true
           set ftp:ssl-force false
           set ssl:verify-certificate false
-          mirror -R --verbose --only-newer --parallel=4 \
+          mirror -R --verbose --ignore-time --parallel=4 \
             --exclude-glob .git* \
             --exclude-glob .git/** \
             --exclude-glob .github/** \
             --exclude-glob .history/** \
+            --exclude-glob .deploy-state/** \
             --exclude-glob node_modules/** \
             --exclude-glob README.md \
             --exclude-glob SUGGESTED_FEATURES.md \
@@ -48,6 +100,17 @@ jobs:
             ./ /public_html/
           bye
           EOF
+          fi
+
+          mkdir -p .deploy-state
+          echo "$GITHUB_SHA" > .deploy-state/last_sha
+
+      - name: Save deployed commit SHA cache
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: .deploy-state
+          key: ${{ runner.os }}-hrms-deploy-${{ github.sha }}
 
       - name: Notify WhatsApp after deployment
         if: success()

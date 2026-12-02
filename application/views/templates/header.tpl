@@ -60,7 +60,7 @@
     <link rel="stylesheet" href="public/css/plugin/swal_alert/sweetalert2.css" />
   <!-- swal alert css -->
   <link rel="stylesheet" href="public/css/side_drawer_modal.css" />
-  <link rel="stylesheet" href="public/css/stitch_theme.css?v=16" />
+  <link rel="stylesheet" href="public/css/stitch_theme.css?v=21" />
 
   <!-- jquey -->
     <script src="public/assets/js/plugins/jquer_file.js"></script>
@@ -166,6 +166,9 @@
             <div class="sidebar-user-name">{{$user_data['first_name']}} {{$user_data['middle_name']}} {{$user_data['last_name']}}</div>
             <div class="sidebar-user-role">{{$role|replace:'_':' '}}</div>
           </div>
+          <a href="javascript:void(0)" class="sidebar-logout-btn sign-out-btn" title="Logout">
+            <i class="ti ti-logout"></i>
+          </a>
         </div>
       </div>
       <!-- End Sidebar scroll-->
@@ -359,7 +362,7 @@
             });
 
             var $subLeft = $('.sub-header.att-sub-header .sub-header-left').first();
-            if ($subLeft.length && currentPath !== 'home.html' && !$subLeft.find('.stitch-compact-bc').length) {
+            if ($subLeft.length && currentPath !== 'home.html' && currentPath !== 'holiday.html' && !$subLeft.find('.stitch-compact-bc').length) {
               var routeMap = {
                 'employee-add.html': { section: 'User', page: 'Employee' },
                 'add-company.html': { section: 'Master', page: 'Companies' },

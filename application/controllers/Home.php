@@ -259,13 +259,23 @@ class Home extends MY_Controller
         // $current_date = "2024-04-23";
         $department_member = $this->home_model->get_department_member($company_id,$department_id,$employee_id,$current_date);
         foreach ($department_member as $key => $value) {
-            $department_member[$key]['team_meber_title'] = "Team Member";
-            $department_member[$key]['team_meber_class'] = "apl-badge-teammate";
-
-
-            if($value['employee_id'] == $reporting_manager){
+            $member_role = strtolower(trim((string) ($value['role'] ?? '')));
+            if ($reporting_manager > 0 && (int) $value['employee_id'] === (int) $reporting_manager) {
+                $department_member[$key]['team_meber_title'] = "Reporting Manager";
+                $department_member[$key]['team_meber_class'] = "apl-badge-reporting-manager";
+                $department_member[$key]['sort_priority'] = 1;
+            } elseif ($member_role === 'manager') {
                 $department_member[$key]['team_meber_title'] = "Manager";
                 $department_member[$key]['team_meber_class'] = "apl-badge-manager";
+                $department_member[$key]['sort_priority'] = 2;
+            } elseif (in_array($member_role, ['admin', 'super_admin'], true)) {
+                $department_member[$key]['team_meber_title'] = "Admin";
+                $department_member[$key]['team_meber_class'] = "apl-badge-admin";
+                $department_member[$key]['sort_priority'] = 3;
+            } else {
+                $department_member[$key]['team_meber_title'] = "Team Member";
+                $department_member[$key]['team_meber_class'] = "apl-badge-teammate";
+                $department_member[$key]['sort_priority'] = 4;
             }
 
             if($value['attendance_in_time'] != "" && $value['attendance_in_time'] != "0000-00-00 00:00:00" && $value['attendance_in_time'] != null){
@@ -298,10 +308,10 @@ class Home extends MY_Controller
             
         }
         
-        // Extract the 'age' column to sort by
-        $manager = array_column($department_member, 'team_meber_title');
-        // Sort $people based on 'age'
-        array_multisort($manager, SORT_ASC, $department_member);
+        if (!empty($department_member)) {
+            $priority = array_column($department_member, 'sort_priority');
+            array_multisort($priority, SORT_ASC, $department_member);
+        }
         $interval["department_member"] = $department_member;
 
         // pr($interval,1);
@@ -508,9 +518,11 @@ class Home extends MY_Controller
             $list_data[$key]["employee_url"] =
                 $base_url . "employee-details.html?id=" . $value["employee_id"];
             $list_data[$key]["name"] =
-                "<a title='" .
+                "<a class='stitch-qv-trigger' data-qv-type='employee' data-qv-id='" .
+                $value["employee_id"] .
+                "' title='" .
                 $value["name"] .
-                "'' href='" .
+                "' href='" .
                 $base_url .
                 "employee-details.html?id=" .
                 $value["employee_id"] .
@@ -911,5 +923,59 @@ class Home extends MY_Controller
         exit();
     }
 
-    
+    /**
+     * Return JSON summary for the Employee right-side Quick View drawer.
+     */
+    public function employee_quick_view()
+    {
+        $id = (int) $this->input->get("id");
+        if ($id <= 0) {
+            echo json_encode(["success" => 0]);
+            exit();
+        }
+        $rows = $this->home_model->get_employee_details($id);
+        if (empty($rows)) {
+            echo json_encode(["success" => 0]);
+            exit();
+        }
+        $emp = $rows[0];
+        $shift = $this->home_model->get_employee_shift_details($id, date("Y-m-d"));
+        $shift_name = !empty($shift["shift_name"]) ? $shift["shift_name"] : "";
+        $shift_time = (!empty($shift["start_time"]) && !empty($shift["end_time"]))
+            ? ($shift["start_time"] . " - " . $shift["end_time"])
+            : "";
+        $base_url = $this->config->item("base_url");
+        $full_name = trim(preg_replace('/\s+/', ' ', ($emp["first_name"] ?? "") . " " . ($emp["middle_name"] ?? "") . " " . ($emp["last_name"] ?? "")));
+        $phone = trim(($emp["phone_code"] ?? "") . " " . ($emp["mobile_number"] ?? ""));
+        $location_parts = array_filter([$emp["city"] ?? "", $emp["vState"] ?? ""]);
+
+        echo json_encode([
+            "success" => 1,
+            "data" => [
+                "employee_id" => $id,
+                "name" => $full_name,
+                "designation" => $emp["designation_name"] ?? "",
+                "department" => trim(($emp["departmen_name"] ?? "") . (!empty($emp["department_code"]) ? " (" . $emp["department_code"] . ")" : "")),
+                "employee_code" => $emp["employee_code"] ?? "",
+                "employee_type" => ucwords(str_replace("_", " ", $emp["role"] ?? "")),
+                "company_name" => $emp["company_name"] ?? "",
+                "reporting_manager" => $emp["manager"] ?? "",
+                "joining_date" => !empty($emp["employment_date"]) ? date("d M Y", strtotime($emp["employment_date"])) : "",
+                "week_off" => $emp["employee_week_off"] ?? "",
+                "shift_name" => $shift_name,
+                "shift_time" => $shift_time,
+                "work_email" => $emp["work_email"] ?? "",
+                "email" => $emp["email"] ?? "",
+                "phone" => $phone,
+                "phone_raw" => preg_replace('/\s+/', '', $phone),
+                "location" => implode(", ", $location_parts),
+                "avatar_url" => $base_url . "public/img/uploads/employee_profile/" . ($emp["profile_image"] ?? ""),
+                "status" => $emp["status"] ?? "Active",
+                "edit_url" => "employee-add.html?id=" . $id,
+                "detail_url" => "employee-details.html?id=" . $id,
+            ],
+        ]);
+        exit();
+    }
+
 }

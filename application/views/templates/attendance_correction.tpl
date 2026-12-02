@@ -185,7 +185,7 @@
     <div class="inner-container" style="position: static; zoom: 1;">
         <div class="timesheet-container">
             <div class="custom-modal-content custom-content-table-with-fixed-column data_table_block">
-                <table width="100%" border="1" cellspacing="0" cellpadding="0" class="table display" style="border-collapse: collapse;" border-color="#e1e1e1" id="example">
+                <table width="100%" border="1" cellspacing="0" cellpadding="0" class="table display stitch-qv-table" data-qv-col="0" data-qv-title="Attendance Correction Details" data-qv-icon="ti ti-calendar-check" style="border-collapse: collapse;" border-color="#e1e1e1" id="example">
                     <thead>
                         <tr>
                             {{foreach from=$data key=key item=val}}

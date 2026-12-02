@@ -196,7 +196,7 @@
 						{foreach $data as $data_index => $data_row}
 						<tr class="leave-request-row">
 							<!-- <td>{$data_index + 1}</td> -->
-							<td>{$data_row.group_title}</td>
+							<td class="stitch-qv-cell" data-qv-type="auto" data-qv-title="Shift Group Details" data-qv-icon="ti ti-users-group" data-qv-edit=".edit_employee_shift" data-qv-edit-label="Edit Shift Group">{$data_row.group_title}</td>
 							<td>{$data_row.shift_name}</td>
 							<td>{$data_row.shift_type}</td>
 							<td>{$data_row.start_date}</td>

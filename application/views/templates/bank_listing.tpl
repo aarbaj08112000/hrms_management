@@ -219,7 +219,7 @@
     <div class="inner-container" style="position: static; zoom: 1;">
         <div class="timesheet-container">
             <div class="custom-modal-content custom-content-table-with-fixed-column">
-                <table width="100%" border="1" cellspacing="0" cellpadding="0" class="table" style="border-collapse: collapse;" border-color="#e1e1e1" id="example">
+                <table width="100%" border="1" cellspacing="0" cellpadding="0" class="table stitch-bank-table" style="border-collapse: collapse;" border-color="#e1e1e1" id="example">
                     <thead>
                         <tr>
                             {{foreach from=$data key=key item=val}}

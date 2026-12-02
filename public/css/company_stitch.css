@@ -1,0 +1,243 @@
+/* Stitch Add/Update Company Overrides (extends employee_stitch.css) */
+.stitch-company-page #progressbar {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.stitch-company-page #progressbar li.step-first-block::after {
+  content: "1. Company Details" !important;
+}
+
+.stitch-company-page #progressbar li.step-second-block::after {
+  content: "2. Bank Details" !important;
+}
+
+.stitch-company-page #progressbar li.step_top.active_step {
+  background: #eef2ff !important;
+  border-color: #4f46e5 !important;
+}
+
+.stitch-company-page #progressbar li.step_top.active_step .icon-div {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+.stitch-company-page #company_form {
+  background: #ffffff;
+  border: 1px solid #e2e0ec;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.stitch-company-page #company_form .hide {
+  display: none !important;
+}
+
+.stitch-company-page #company_form .title-block {
+  border-bottom: 1px solid #e2e0ec;
+  padding-bottom: 10px;
+  margin: 0 0 18px 0 !important;
+}
+
+.stitch-company-page #company_form .title-block label.h3 {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #1b1b24 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.stitch-company-page #company_form .form-label {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #1b1b24 !important;
+  margin-bottom: 6px !important;
+}
+
+.stitch-company-page #company_form .form-control,
+.stitch-company-page #company_form .form-select {
+  min-height: 42px;
+  border-radius: 8px !important;
+  border: 1px solid #e2e0ec !important;
+  background-color: #ffffff !important;
+  font-size: 14px !important;
+  color: #1b1b24 !important;
+  padding: 8px 14px;
+}
+
+.stitch-company-page #company_form textarea.form-control {
+  min-height: 84px;
+}
+
+.stitch-company-page #company_form .form-control:focus,
+.stitch-company-page #company_form .form-select:focus {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px #eef2ff !important;
+  outline: none;
+}
+
+.stitch-company-page #company_form .input-group {
+  flex-wrap: nowrap;
+  align-items: center;
+  border: 1px solid #e2e0ec !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stitch-company-page #company_form .input-group:focus-within {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px #eef2ff !important;
+}
+
+.stitch-company-page #company_form .input-group > .form-control {
+  height: 40px !important;
+  min-height: 40px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.stitch-company-page #company_form .input-group .date-picker-addon {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #464555 !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.stitch-company-page #company_form .input-group .date-picker-addon i {
+  line-height: 1 !important;
+  font-size: 18px !important;
+}
+
+.stitch-company-page #company_form .select2-container {
+  width: 100% !important;
+}
+
+.stitch-company-page #company_form .select2-container--default .select2-selection--single {
+  display: flex;
+  align-items: center;
+  height: 42px !important;
+  border-radius: 8px !important;
+  border: 1px solid #e2e0ec !important;
+  background-color: #ffffff !important;
+}
+
+.stitch-company-page #company_form .select2-container--default .select2-selection--single .select2-selection__rendered {
+  line-height: 40px !important;
+  padding-left: 14px !important;
+  font-size: 14px !important;
+  color: #1b1b24 !important;
+}
+
+.stitch-company-page #company_form .select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 40px !important;
+  top: 1px !important;
+}
+
+.stitch-company-page #imageContainer {
+  position: absolute;
+  inset: 0;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.stitch-company-page #imageContainer img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+.stitch-company-page #company_form .next,
+.stitch-company-page #company_form .back,
+.stitch-company-page #company_form .submit,
+.stitch-company-page #company_form .discard {
+  width: auto !important;
+  min-width: auto !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.stitch-company-page #company_form .next i,
+.stitch-company-page #company_form .back i,
+.stitch-company-page #company_form .submit i {
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+.stitch-company-page #company_form .btn-primary,
+.stitch-company-page #company_form .next,
+.stitch-company-page #company_form .submit {
+  background: #4f46e5 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  padding: 9px 22px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22);
+}
+
+.stitch-company-page #company_form .btn-primary:hover,
+.stitch-company-page #company_form .next:hover,
+.stitch-company-page #company_form .submit:hover {
+  background: #3525cd !important;
+}
+
+.stitch-company-page #company_form .back {
+  background: #ffffff !important;
+  border: 1px solid #e2e0ec !important;
+  border-radius: 8px !important;
+  padding: 9px 22px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #1b1b24 !important;
+}
+
+.stitch-company-page #company_form .back:hover {
+  background: #f8f7fc !important;
+}
+
+.stitch-company-page #company_form .discard {
+  background: #ffffff !important;
+  border: 1px solid #fca5a5 !important;
+  color: #dc2626 !important;
+  border-radius: 8px !important;
+  padding: 9px 20px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.stitch-company-page #company_form .discard:hover {
+  background: #fef2f2 !important;
+}
+
+.stitch-company-page #company_form .error {
+  margin-bottom: 0px !important;
+}
+
+@media (max-width: 767.98px) {
+  .stitch-company-page #progressbar {
+    grid-template-columns: 1fr;
+  }
+  .stitch-company-page #company_form {
+    padding: 18px 16px;
+  }
+}

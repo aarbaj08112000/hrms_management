@@ -40,7 +40,7 @@
             {if !empty($roles)}
               {foreach from=$roles item=r}
               <tr class="department-request-row">
-                <td>{$r.role_name}</td>
+                <td class="stitch-qv-cell" data-qv-type="auto" data-qv-title="Role Details" data-qv-icon="ti ti-user-shield" data-qv-edit=".edit-role-btn" data-qv-edit-label="Edit Role">{$r.role_name}</td>
                 <td>{$r.role_code}</td>
                 <td>{display_no_character($r.description)}</td>
                 <td>

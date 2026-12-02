@@ -31,7 +31,7 @@
 		<div class="timesheet-container">
 
 			<div class="custom-modal-content custom-content-table-with-fixed-column ">
-				<table width="100%" border="1" cellspacing="0" cellpadding="0" class="table leave-list-table" style="border-collapse: collapse;" border-color="#e1e1e1" id="holiday-management-table">
+				<table width="100%" border="1" cellspacing="0" cellpadding="0" class="table leave-list-table stitch-qv-table" data-qv-col="0" data-qv-title="Holiday Details" data-qv-icon="ti ti-calendar-cog" data-qv-edit=".edit_holiday" data-qv-edit-label="Edit Holiday" style="border-collapse: collapse;" border-color="#e1e1e1" id="holiday-management-table">
 					<thead>
                         <tr>
                             {{foreach from=$data key=key item=val}}

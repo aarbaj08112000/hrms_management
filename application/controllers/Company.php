@@ -291,6 +291,45 @@ class Company extends MY_controller
         $this->company_model->insertIntoCompanyConfig($default_config);
     }
 
+    /**
+     * Return JSON summary for the Company right-side Quick View drawer.
+     */
+    public function company_quick_view(){
+        $id = (int) $this->input->get('id');
+        if ($id <= 0) {
+            echo json_encode(['success' => 0]);
+            exit();
+        }
+        $rows = $this->company_model->getCompanydetailsView($id);
+        if (empty($rows)) {
+            echo json_encode(['success' => 0]);
+            exit();
+        }
+        $c = $rows[0];
+        $emp_count = (int) $this->db->where('company_id', $id)->where('sys_record_delete !=', 1)->count_all_results('employee_master');
+        $address_parts = array_filter([$c['company_address'] ?? '', $c['city'] ?? '', $c['vState'] ?? '', $c['country_name'] ?? '', $c['zip_code'] ?? '']);
+        $logo_url = !empty($c['company_logo']) ? ('public/img/uploads/company_logo/' . $c['company_logo']) : '';
+
+        echo json_encode([
+            'success' => 1,
+            'data' => [
+                'company_id' => $id,
+                'company_name' => $c['company_name'] ?? '',
+                'company_code' => $c['company_code'] ?? '',
+                'status' => $c['status'] ?? 'Active',
+                'logo_url' => $logo_url,
+                'email' => $c['company_email'] ?? '',
+                'website' => $c['website'] ?? '',
+                'phone' => trim(($c['contact_number_code'] ?? '') . ' ' . ($c['contact_number'] ?? '')),
+                'contact_person' => $c['contact_person'] ?? '',
+                'date_founded' => !empty($c['date_founded']) ? date('d M Y', strtotime($c['date_founded'])) : '',
+                'address' => implode(', ', $address_parts),
+                'employee_count' => $emp_count,
+                'detail_url' => 'company-view?id=' . $id,
+            ]
+        ]);
+        exit();
+    }
 
 }
 

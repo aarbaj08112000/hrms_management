@@ -240,7 +240,7 @@
 
 						{foreach $salary_components as $salary_component_index => $salary_component_row}
 							<tr class="department-request-row">
-								<td>{{$salary_component_row.component_name}}</td>
+								<td class="stitch-qv-cell" data-qv-type="auto" data-qv-title="Salary Component Details" data-qv-icon="ti ti-coins" data-qv-edit="a" data-qv-edit-label="Edit Component">{{$salary_component_row.component_name}}</td>
 								<td>{{$salary_component_row.component_type}}</td>
 								<td>{{getNumberFormate($salary_component_row.component_value)}}</td>
 								<td>{{$salary_component_row.value_type}}</td>

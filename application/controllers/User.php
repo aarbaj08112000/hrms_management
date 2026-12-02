@@ -31,6 +31,12 @@ class User extends MY_controller
             }
         }
 
+        $remember_data["company_name"] = $this->config->item("super_admin_company_name") ?: "Code Crafter Infotech";
+        $super_logo = $this->config->item("super_admin_company_logo");
+        $remember_data["company_logo"] = !empty($super_logo)
+            ? base_url() . ltrim($super_logo, "/")
+            : base_url() . "public/assets/images/logos/dark-logo.svg";
+
         $this->smarty->view("login.tpl", $remember_data);
     }
 

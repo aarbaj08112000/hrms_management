@@ -1,4 +1,5 @@
-<div class="main-middle-container">
+<link rel="stylesheet" href="public/css/role_access_stitch.css?v=2" />
+<div class="main-middle-container stitch-role-access-page">
   <div class="sub-header att-sub-header">
     <div class="sub-header-left pull-left">
       <h3>Role Access Management</h3>
@@ -128,7 +129,7 @@
                 {foreach from=$menu_tree item=parent_menu}
                   <tr class="category-group-row" data-category="{$parent_menu.menu_name}">
                     <td colspan="8">
-                      <span class="category-group-label"><i class="ti ti-folder me-1"></i>{$parent_menu.menu_name}</span>
+                      <span class="category-group-label"><i class="{$parent_menu.icon|default:'ti ti-folder'}"></i>{$parent_menu.menu_name}</span>
                     </td>
                   </tr>
                   {foreach from=$parent_menu.children item=child}
@@ -136,8 +137,13 @@
                     {assign var="perm" value=$permissions[$mid]|default:[]}
                     <tr class="module-perm-row" data-module="{$child.menu_key}" data-name="{$child.menu_name|lower}" data-category="{$parent_menu.menu_name}">
                       <td>
-                        <div class="fw-semibold text-dark"><i class="{$child.icon} me-2 text-primary"></i>{$child.menu_name}</div>
-                        <small class="text-muted">{$child.menu_url}</small>
+                        <div class="stitch-module-cell">
+                          <span class="stitch-module-icon"><i class="{$child.icon|default:'ti ti-circle'}"></i></span>
+                          <div>
+                            <div class="stitch-module-name">{$child.menu_name}</div>
+                            <div class="stitch-module-url">{$child.menu_url}</div>
+                          </div>
+                        </div>
                       </td>
                       <td class="text-center">
                         <div class="form-check form-switch d-inline-flex justify-content-center m-0">

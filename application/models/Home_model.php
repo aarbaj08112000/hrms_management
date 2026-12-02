@@ -80,13 +80,29 @@ class Home_model extends CI_Model
     }
 
     public function get_employee_shift_details($id = '',$current_date = ''){
+        $id = (int) $id;
         $this->db->select("es.*,sm.*");
         $this->db->from("employee_shift as es");
         $this->db->join("shift_master as sm","sm.id = es.shift_id","left");
-        $this->db->where("FIND_IN_SET($id, es.employee_ids) AND es.start_date <= '$current_date' AND es.end_date >= '$current_date'");
+        $this->db->where("FIND_IN_SET($id, es.employee_ids) >", 0);
+        $this->db->where("es.start_date <=", $current_date);
+        $this->db->where("es.end_date >=", $current_date);
         $result_obj = $this->db->get();
         $ret_data = is_object($result_obj) ? $result_obj->row_array() : [];
-        return $ret_data;
+
+        if (empty($ret_data)) {
+            $this->db->select("es.*,sm.*");
+            $this->db->from("employee_shift as es");
+            $this->db->join("shift_master as sm","sm.id = es.shift_id","left");
+            $this->db->where("FIND_IN_SET($id, es.employee_ids) >", 0);
+            $this->db->where("es.start_date >", $current_date);
+            $this->db->order_by("es.start_date", "ASC");
+            $this->db->limit(1);
+            $upcoming_obj = $this->db->get();
+            $ret_data = is_object($upcoming_obj) ? $upcoming_obj->row_array() : [];
+        }
+
+        return is_array($ret_data) ? $ret_data : [];
     }
 
     public function get_employee_listing_data(
@@ -459,7 +475,7 @@ class Home_model extends CI_Model
     /* get my department department data */
     public function get_department_member($company_id = '',$department_id = '',$employee_id = '',$current_date = ''){
         
-        $this->db->select("CONCAT(em.first_name,' ',IF(em.middle_name != '', CONCAT(em.middle_name,' '), ''),em.last_name) as full_name,ea.attendance_in_time as attendance_in_time,ea.attendance_out_time as attendance_out_time,el.leave_id as leave_id,CONCAT(dm.departmen_name,'(',dm.department_code,')') as department_name,dn.designation_name as designation_name,em.employee_id as employee_id,em.profile_image as profile_image");
+        $this->db->select("CONCAT(em.first_name,' ',IF(em.middle_name != '', CONCAT(em.middle_name,' '), ''),em.last_name) as full_name,ea.attendance_in_time as attendance_in_time,ea.attendance_out_time as attendance_out_time,el.leave_id as leave_id,CONCAT(dm.departmen_name,'(',dm.department_code,')') as department_name,dn.designation_name as designation_name,em.employee_id as employee_id,em.profile_image as profile_image,em.role as role,em.reporting_manager as reporting_manager");
         $this->db->from("employee_master as em");
         $this->db->join(
             "employee_attendance as ea",

@@ -221,8 +221,8 @@
 						<tr class="leave-request-row">
 							<!-- <td>{$data_index + 1}</td> -->
 							<!-- <td>{$data_row.company_name}</td> -->
-							<td>{$data_row.departmen_name} ({$data_row.department_code})</td>
-							<td>{$data_row.shift_name}</td>
+							<td class="stitch-qv-cell" data-qv-type="department" data-qv-id="{$data_row.department_id}">{$data_row.departmen_name} ({$data_row.department_code})</td>
+							<td class="stitch-qv-cell" data-qv-type="shift" data-qv-id="{$data_row.id}">{$data_row.shift_name}</td>
 							<td>{$data_row.shift_type}</td>
 							<td>{$data_row.start_time}</td>
 							<td>{$data_row.end_time}</td>

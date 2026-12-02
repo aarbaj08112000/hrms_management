@@ -272,6 +272,8 @@ class Shift extends MY_controller
       $employee_ids_string = $employee_ids;
     }
 
+    $user_id = isset($_SESSION["employee_id"]) ? (int) $_SESSION["employee_id"] : 0;
+
     if ($id == "") {
 
       $data = [
@@ -280,7 +282,7 @@ class Shift extends MY_controller
         "employee_ids" => $employee_ids_string,
         "start_date" => mysqlFormat($this->input->post("start_date")),
         "end_date" => mysqlFormat($this->input->post("end_date")),
-        "added_by" => 0,
+        "added_by" => $user_id,
         "added_on" => date("Y-m-d H:i:s"),
       ];
     } else {
@@ -292,7 +294,7 @@ class Shift extends MY_controller
         "employee_ids" => $employee_ids_string,
         "start_date" => mysqlFormat($this->input->post("start_date")),
         "end_date" => mysqlFormat($this->input->post("end_date")),
-        "updated_by" => 0,
+        "updated_by" => $user_id,
         "updated_on" => date("Y-m-d H:i:s"),
       ];
     }

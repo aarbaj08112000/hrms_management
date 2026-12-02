@@ -151,8 +151,8 @@
 						{foreach $designation as $designation_index => $designation_row}
 						<tr class="leave-request-row">
 							<!-- <td>{$designation_index + 1}</td> -->
-							<td>{$designation_row.designation_name}</td>
-							<td>{$designation_row.departmen_name} ({$designation_row.department_code})</td>
+							<td class="stitch-qv-cell" data-qv-type="designation" data-qv-id="{$designation_row.id}">{$designation_row.designation_name}</td>
+							<td class="stitch-qv-cell" data-qv-type="department" data-qv-id="{$designation_row.department_id}">{$designation_row.departmen_name} ({$designation_row.department_code})</td>
 							<td>{$designation_row.grads}</td>
 							<td><span  class="edit_holiday me-2 text-secondary" data-id='{$designation_row.id}' data-designation='{$designation_row.designation_name}' data-departmet='{$designation_row.department_id}' data-grads='{$designation_row.grads}'><i title="Edit" class=" la-edit ti ti-edit cursor" ></i></span>
               <span class="delete_designation text-danger" data-id='{$designation_row.id}' ><i class=" la-trash cursor ti ti-trash" title="Remove"></i></span></td>

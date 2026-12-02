@@ -113,73 +113,73 @@ class Role_model extends CI_Model
     {
         $structure = [
             [
-                'menu_name' => 'Home', 'menu_key' => 'home_group', 'sort_order' => 1,
+                'menu_name' => 'Home', 'menu_key' => 'home_group', 'icon' => 'ti ti-home', 'sort_order' => 1,
                 'children' => [
-                    ['menu_name' => 'Dashboard', 'menu_key' => 'dashboard', 'menu_url' => './home.html', 'icon' => 'ti ti-layout-dashboard', 'sort_order' => 1],
+                    ['menu_name' => 'Dashboard', 'menu_key' => 'dashboard', 'menu_url' => 'home.html', 'icon' => 'ti ti-layout-dashboard', 'sort_order' => 1],
                 ],
             ],
             [
-                'menu_name' => 'Master', 'menu_key' => 'master_group', 'sort_order' => 2,
+                'menu_name' => 'Master', 'menu_key' => 'master_group', 'icon' => 'ti ti-database', 'sort_order' => 2,
                 'children' => [
-                    ['menu_name' => 'Companies',    'menu_key' => 'company',        'menu_url' => './company.html',          'icon' => 'ti ti-building-skyscraper', 'sort_order' => 1],
-                    ['menu_name' => 'Department',   'menu_key' => 'department',     'menu_url' => './department.html',       'icon' => 'ti ti-user',                'sort_order' => 2],
-                    ['menu_name' => 'Designation',  'menu_key' => 'designation',    'menu_url' => './designation.html',      'icon' => 'ti ti-users-group',         'sort_order' => 3],
-                    ['menu_name' => 'Bank',         'menu_key' => 'bank',           'menu_url' => './bank-listing.html',     'icon' => 'ti ti-building-bank',       'sort_order' => 4],
-                    ['menu_name' => 'Shift Master', 'menu_key' => 'shift',          'menu_url' => './shift-management.html', 'icon' => 'ti ti-user-scan',           'sort_order' => 5],
-                    ['menu_name' => 'Shift Groups', 'menu_key' => 'employee_shift', 'menu_url' => './employee-shift.html',   'icon' => 'ti ti-users-plus',          'sort_order' => 6],
+                    ['menu_name' => 'Companies',    'menu_key' => 'company',        'menu_url' => 'company.html',          'icon' => 'ti ti-building-skyscraper', 'sort_order' => 1],
+                    ['menu_name' => 'Department',   'menu_key' => 'department',     'menu_url' => 'department.html',       'icon' => 'ti ti-sitemap',             'sort_order' => 2],
+                    ['menu_name' => 'Designation',  'menu_key' => 'designation',    'menu_url' => 'designation.html',      'icon' => 'ti ti-id-badge-2',          'sort_order' => 3],
+                    ['menu_name' => 'Bank',         'menu_key' => 'bank',           'menu_url' => 'bank-listing.html',     'icon' => 'ti ti-building-bank',       'sort_order' => 4],
+                    ['menu_name' => 'Shift Master', 'menu_key' => 'shift',          'menu_url' => 'shift-management.html', 'icon' => 'ti ti-clock',               'sort_order' => 5],
+                    ['menu_name' => 'Shift Groups', 'menu_key' => 'employee_shift', 'menu_url' => 'employee-shift.html',   'icon' => 'ti ti-users-group',         'sort_order' => 6],
                 ],
             ],
             [
-                'menu_name' => 'Salary', 'menu_key' => 'salary_group', 'sort_order' => 3,
+                'menu_name' => 'Salary', 'menu_key' => 'salary_group', 'icon' => 'ti ti-wallet', 'sort_order' => 3,
                 'children' => [
-                    ['menu_name' => 'Salary Component', 'menu_key' => 'salary_component', 'menu_url' => './salary-component.html', 'icon' => 'ti ti-layers-subtract', 'sort_order' => 1],
-                    ['menu_name' => 'Salary Structure', 'menu_key' => 'salary_structure', 'menu_url' => './salary-structure.html', 'icon' => 'ti ti-license',         'sort_order' => 2],
+                    ['menu_name' => 'Salary Component', 'menu_key' => 'salary_component', 'menu_url' => 'salary-component.html', 'icon' => 'ti ti-coins',        'sort_order' => 1],
+                    ['menu_name' => 'Salary Structure', 'menu_key' => 'salary_structure', 'menu_url' => 'salary-structure.html', 'icon' => 'ti ti-file-invoice', 'sort_order' => 2],
                 ],
             ],
             [
-                'menu_name' => 'User', 'menu_key' => 'user_group', 'sort_order' => 4,
+                'menu_name' => 'User', 'menu_key' => 'user_group', 'icon' => 'ti ti-users', 'sort_order' => 4,
                 'children' => [
-                    ['menu_name' => 'Profile',          'menu_key' => 'profile',  'menu_url' => './employee-details.html', 'icon' => 'ti ti-user',        'sort_order' => 1],
-                    ['menu_name' => 'Employee Listing', 'menu_key' => 'employee', 'menu_url' => './employee-list.html',    'icon' => 'ti ti-user-circle', 'sort_order' => 2],
+                    ['menu_name' => 'Profile',          'menu_key' => 'profile',  'menu_url' => 'employee-details.html', 'icon' => 'ti ti-user',  'sort_order' => 1],
+                    ['menu_name' => 'Employee Listing', 'menu_key' => 'employee', 'menu_url' => 'employee-list.html',    'icon' => 'ti ti-users', 'sort_order' => 2],
                 ],
             ],
             [
-                'menu_name' => 'Leave', 'menu_key' => 'leave_group', 'sort_order' => 5,
+                'menu_name' => 'Leave', 'menu_key' => 'leave_group', 'icon' => 'ti ti-calendar-off', 'sort_order' => 5,
                 'children' => [
-                    ['menu_name' => 'Leave',            'menu_key' => 'leave',            'menu_url' => './leave-list.html',            'icon' => 'ti ti-plane-departure', 'sort_order' => 1],
-                    ['menu_name' => 'Leave Management', 'menu_key' => 'leave_management', 'menu_url' => './leave-management-list.html', 'icon' => 'ti ti-calendar-user',   'sort_order' => 2],
-                    ['menu_name' => 'Leave Allocation', 'menu_key' => 'leave_allocation', 'menu_url' => './leave-allocation.html',      'icon' => 'ti ti-browser-plus',    'sort_order' => 3],
+                    ['menu_name' => 'Leave',            'menu_key' => 'leave',            'menu_url' => 'leave-list.html',            'icon' => 'ti ti-plane-departure', 'sort_order' => 1],
+                    ['menu_name' => 'Leave Management', 'menu_key' => 'leave_management', 'menu_url' => 'leave-management-list.html', 'icon' => 'ti ti-calendar-user',   'sort_order' => 2],
+                    ['menu_name' => 'Leave Allocation', 'menu_key' => 'leave_allocation', 'menu_url' => 'leave-allocation.html',      'icon' => 'ti ti-calendar-plus',   'sort_order' => 3],
                 ],
             ],
             [
-                'menu_name' => 'Combo off', 'menu_key' => 'combo_off_group', 'sort_order' => 6,
+                'menu_name' => 'Combo off', 'menu_key' => 'combo_off_group', 'icon' => 'ti ti-clock', 'sort_order' => 6,
                 'children' => [
-                    ['menu_name' => 'Combo Off Request', 'menu_key' => 'combo_off_request', 'menu_url' => './combo-off-request.html', 'icon' => 'ti ti-hourglass',       'sort_order' => 1],
-                    ['menu_name' => 'Combo Off',         'menu_key' => 'combo_off',         'menu_url' => './combo-off.html',         'icon' => 'ti ti-hourglass-empty', 'sort_order' => 2],
+                    ['menu_name' => 'Combo Off Request', 'menu_key' => 'combo_off_request', 'menu_url' => 'combo-off-request.html', 'icon' => 'ti ti-hourglass',    'sort_order' => 1],
+                    ['menu_name' => 'Combo Off',         'menu_key' => 'combo_off',         'menu_url' => 'combo-off.html',         'icon' => 'ti ti-clock-hour-4', 'sort_order' => 2],
                 ],
             ],
             [
-                'menu_name' => 'Holiday', 'menu_key' => 'holiday_group', 'sort_order' => 7,
+                'menu_name' => 'Holiday', 'menu_key' => 'holiday_group', 'icon' => 'ti ti-sun', 'sort_order' => 7,
                 'children' => [
-                    ['menu_name' => 'Holiday',            'menu_key' => 'holiday',            'menu_url' => './holiday.html',            'icon' => 'ti ti-calendar-month', 'sort_order' => 1],
-                    ['menu_name' => 'Holiday Management', 'menu_key' => 'holiday_management', 'menu_url' => './holiday-management.html', 'icon' => 'ti ti-calendar-cog',   'sort_order' => 2],
+                    ['menu_name' => 'Holiday',            'menu_key' => 'holiday',            'menu_url' => 'holiday.html',            'icon' => 'ti ti-sun',          'sort_order' => 1],
+                    ['menu_name' => 'Holiday Management', 'menu_key' => 'holiday_management', 'menu_url' => 'holiday-management.html', 'icon' => 'ti ti-calendar-cog', 'sort_order' => 2],
                 ],
             ],
             [
-                'menu_name' => 'Attendance', 'menu_key' => 'attendance_group', 'sort_order' => 8,
+                'menu_name' => 'Attendance', 'menu_key' => 'attendance_group', 'icon' => 'ti ti-calendar-check', 'sort_order' => 8,
                 'children' => [
-                    ['menu_name' => 'Time Sheet',            'menu_key' => 'attendance',            'menu_url' => './attendance-sheet.html',      'icon' => 'ti ti-calendar-event', 'sort_order' => 1],
-                    ['menu_name' => 'Attendance In Out',     'menu_key' => 'attendance_in_out',     'menu_url' => './attendance.html',            'icon' => 'ti ti-calendar-time',  'sort_order' => 2],
-                    ['menu_name' => 'Attendance Correction', 'menu_key' => 'attendance_correction', 'menu_url' => './attendance-correction.html', 'icon' => 'ti ti-calendar-check', 'sort_order' => 3],
+                    ['menu_name' => 'Time Sheet',            'menu_key' => 'attendance',            'menu_url' => 'attendance-sheet.html',      'icon' => 'ti ti-clock-hour-4',   'sort_order' => 1],
+                    ['menu_name' => 'Attendance In Out',     'menu_key' => 'attendance_in_out',     'menu_url' => 'attendance.html',            'icon' => 'ti ti-calendar-time',  'sort_order' => 2],
+                    ['menu_name' => 'Attendance Correction', 'menu_key' => 'attendance_correction', 'menu_url' => 'attendance-correction.html', 'icon' => 'ti ti-calendar-check', 'sort_order' => 3],
                 ],
             ],
             [
-                'menu_name' => 'Settings', 'menu_key' => 'settings_group', 'sort_order' => 9,
+                'menu_name' => 'Settings', 'menu_key' => 'settings_group', 'icon' => 'ti ti-settings', 'sort_order' => 9,
                 'children' => [
-                    ['menu_name' => 'Company Settings', 'menu_key' => 'company_settings', 'menu_url' => './company-settings',    'icon' => 'ti ti-settings',    'sort_order' => 1],
-                    ['menu_name' => 'Role Master',      'menu_key' => 'role_master',      'menu_url' => './role-management.html', 'icon' => 'ti ti-user-shield', 'sort_order' => 2],
-                    ['menu_name' => 'Role Access',      'menu_key' => 'role_access',      'menu_url' => './role-access.html',     'icon' => 'ti ti-shield-lock', 'sort_order' => 3],
-                    ['menu_name' => 'Menu Master',      'menu_key' => 'menu_master',      'menu_url' => './menu-management.html', 'icon' => 'ti ti-list-tree',   'sort_order' => 4],
+                    ['menu_name' => 'Company Settings', 'menu_key' => 'company_settings', 'menu_url' => 'company-settings',    'icon' => 'ti ti-settings',    'sort_order' => 1],
+                    ['menu_name' => 'Role Master',      'menu_key' => 'role_master',      'menu_url' => 'role-management.html', 'icon' => 'ti ti-user-shield', 'sort_order' => 2],
+                    ['menu_name' => 'Role Access',      'menu_key' => 'role_access',      'menu_url' => 'role-access.html',     'icon' => 'ti ti-shield-lock', 'sort_order' => 3],
+                    ['menu_name' => 'Menu Master',      'menu_key' => 'menu_master',      'menu_url' => 'menu-management.html', 'icon' => 'ti ti-list-tree',   'sort_order' => 4],
                 ],
             ],
         ];

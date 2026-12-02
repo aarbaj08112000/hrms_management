@@ -1,0 +1,294 @@
+/* Stitch Company Settings Page */
+.main-middle-container.stitch-settings-page {
+  max-width: 1755px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+  padding-bottom: 48px !important;
+}
+
+.stitch-settings-page .sub-header.att-sub-header {
+  box-shadow: none;
+  background: var(--body-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 3px 14px 3px !important;
+  margin: 0 !important;
+  width: 100%;
+}
+
+.stitch-settings-page .timesheet-container {
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.stitch-settings-page .setting-block {
+  background: #ffffff;
+  border: 1px solid #e2e0ec;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.stitch-settings-section {
+  padding: 24px 28px 8px 28px;
+}
+
+.stitch-settings-section-head {
+  border-bottom: 1px solid #e2e0ec;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+}
+
+.stitch-settings-section-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #1b1b24 !important;
+  margin: 0 0 3px 0 !important;
+}
+
+.stitch-settings-section-sub {
+  font-size: 13px !important;
+  color: #6b7280 !important;
+  margin: 0 !important;
+}
+
+.stitch-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid #f1eff7;
+}
+
+.stitch-setting-row:last-child {
+  border-bottom: 0;
+}
+
+.stitch-setting-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.stitch-setting-label {
+  display: block !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #1b1b24 !important;
+  margin-bottom: 3px !important;
+}
+
+.stitch-setting-desc {
+  display: block !important;
+  font-size: 12.5px !important;
+  color: #6b7280 !important;
+  font-weight: 400 !important;
+}
+
+.stitch-setting-control {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Logo Preview + Upload Button */
+.stitch-logo-preview-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 110px;
+  padding: 4px 12px;
+  background: #f8f7fc;
+  border: 1px solid #e2e0ec;
+  border-radius: 8px;
+}
+
+.stitch-logo-preview-box img {
+  max-height: 32px;
+  max-width: 140px;
+  object-fit: contain;
+  display: block;
+}
+
+.stitch-upload-logo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  background: #ffffff;
+  border: 1px solid #e2e0ec;
+  border-radius: 8px;
+  color: #1b1b24;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 0 !important;
+  transition: background-color 0.15s ease;
+}
+
+.stitch-upload-logo-btn:hover {
+  background: #f8f7fc;
+}
+
+.stitch-upload-logo-btn i {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Text Inputs & Suffix */
+.stitch-settings-page .value-box .form-control {
+  width: 220px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid #e2e0ec;
+  background-color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1b1b24;
+  padding: 6px 12px;
+}
+
+.stitch-settings-page .value-box .form-control:disabled {
+  background-color: #f8f7fc;
+  color: #464555;
+}
+
+.stitch-settings-page .value-box .form-control:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px #eef2ff;
+  outline: none;
+}
+
+.stitch-days-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #e2e0ec;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  width: 220px;
+}
+
+.stitch-days-group:focus-within {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px #eef2ff;
+}
+
+.stitch-days-group .form-control {
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  width: 1% !important;
+  flex: 1 1 auto;
+  height: 38px !important;
+}
+
+.stitch-days-suffix {
+  padding: 0 12px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  background: #f8f7fc;
+  border-left: 1px solid #e2e0ec;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* Toggle Switches */
+.stitch-settings-page .form-switch {
+  padding-left: 0 !important;
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+}
+
+.stitch-settings-page .form-switch .form-check-input {
+  width: 44px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background-color: #e2e8f0;
+  box-shadow: none !important;
+}
+
+.stitch-settings-page .form-switch .form-check-input:checked {
+  background-color: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+}
+
+/* Footer Action Bar */
+.stitch-settings-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8f7fc;
+  border-top: 1px solid #e2e0ec;
+  padding: 16px 28px;
+  margin-top: 8px;
+}
+
+.stitch-settings-discard {
+  background: #ffffff !important;
+  border: 1px solid #fca5a5 !important;
+  color: #dc2626 !important;
+  border-radius: 8px !important;
+  padding: 9px 20px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-decoration: none;
+}
+
+.stitch-settings-discard:hover {
+  background: #fef2f2 !important;
+}
+
+.stitch-settings-save {
+  background: #4f46e5 !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  padding: 9px 22px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22);
+}
+
+.stitch-settings-save:hover {
+  background: #3525cd !important;
+}
+
+@media (max-width: 767.98px) {
+  .main-middle-container.stitch-settings-page {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .stitch-settings-section {
+    padding: 18px 16px 6px 16px;
+  }
+  .stitch-setting-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .stitch-setting-control {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .stitch-settings-footer {
+    padding: 14px 16px;
+  }
+}
+

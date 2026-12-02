@@ -96,7 +96,8 @@ class Shift_model extends CI_Model
     $end_date = $data['end_date'];
     $this->db->select("*");
     $this->db->from("employee_shift");
-    $this->db->where("('$start_date' BETWEEN start_date AND end_date OR '$end_date' BETWEEN start_date AND end_date)");
+    $this->db->where("start_date <=", $end_date);
+    $this->db->where("end_date >=", $start_date);
     if($id > 0){
         $this->db->where("employee_shift_id !=",$id);
     }
@@ -117,32 +118,28 @@ class Shift_model extends CI_Model
 
 
     if(count($ret_data) == 0){
-        if (empty($id)) {
-          $this->db->select("*");
-          $this->db->from("employee_shift");
-          $this->db->where("group_title", $data["group_title"]);
-          $result_obj = $this->db->get();
-          $ret_data = is_object($result_obj)
-          ? $result_obj->result_array()
+        $this->db->select("*");
+        $this->db->from("employee_shift");
+        $this->db->where("group_title", $data["group_title"]);
+        if (!empty($id)) {
+          $this->db->where("employee_shift_id !=", $id);
+        }
+        $title_obj = $this->db->get();
+        $title_data = is_object($title_obj)
+          ? $title_obj->result_array()
           : [];
 
-          if (count($ret_data) > 0) {
-            $insert_id = -1;
-          } else {
-            $this->db->insert("employee_shift", $data);
-            $insert_id = $this->db->insert_id();
-          }
+        if (count($title_data) > 0) {
+          return -1;
+        }
 
-          return $insert_id;
+        if (empty($id)) {
+          $this->db->insert("employee_shift", $data);
+          return $this->db->insert_id();
         } else {
           $this->db->where("employee_shift_id", $id);
           $result = $this->db->update("employee_shift", $data);
-          if ($result == 1) {
-            $updateData = "update";
-          } else {
-            $updateData = "Not update";
-          }
-          return $updateData;
+          return ($result == 1) ? "update" : "Not update";
         }
     }else{
       $return = "exist";

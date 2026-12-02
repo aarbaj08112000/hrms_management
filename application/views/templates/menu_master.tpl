@@ -42,13 +42,7 @@
             {if !empty($menus)}
               {foreach from=$menus item=m}
               <tr class="department-request-row">
-                <td>
-                  {if $m.parent_id == 0}
-                    <strong>{$m.menu_name}</strong>
-                  {else}
-                    {$m.menu_name}
-                  {/if}
-                </td>
+                <td class="stitch-qv-cell" data-qv-type="auto" data-qv-title="Menu Details" data-qv-icon="ti ti-list-tree" data-qv-edit=".edit-menu-btn" data-qv-edit-label="Edit Menu">{if $m.parent_id == 0}<span style="font-family: var(--bs-body-font-family, 'Plus Jakarta Sans', sans-serif); font-weight: 600; color: #1b1b24;">{$m.menu_name}</span>{else}{$m.menu_name}{/if}</td>
                 <td>{if $m.parent_id == 0}Parent{else}{$m.parent_name|default:'--'}{/if}</td>
                 <td>{$m.menu_key}</td>
                 <td>{display_no_character($m.menu_url)}</td>

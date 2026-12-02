@@ -184,7 +184,7 @@
 						{foreach $data as $key=>$val}
 						<tr class="leave-request-row">
 							<td class="  dt-center img-box"><img src="public/img/uploads/company_logo/{$val['company_logo']}" alt="" width="70" height="70" class="rounded-circle"></td>
-							<td><a href="company-view?id={$val['company_id']}">{$val['company_name']}</a></td> 
+							<td><a class="stitch-qv-trigger" data-qv-type="company" data-qv-id="{$val['company_id']}" href="company-view?id={$val['company_id']}">{$val['company_name']}</a></td> 
 							<td>{$val['company_code']}</td>
 							<td>{$val['company_email']}</td>
 							<td>{$val['date_founded']}</td> 
