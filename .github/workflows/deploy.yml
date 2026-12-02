@@ -62,7 +62,9 @@ jobs:
           put -O /public_html/ \"$file\""
                 else
                   CMDS="$CMDS
-          mkdir -p \"/public_html/$dir\" || true
+          set cmd:fail-exit no
+          mkdir -p \"/public_html/$dir\"
+          set cmd:fail-exit yes
           put -O \"/public_html/$dir/\" \"$file\""
                 fi
               done <<< "$CHANGED_FILES"
