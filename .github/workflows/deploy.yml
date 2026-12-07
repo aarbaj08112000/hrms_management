@@ -117,10 +117,10 @@ jobs:
       - name: Notify WhatsApp after deployment
         if: success()
         env:
-          WA_BASE_URL: ${{ vars.WA_BASE_URL }}
-          WA_USER_ID: ${{ vars.WA_USER_ID }}
+          WA_BASE_URL: ${{ secrets.WA_BASE_URL }}
+          WA_USER_ID: ${{ secrets.WA_USER_ID }}
           WA_API_KEY: ${{ secrets.WA_API_KEY }}
-          WA_CONTACTS: ${{ vars.WA_CONTACTS }}
+          WA_CONTACTS: ${{ secrets.WA_CONTACTS }}
           COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
           if [ -z "$WA_BASE_URL" ] || [ -z "$WA_USER_ID" ] || [ -z "$WA_API_KEY" ] || [ -z "$WA_CONTACTS" ]; then
