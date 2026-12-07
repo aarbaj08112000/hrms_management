@@ -15,6 +15,46 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Notify WhatsApp on deployment start
+        env:
+          WA_BASE_URL: ${{ secrets.WA_BASE_URL }}
+          WA_USER_ID: ${{ secrets.WA_USER_ID }}
+          WA_API_KEY: ${{ secrets.WA_API_KEY }}
+          WA_CONTACTS: ${{ secrets.WA_CONTACTS }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -z "$WA_BASE_URL" ] || [ -z "$WA_USER_ID" ] || [ -z "$WA_API_KEY" ] || [ -z "$WA_CONTACTS" ]; then
+            echo "Error: Missing one or more required secrets (WA_BASE_URL, WA_USER_ID, WA_API_KEY, WA_CONTACTS)."
+            exit 1
+          fi
+
+          MESSAGE="⏳ *HRMS Management – Deployment Started!*
+
+          🔄 Deploying the *HRMS Management Module* to the Live Server...
+
+          🔹 Commit: \`${COMMIT_MSG}\`"
+
+          IFS=',' read -ra NUMBERS <<< "$WA_CONTACTS"
+          for raw_number in "${NUMBERS[@]}"; do
+            NUMBER=$(echo "$raw_number" | xargs)
+            if [ -z "$NUMBER" ]; then
+              continue
+            fi
+
+            echo "Sending start notification to $NUMBER..."
+            PAYLOAD=$(jq -n \
+              --arg accountId "$WA_USER_ID" \
+              --arg to "$NUMBER" \
+              --arg text "$MESSAGE" \
+              '{account_id: $accountId, to: $to, text: $text}')
+
+            curl -fsS -X POST "${WA_BASE_URL}/api/v1/public/messages/text" \
+              -H "Content-Type: application/json" \
+              -H "x-api-key: ${WA_API_KEY}" \
+              -d "$PAYLOAD"
+            echo ""
+          done
+
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
 
@@ -128,8 +168,16 @@ jobs:
             exit 1
           fi
 
-          MESSAGE="🚀 *HRMS Management Live* deployed successfully!
-          Commit: ${COMMIT_MSG}"
+          MESSAGE="🚀 *HRMS Management – Successfully Deployed!*
+
+          🎉 We are happy to announce that the *HRMS Management Module* has been successfully deployed to the Live Server.
+
+          ✅ Deployment Status: *LIVE*
+          🔹 Commit: \`${COMMIT_MSG}\`
+
+          The latest updates and changes are now available in the production environment.
+
+          Thank you, Team, for your efforts and support! 👏"
 
           IFS=',' read -ra NUMBERS <<< "$WA_CONTACTS"
           for raw_number in "${NUMBERS[@]}"; do
