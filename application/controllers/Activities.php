@@ -9,7 +9,7 @@ class Activities extends MY_controller
         $this->load->model("activities_model");
         $base_url = $this->config->item("base_url");
         $this->smarty->assign("base_url", $base_url);
-    }
+    } 
 
     public function announcement()
     {
