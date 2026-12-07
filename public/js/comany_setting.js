@@ -11,6 +11,17 @@ $(document).ready(function(){
 		}
 	});
 
+	$("#attendance_cover_input").on("change", function(){
+		var file = this.files && this.files[0];
+		if (file) {
+			var reader = new FileReader();
+			reader.onload = function(e) {
+				$("#attendanceCoverPreview").attr("src", e.target.result);
+			};
+			reader.readAsDataURL(file);
+		}
+	});
+
 	$(".submit-config").on("click",function(){
 		var flag  = 0;
 		var config_arr = [];
@@ -35,6 +46,8 @@ $(document).ready(function(){
 
 		var logoInput = document.getElementById("company_logo_input");
 		var logoFile = logoInput && logoInput.files && logoInput.files[0] ? logoInput.files[0] : null;
+		var coverInput = document.getElementById("attendance_cover_input");
+		var coverFile = coverInput && coverInput.files && coverInput.files[0] ? coverInput.files[0] : null;
 
 		function saveConfigs() {
 			if(flag == 0 && config_arr.length > 0){
@@ -63,7 +76,7 @@ $(document).ready(function(){
 			          hide_loader();
 			        },
 			      });
-			}else if (logoFile) {
+			}else if (logoFile || coverFile) {
 				hide_loader();
 				setTimeout(function () {
 					window.location.reload();
@@ -71,6 +84,37 @@ $(document).ready(function(){
 			}else{
 				hide_loader();
 				toaster("warning","Please Enter all value.")
+			}
+		}
+
+		function uploadCoverThenSave() {
+			if (coverFile) {
+				var coverData = new FormData();
+				coverData.append("company_id", company_id);
+				coverData.append("attendance_cover", coverFile);
+				$.ajax({
+					type: "POST",
+					url: "master/update_attendance_cover",
+					data: coverData,
+					processData: false,
+					contentType: false,
+					success: function(res) {
+						var resObj = typeof res === "string" ? JSON.parse(res) : res;
+						if (parseInt(resObj.success) == 1) {
+							toaster("success", resObj.message);
+							saveConfigs();
+						} else {
+							hide_loader();
+							toaster("fails", resObj.message || "Failed to upload attendance image.");
+						}
+					},
+					error: function() {
+						hide_loader();
+						toaster("fails", "Failed to upload attendance image.");
+					}
+				});
+			} else {
+				saveConfigs();
 			}
 		}
 
@@ -88,7 +132,7 @@ $(document).ready(function(){
 					var resObj = typeof res === "string" ? JSON.parse(res) : res;
 					if (parseInt(resObj.success) == 1) {
 						toaster("success", resObj.message);
-						saveConfigs();
+						uploadCoverThenSave();
 					} else {
 						hide_loader();
 						toaster("fails", resObj.message || "Failed to upload logo.");
@@ -100,7 +144,7 @@ $(document).ready(function(){
 				}
 			});
 		} else {
-			saveConfigs();
+			uploadCoverThenSave();
 		}
 	})
 	

@@ -140,10 +140,10 @@
               </li>
               <div class="sub-menu">
                 {{foreach from=$parent_menu.children item=child_menu}}
-                {{if $child_menu.menu_key != "attendance_in_out" || (isset($config["attendance_pin"]) && $config["attendance_pin"] != "")}}
+                {{if $child_menu.menu_key != "attendance_in_out" || !empty($config['company_prifix'])}}
                 <li class="sidebar-item">
                   {{if $child_menu.menu_key == "attendance_in_out"}}
-                  <a class="sidebar-link" href="{{$child_menu.menu_url}}?prefix={base64_encode($config['company_prefix'])}" aria-expanded="false">
+                  <a class="sidebar-link" href="{{$child_menu.menu_url}}?prefix={{$config['company_prifix']|default:''|base64_encode}}" aria-expanded="false">
                   {{else}}
                   <a class="sidebar-link" href="{{$child_menu.menu_url}}" aria-expanded="false">
                   {{/if}}
@@ -414,5 +414,8 @@
               e.stopPropagation();
               $(this).toggleClass('collapsed');
             });
+
+            // Move header modals to body so they are not trapped behind .modal-backdrop
+            $('.app-header .modal').appendTo('body');
           });
         </script>

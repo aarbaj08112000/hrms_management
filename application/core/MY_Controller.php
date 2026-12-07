@@ -75,6 +75,11 @@ class MY_Controller extends CI_Controller
         $ajax_json = $this->session->userdata();
         $config = (array) $this->config;
         $ajax_json['config'] = $config['config'];
+        if (empty($ajax_json['config']['company_prifix'])) {
+            $company_id = getCompanyId();
+            $comp_row = $company_id ? $this->db->select('company_code')->from('companies')->where('company_id', $company_id)->get()->row_array() : [];
+            $ajax_json['config']['company_prifix'] = !empty($comp_row['company_code']) ? $comp_row['company_code'] : $this->user_model->get_compnay_prefix($company_id);
+        }
         $ajax_json['user_permissions'] = $this->user_permissions;
         if ($this->has_role('super_admin_roles')) {
             $ajax_json['company_name'] = $this->config->item('super_admin_company_name') ?: 'Code Crafter Infotech';

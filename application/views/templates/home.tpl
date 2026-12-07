@@ -125,19 +125,25 @@
                                     </div>
 
                                     <div class="bottom-action today-highlight w-100">
-                                        <div class="d-flex">
-                                            <div class="today-info">
-                                                {{if $attendance_in_time != ''}}
-                                                <div class="time">Attendance In : {{$attendance_in_time}}</div>
-                                                {{else}}
-                                                <div class="time absent-text">Absent</div>
+                                        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                                            <div>
+                                                <div class="today-info">
+                                                    {{if $attendance_in_time != ''}}
+                                                    <div class="time">Attendance In : {{$attendance_in_time}}</div>
+                                                    {{else}}
+                                                    <div class="time absent-text">Absent</div>
+                                                    {{/if}}
+                                                </div>
+                                                {{if $attendance_out_time != ""}}
+                                                <div class="today-info">
+                                                    <div class="time">Attendance Out : {{$attendance_out_time}}</div>
+                                                </div>
                                                 {{/if}}
                                             </div>
-                                            {{if $attendance_out_time != ""}}
-                                            <div class="today-info">
-                                                <div class="time">Attendance Out : {{$attendance_out_time}}</div>
-                                            </div>
-
+                                            {{if !empty($user_data['config']['company_prifix']) && ($attendance_in_time == '' || $attendance_out_time == '')}}
+                                            <a href="attendance.html?prefix={{$user_data['config']['company_prifix']|default:''|base64_encode}}" class="btn btn-sm btn-primary" style="background:#4f46e5;border:0;border-radius:8px;padding:6px 14px;font-size:12.5px;font-weight:600;white-space:nowrap;">
+                                                <i class="ti ti-fingerprint me-1"></i>{{if $attendance_in_time == ''}}Clock In{{else}}Clock Out{{/if}}
+                                            </a>
                                             {{/if}}
                                         </div>
                                     </div>

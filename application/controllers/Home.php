@@ -929,6 +929,23 @@ class Home extends MY_Controller
     public function employee_quick_view()
     {
         $id = (int) $this->input->get("id");
+        $name = trim((string) $this->input->get("name"));
+        if ($id <= 0 && $name !== "") {
+            $normalized = preg_replace('/\s+/', ' ', $name);
+            $match = $this->db->select("employee_id")
+                ->from("employee_master")
+                ->where("sys_record_delete !=", 1)
+                ->group_start()
+                    ->where("TRIM(CONCAT_WS(' ', first_name, NULLIF(middle_name, ''), last_name)) =", $normalized)
+                    ->or_where("TRIM(CONCAT_WS(' ', first_name, last_name)) =", $normalized)
+                ->group_end()
+                ->limit(1)
+                ->get()
+                ->row_array();
+            if (!empty($match["employee_id"])) {
+                $id = (int) $match["employee_id"];
+            }
+        }
         if ($id <= 0) {
             echo json_encode(["success" => 0]);
             exit();

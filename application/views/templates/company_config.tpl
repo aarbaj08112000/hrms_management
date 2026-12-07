@@ -40,6 +40,25 @@
                         </div>
                     </div>
 
+                    <div class="logo-box">
+                        <div class="stitch-setting-row">
+                            <div class="stitch-setting-info title-box">
+                                <label class="stitch-setting-label">Daily Attendance Image</label>
+                                <span class="stitch-setting-desc">Left-side quote/banner image shown on the Attendance PIN Kiosk page.</span>
+                            </div>
+                            <div class="stitch-setting-control">
+                                <div class="stitch-logo-preview-box">
+                                    <img id="attendanceCoverPreview" src="{$attendance_cover_url}" alt="Attendance Image" />
+                                </div>
+                                <label for="attendance_cover_input" class="stitch-upload-logo-btn">
+                                    <i class="ti ti-upload"></i>
+                                    <span>Upload Image</span>
+                                </label>
+                                <input type="file" id="attendance_cover_input" name="attendance_cover" class="d-none" accept="image/*" />
+                            </div>
+                        </div>
+                    </div>
+
                     {foreach from=$company_config key=company_key item=company_setting}
                         {if $company_setting.name == 'company_prefix'}
                         <div class="config-box stitch-setting-row" id="{$company_setting.id}">

@@ -1,251 +1,533 @@
+/* Attendance Kiosk - Exact Reference Design */
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f3f2ff;
+  margin: 0;
+}
+
+.outer-div-box {
+  background: #f3f2ff !important;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+
+.main-block {
+  max-width: 840px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.stitch-att-card {
+  border: 1px solid #e6e7f0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 36px rgba(79, 70, 229, 0.08) !important;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.stitch-att-row {
+  min-height: 460px;
+}
+
+/* Left Panel */
+.image-block {
+  background: #fafaff;
+  border-right: 1px solid #eceef4;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.att-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  margin-bottom: 22px;
+}
+
+.att-brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.att-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.att-brand-company {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.att-brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.att-clock-wrap {
+  margin-bottom: 18px;
+}
+
+.att-clock-time {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.att-clock-date {
+  font-size: 12.5px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
 .cover-image {
-	border: 1px solid #ebdfdf;
-    border-radius: 9px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eceef4;
+  background: #ffffff;
+  margin-bottom: 14px;
 }
 
-.cover-image img{
-	border-radius: 8px;
-	    height: 480px;
-	        width: 359px;
+.cover-image img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  display: block;
 }
 
-.float-left {
-	float: left;
-}
-.text-right {
-	    text-align: right;
-}
-.text-left {
-	    text-align: left;
-}
-.titel-box{
-	font-size: 24px;
-    font-weight: 700;
-
+.att-left-caption {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
 }
 
-.attendance-input input{
-    
-	border: none !important;
-    box-shadow: none;
-    position: relative;
-    left: -18px;
-    padding: 0px !important;
-    font-size: 24px;
-    font-weight: 700;
+/* Right Panel */
+.attendance-code-entry-box,
+.attendance-entry-box {
+  background: #ffffff;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
+
+.att-id-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.att-id-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.att-id-hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: #4f46e5;
+}
+
 .attendance-input {
-	border-bottom: 1px solid #f1e2e2;
-    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
-    /*border-radius: 8px;*/
+  background: #efeffb;
+  border: 1px solid #d7d7f4;
+  border-radius: 10px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  margin-bottom: 16px;
 }
 
-.attendance-input .form-control:disabled {
-	background-color:white !important;
-}
-.attendance-btn td {
-	border: none !important;
-	padding: 16px 13px;
-}
-.attendance-btn{
-	    /*border*/: 1px solid #e7dddd;
-    padding: 15px 15px 3px 15px;
-    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
-    /*border-radius: 5px;*/
-}
-.attendance-btn td button{
-	font-size: 24px;
-    font-weight: 800;
-    padding: 12px 31px;
-}
-.attendance-btn td span{
-	    font-size: 24px;
-    font-weight: 800;
-    padding: 12px 31px;
-    font-size: 20px;
-    outline: none;
-    border: none;
-    background-color: #2770ff;
-    color: #fff;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-.la-times-circle{
-	    font-size: 21px;
-}
-.cancel-btn {
-	padding: 11px 24px !important;
-}
-.submit-btn-box .btn{
-      width: 75% !important;
+.attendance-input .titel-box {
+  font-size: 20px;
+  font-weight: 700;
+  color: #4340d8;
+  letter-spacing: 0.04em;
+  user-select: none;
 }
 
-.attendance-in-out-block  img{
-    position: relative;
-    top: 27px;
-    left: 18px;
-    border-radius: 11px !important;
-    height: 76% !important;
-    border: 1px solid #eaeaff;
-    box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
-}   
-
-.attendance-in-out-block  .employee-name {
-    font-size: 23px;
-    font-weight: 600;
-    color: black;
+.attendance-input #employee-code {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 20px;
+  font-weight: 700;
+  color: #4340d8;
+  letter-spacing: 0.14em;
+  width: 110px;
+  padding: 0 4px;
+  text-align: left;
 }
 
-.attendance-in-out-block .employee-code{
-        color: gray;
-    font-weight: 600;
-
+.attendance-input #employee-code::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
 }
 
-.attendance-in-out-block .employee-designation{
-        font-size: 16px;
-    font-weight: 500;
-    color: #5D87FF;
+.attendance-btn {
+  border: 1px solid #e6e7f0;
+  border-radius: 12px;
+  padding: 14px;
+  background: #ffffff;
+  margin-bottom: 18px;
 }
 
-.attendance-in-block .la-fingerprint,.attendance-in-block .la-sign-out-alt{
-    font-size: 46px;
+.att-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
-.attendance-in-block .attendance-lable {
-color: #5D87FF;
+.att-keypad-grid .btn {
+  height: 44px;
+  border: 1px solid #dcdfec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #4340d8;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
 }
 
-.attendance-in-block .form-check-input{
-    width: 3.188em !important;
-    height: 3.188em !important;
-    border-radius: 24px;
-    width: 4.188em !important;
-    height: 4.188em !important;
-    border-radius: 30px;
-    cursor: pointer;
-
-}
-.submit-block .btn:hover {
-    color: var(--bs-btn-hover-color);
-    background-color: blue !important;
-    border-color: blue !important;
+.att-keypad-grid .btn:hover,
+.att-keypad-grid .btn:focus {
+  background: #efeffb;
+  border-color: #4340d8;
+  color: #4340d8;
 }
 
-.disable-box {
-    cursor: not-allowed !important;
-    opacity: .8;
-    background: #e3dfdf;
-}
-.tab-show-logo {
-        display: none ;
-}
-@media (max-width: 1000px){
-    .image-block{
-        display: none !important;
-    }
-    .tab-show-logo {
-        display: block !important;
-    }
-    
+.att-keypad-grid .cancel-btn,
+.att-keypad-grid .back-btn {
+  color: #475569;
+  font-size: 18px;
 }
 
-@media (max-width: 1400px){
-    
-     .main-block {
-        width: 100% ;
-    }
-    .cover-image img {
-    border-radius: 8px;
-    height: 466px;
-    width: 302px;
-}
-
-}
-@media (max-width: 500px){
-    .image-block{
-        display: none !important;
-    }
-    .main-block {
-        width: 100% !important;
-    }
-    .attendance-in-out-block img {
-    position: relative;
-    top: 27px;
-    left: 18px;
-    border-radius: 11px !important;
-    height: 65%;
-    } 
-     .attendance-in-out-block .employee-name {
-        font-size: 18px;
-        font-weight: 600;
-        color: black;
-    }
-    .attendance-in-out-block .employee-designation {
-        font-size: 13px;
-        font-weight: 500;
-        color: #5D87FF;
-    }  
-
-}
-
-@media (max-width: 400px){
-    .image-block{
-        display: none !important;
-    }
-    .attendance-btn td button {
-    font-size: 16px;
-    font-weight: 800;
-    padding: 10px 23px;
-    }
-    .attendance-in-out-block .employee-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: black;
-    }
-    .attendance-in-out-block .employee-designation {
-        font-size: 11px;
-        font-weight: 500;
-        color: #5D87FF;
-    }
-    .attendance-in-out-block img {
-    /* width: 127%; */
-        position: relative;
-        top: 27px;
-        left: 18px;
-        border-radius: 11px !important;
-        height: 60%;
-    }
-    .attendance-in-block .attendance-lable {
-            width: 89% !important;
-    }
-
-    
-}
-.submit-block .btn-outline-primary {
-    width: 40% !important;
-        padding: 12px !important;
-
-}
 #sumbmit_attendance {
-   
-        padding: 12px !important;
+  background: #4340d8;
+  border: 0;
+  border-radius: 10px;
+  height: 46px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(67, 64, 216, 0.25);
+}
 
+#sumbmit_attendance:hover {
+  background: #3730a3;
 }
-.attendance-in-out-block .card {
-    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px;
+
+.stitch-att-login-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4340d8;
+  text-decoration: none;
 }
-.attendance-in-block .card {
-    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px;
+
+.stitch-att-login-link:hover {
+  text-decoration: underline;
 }
-.btn-label-danger {
-    color: #fff;
-    background-color: #d24250;
-    border-color: #d24250;
+
+.hide {
+  display: none !important;
 }
-.btn-label-danger:hover {
-    color: #fff;
-    background-color: #dc1f31;
-    border-color: #dc1f31;
+
+/* Mobile / Android WebView */
+@media (max-width: 767.98px) {
+  .outer-div-box {
+    padding: 0;
+    align-items: stretch !important;
+    background: #ffffff !important;
+  }
+
+  .main-block {
+    max-width: 100%;
+    padding: 0 !important;
+  }
+
+  .stitch-att-card {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    min-height: 100vh;
+  }
+
+  .stitch-att-row {
+    min-height: 100vh;
+    flex-direction: column;
+  }
+
+  .image-block {
+    border-right: 0;
+    border-bottom: 1px solid #eceef4;
+    padding: 14px 16px;
+    background: #ffffff;
+  }
+
+  .att-left-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .att-brand-link {
+    margin-bottom: 0;
+  }
+
+  .att-clock-wrap {
+    margin-bottom: 0;
+    text-align: right;
+  }
+
+  .att-clock-time {
+    font-size: 15px;
+  }
+
+  .att-clock-date {
+    font-size: 11px;
+  }
+
+  .cover-image,
+  .att-left-caption {
+    display: none;
+  }
+
+  .attendance-code-entry-box,
+  .attendance-entry-box {
+    flex: 1;
+    padding: 20px 16px;
+    justify-content: flex-start;
+  }
+
+  .attendance-entry-box .submit-block {
+    margin-top: auto !important;
+    padding-top: 20px;
+  }
+
+  .outer-div-box .toast {
+    top: 72px !important;
+    right: 16px !important;
+    left: 16px !important;
+    width: auto !important;
+    max-width: none !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    border: 0 !important;
+    background: #dcfce7 !important;
+    color: #166534 !important;
+    box-shadow: none !important;
+  }
+
+  .outer-div-box .toast:has(.fa-xmark),
+  .outer-div-box .toast:has(.fa-times) {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+  }
+
+  .outer-div-box .toast:has(.fa-exclamation),
+  .outer-div-box .toast:has(.fa-triangle-exclamation) {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+  }
+
+  .outer-div-box .toast .toast-content {
+    gap: 8px !important;
+    align-items: center !important;
+  }
+
+  .outer-div-box .toast .message {
+    margin: 0 !important;
+  }
+
+  .outer-div-box .toast .message .text-1 {
+    display: none !important;
+  }
+
+  .outer-div-box .toast .message .text-2 {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    color: inherit !important;
+  }
+
+  .outer-div-box .toast .close,
+  .outer-div-box .toast .progress {
+    display: none !important;
+  }
+}
+
+.outer-div-box .toast {
+  top: 20px !important;
+  right: 24px !important;
+  border-radius: 12px !important;
+  border: 1px solid #e6e7f0 !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+  padding: 12px 16px !important;
+  z-index: 1060 !important;
+}
+
+/* Confirmation Screen (.attendance-entry-box) */
+.attendance-entry-box .attendance-in-out-block {
+  margin-top: 0 !important;
+}
+
+.attendance-entry-box .attendance-in-out-block .card,
+.attendance-entry-box .attendance-in-block .card {
+  border: 1px solid #e6e7f0 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  margin-bottom: 12px !important;
+}
+
+.attendance-entry-box .attendance-in-out-block .card {
+  padding: 14px 16px;
+}
+
+.attendance-entry-box .attendance-in-out-block .card>.row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 14px;
+  margin: 0 !important;
+}
+
+.attendance-entry-box .attendance-in-out-block .card>.row>.col-md-3 {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+}
+
+.attendance-entry-box .attendance-in-out-block .card>.row>.col-md-9 {
+  width: auto !important;
+  flex: 1 1 auto !important;
+  min-width: 0;
+  padding: 0 !important;
+}
+
+.attendance-entry-box .attendance-in-out-block img {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 10px !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+.attendance-entry-box .attendance-in-out-block .card-body {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.attendance-entry-box .attendance-in-out-block .employee-code {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.attendance-entry-box .attendance-in-out-block .employee-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 2px !important;
+}
+
+.attendance-entry-box .attendance-in-out-block .employee-designation {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #4f46e5;
+  margin: 0;
+}
+
+.attendance-entry-box .attendance-in-block .card.disable-box {
+  background: #efeffb !important;
+  border-color: #d7d7f4 !important;
+  opacity: 1 !important;
+}
+
+.attendance-entry-box .attendance-in-block .card:not(.disable-box) {
+  cursor: pointer;
+}
+
+.attendance-entry-box .attendance-in-block .card .row {
+  margin: 12px 14px !important;
+  align-items: center;
+}
+
+.attendance-entry-box .attendance-in-block i {
+  font-size: 24px !important;
+  color: #4340d8 !important;
+}
+
+.attendance-entry-box .attendance-in-block .attendance-lable {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #4340d8 !important;
+  margin-bottom: 2px !important;
+}
+
+.attendance-entry-box .attendance-in-block span {
+  font-size: 12px;
+  color: #475569;
+}
+
+.attendance-entry-box .attendance-in-block .form-check-input {
+  width: 22px;
+  height: 22px;
+  border-radius: 50% !important;
+  cursor: pointer;
+}
+
+.attendance-entry-box .submit-block {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px !important;
+  margin-bottom: 0 !important;
+}
+
+.attendance-entry-box .submit-block .btn {
+  flex: 1;
+  height: 44px;
+  border-radius: 10px !important;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.attendance-entry-box .submit-block #attendance_in_out {
+  background: #4340d8 !important;
+  border-color: #4340d8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(67, 64, 216, 0.25);
+}
+
+.attendance-entry-box .submit-block #attendance_in_out:hover {
+  background: #3730a3 !important;
 }

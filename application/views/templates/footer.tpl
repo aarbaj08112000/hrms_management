@@ -24,7 +24,7 @@
   <script src="public/assets/libs/simplebar/dist/simplebar.js"></script>
   <script src="public/js/custom_toaster.js"></script>
   <script src="public/js/common_js.js"></script>
-  <script src="public/js/quick_view_drawer.js?v=8"></script>
+  <script src="public/js/quick_view_drawer.js?v=10"></script>
   
 </body>
 

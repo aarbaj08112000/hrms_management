@@ -203,6 +203,49 @@
     }
   }
 
+  function renderShiftGroupQuickView(d, $row) {
+    var empHtml = '';
+    if (d.employees && d.employees.length) {
+      empHtml = '<h5 class="stitch-qv-section-title mt-3">Employees (' + d.employees.length + ')</h5><div class="stitch-qv-chip-list">';
+      d.employees.forEach(function (emp) {
+        empHtml += '<div class="stitch-qv-chip-row">' +
+          '<a href="employee-details.html?id=' + escHtml(emp.employee_id) + '" class="stitch-qv-trigger" data-qv-type="employee" data-qv-id="' + escHtml(emp.employee_id) + '">' + escHtml(emp.full_name) + '</a>' +
+          (emp.employee_code ? '<span class="stitch-qv-badge stitch-qv-badge--indigo">' + escHtml(emp.employee_code) + '</span>' : '') +
+        '</div>';
+      });
+      empHtml += '</div>';
+    } else {
+      empHtml = '<h5 class="stitch-qv-section-title mt-3">Employees (0)</h5><div class="stitch-qv-loading" style="padding:16px;">No employees assigned.</div>';
+    }
+
+    var html = '' +
+      '<div class="stitch-qv-hero">' +
+        '<span class="stitch-qv-icon-box"><i class="ti ti-users-group"></i></span>' +
+        '<div>' +
+          '<h4 class="stitch-qv-hero-title">' + escHtml(d.group_title) + '</h4>' +
+          '<div class="stitch-qv-badges">' +
+            (d.shift_name ? '<span class="stitch-qv-badge stitch-qv-badge--indigo">' + escHtml(d.shift_name) + '</span>' : '') +
+            (d.shift_type ? '<span class="stitch-qv-badge stitch-qv-badge--sky">Type ' + escHtml(d.shift_type) + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="stitch-qv-kv-list">' +
+        '<div class="stitch-qv-kv-row"><span class="stitch-qv-kv-label">Start Date</span><span class="stitch-qv-kv-val">' + valOrDash(d.start_date) + '</span></div>' +
+        '<div class="stitch-qv-kv-row"><span class="stitch-qv-kv-label">End Date</span><span class="stitch-qv-kv-val">' + valOrDash(d.end_date) + '</span></div>' +
+        '<div class="stitch-qv-kv-row"><span class="stitch-qv-kv-label">Timing</span><span class="stitch-qv-kv-val">' + valOrDash(d.start_time) + ' - ' + valOrDash(d.end_time) + '</span></div>' +
+        '<div class="stitch-qv-kv-row"><span class="stitch-qv-kv-label">Employee Count</span><span class="stitch-qv-kv-val">' + valOrDash(d.employee_count) + '</span></div>' +
+      '</div>' +
+      empHtml;
+
+    $('#stitchQvBody').html(html);
+    var $editBtn = $row.find('.edit_employee_shift');
+    if ($editBtn.length) {
+      setPrimaryAction('Edit Shift Group', 'ti ti-pencil', function () {
+        $editBtn.trigger('click');
+      });
+    }
+  }
+
   $(document).ready(function () {
     $(document).on('click', '#stitchQvBackdrop, #stitchQvCloseBtn, #stitchQvFooterClose', function () {
       closeDrawer();
@@ -223,9 +266,10 @@
       e.preventDefault();
       var $row = $el.closest('tr');
 
-      if (type === 'employee') {
+      if (type === 'employee' || type === 'employee-name') {
+        var empParams = type === 'employee-name' ? { name: $el.data('qv-name') || $.trim($el.text()) } : { id: id };
         openDrawer('Employee Quick View');
-        $.getJSON('home/employee_quick_view', { id: id }, function (res) {
+        $.getJSON('home/employee_quick_view', empParams, function (res) {
           if (res && res.success === 1) {
             renderEmployeeQuickView(res.data);
           } else {
@@ -248,6 +292,15 @@
             renderDepartmentQuickView(res.data, $row);
           } else {
             $('#stitchQvBody').html('<div class="stitch-qv-loading">Unable to load department details.</div>');
+          }
+        });
+      } else if (type === 'shift-group') {
+        openDrawer('Shift Group Details');
+        $.getJSON('shift/shift_group_quick_view', { id: id }, function (res) {
+          if (res && res.success === 1) {
+            renderShiftGroupQuickView(res.data, $row);
+          } else {
+            $('#stitchQvBody').html('<div class="stitch-qv-loading">Unable to load shift group details.</div>');
           }
         });
       } else if (type === 'designation') {
@@ -386,6 +439,24 @@
       if ($td.hasClass('dataTables_empty')) return;
       e.preventDefault();
       var $table = $td.closest('table');
+      var mode = $table.data('qv-mode') || '';
+      var $link = $td.find('a').first();
+
+      if (mode === 'employee') {
+        var href = $link.length ? ($link.attr('href') || '') : '';
+        var empMatch = href.match(/employee-details\.html\?id=(\d+)/);
+        var empParams = empMatch ? { id: empMatch[1] } : { name: $.trim($td.text()) };
+        openDrawer('Employee Quick View');
+        $.getJSON('home/employee_quick_view', empParams, function (res) {
+          if (res && res.success === 1) {
+            renderEmployeeQuickView(res.data);
+          } else {
+            $('#stitchQvBody').html('<div class="stitch-qv-loading">Unable to load employee details.</div>');
+          }
+        });
+        return;
+      }
+
       var $row = $td.closest('tr');
       var $ths = $table.find('thead tr').first().find('th');
       var $tds = $row.find('td');
@@ -416,6 +487,24 @@
       if ($td.hasClass('dataTables_empty')) return;
       e.preventDefault();
       var $table = $td.closest('table');
+      var mode = $table.data('qv-mode') || '';
+      var $link = $td.find('a').first();
+
+      if (mode === 'employee') {
+        var href = $link.length ? ($link.attr('href') || '') : '';
+        var empMatch = href.match(/employee-details\.html\?id=(\d+)/);
+        var empParams = empMatch ? { id: empMatch[1] } : { name: $.trim($td.text()) };
+        openDrawer('Employee Quick View');
+        $.getJSON('home/employee_quick_view', empParams, function (res) {
+          if (res && res.success === 1) {
+            renderEmployeeQuickView(res.data);
+          } else {
+            $('#stitchQvBody').html('<div class="stitch-qv-loading">Unable to load employee details.</div>');
+          }
+        });
+        return;
+      }
+
       var $row = $td.closest('tr');
       var $ths = $table.find('thead tr').first().find('th');
       var $tds = $row.find('td');

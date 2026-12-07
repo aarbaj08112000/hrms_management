@@ -5,7 +5,7 @@
 	<input type="hidden" class="employee_id_val" value="{{$employee_id_val}}">
     <input type="hidden" id="attendance-id" value="{{$attendance_id}}">
     <div class="card mb-3">
-        <div class="row g-0 pb-3">
+        <div class="row g-0">
             <div class="col-md-3 col-4">
                 <img src="{{$base_url}}public/img/uploads/employee_profile/{{$profile_image}}" class="img-fluid rounded-start" ]/>
             </div>

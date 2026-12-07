@@ -153,3 +153,13 @@ function attendance_in_out(employee_id = '',type = '',attendance_id = ''){
 	})
 	
 }
+
+$(document).on('click', '.attendance-in-block .card:not(.disable-box)', function(e) {
+	if ($(e.target).is('.form-check-input')) {
+		return;
+	}
+	var $checkbox = $(this).find('.form-check-input:not(:disabled)');
+	if ($checkbox.length) {
+		$checkbox.prop('checked', !$checkbox.prop('checked')).trigger('change');
+	}
+});

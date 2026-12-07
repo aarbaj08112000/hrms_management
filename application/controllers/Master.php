@@ -236,7 +236,19 @@ class Master extends MY_controller
             }
         }
         $data['company_logo_url'] = $company_logo_url;
-        
+        $attendance_cover_url = base_url() . "public/assets/images/cover.avif";
+        if ($company_id > 0) {
+            $cover_row = $this->db->select("value")
+                ->from("company_variables")
+                ->where("company_id", $company_id)
+                ->where("name", "attendance_cover_image")
+                ->get()
+                ->row_array();
+            if (!empty($cover_row["value"])) {
+                $attendance_cover_url = base_url() . "public/img/uploads/attendance_cover/" . $cover_row["value"];
+            }
+        }
+        $data['attendance_cover_url'] = $attendance_cover_url;
         $this->smarty->view("company_config.tpl",$data);
     }
 
@@ -247,7 +259,7 @@ class Master extends MY_controller
         if ($company_id <= 0) {
             $company_id = (int) $this->session->userdata("company_id");
         }
-        if ($company_id <= 0 || empty($_FILES["company_logo"]["name"])) {
+        if (empty($_FILES["company_logo"]["name"])) {
             echo json_encode(["success" => 0, "message" => "Please select a valid company logo."]);
             exit();
         }
@@ -283,6 +295,69 @@ class Master extends MY_controller
             "success" => 1,
             "message" => "Company logo updated successfully!",
             "logo_url" => $logo_url
+        ]);
+        exit();
+    }
+
+    /**
+     * Upload and save the daily Attendance Kiosk left-side image per company.
+     */
+    public function update_attendance_cover()
+    {
+        $this->require_role('admin_roles');
+        $company_id = (int) $this->input->post("company_id");
+        if ($company_id <= 0) {
+            $company_id = (int) $this->session->userdata("company_id");
+        }
+        if (empty($_FILES["attendance_cover"]["name"])) {
+            echo json_encode(["success" => 0, "message" => "Please select a valid attendance image."]);
+            exit();
+        }
+
+        $upload_path = FCPATH . "public/img/uploads/attendance_cover/";
+        if (!is_dir($upload_path)) {
+            mkdir($upload_path, 0775, true);
+        }
+        $config["upload_path"] = "public/img/uploads/attendance_cover/";
+        $config["allowed_types"] = "gif|jpg|jpeg|png|webp|avif";
+        $config["encrypt_name"] = true;
+        $this->load->library("upload", $config);
+
+        if (!$this->upload->do_upload("attendance_cover")) {
+            echo json_encode([
+                "success" => 0,
+                "message" => strip_tags($this->upload->display_errors())
+            ]);
+            exit();
+        }
+
+        $upload_data = $this->upload->data();
+        $file_name = $upload_data["file_name"];
+
+        $existing = $this->db->select("id")
+            ->from("company_variables")
+            ->where("company_id", $company_id)
+            ->where("name", "attendance_cover_image")
+            ->get()
+            ->row_array();
+
+        if (!empty($existing)) {
+            $this->db->where("id", $existing["id"])->update("company_variables", ["value" => $file_name]);
+        } else {
+            $this->db->insert("company_variables", [
+                "company_id" => $company_id,
+                "name" => "attendance_cover_image",
+                "title" => "Daily Attendance Image",
+                "description" => "Left-side image displayed on the attendance kiosk page",
+                "type" => "image",
+                "value" => $file_name,
+            ]);
+        }
+
+        echo json_encode([
+            "success" => 1,
+            "message" => "Attendance image updated successfully!",
+            "cover_url" => base_url() . "public/img/uploads/attendance_cover/" . $file_name
         ]);
         exit();
     }

@@ -282,12 +282,31 @@ class User extends MY_controller
         }
         $company_prifix["prefix"] = base64_decode($type['prefix']);
         $company_data = $this->user_model->get_company_logo($company_prifix['prefix']);
-        $comapany_logo = base_url()."public/assets/images/logos/dark-logo.svg";
+        $super_logo = $this->config->item("super_admin_company_logo");
+        $comapany_logo = !empty($super_logo)
+            ? base_url() . ltrim($super_logo, "/")
+            : base_url() . "public/assets/images/logos/dark-logo.svg";
         $path = $this->config->item("company_logo_path");
         if($company_data['company_logo'] != '' && $company_data['company_logo'] != null){
             $comapany_logo = base_url().$path.$company_data['company_logo'];
         }
         $company_prifix["logo"] = $comapany_logo;
+        $company_prifix["company_name"] = !empty($company_data["company_name"])
+            ? $company_data["company_name"]
+            : ($this->config->item("super_admin_company_name") ?: "Code Crafter Infotech");
+        $cover_image = base_url() . "public/assets/images/cover.avif";
+        if (!empty($company_data["company_id"])) {
+            $cover_row = $this->db->select("value")
+                ->from("company_variables")
+                ->where("company_id", (int) $company_data["company_id"])
+                ->where("name", "attendance_cover_image")
+                ->get()
+                ->row_array();
+            if (!empty($cover_row["value"])) {
+                $cover_image = base_url() . "public/img/uploads/attendance_cover/" . $cover_row["value"];
+            }
+        }
+        $company_prifix["cover_image"] = $cover_image;
         $this->smarty->view("attendance.tpl", $company_prifix);
        
         

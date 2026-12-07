@@ -116,10 +116,31 @@ jobs:
 
       - name: Notify WhatsApp after deployment
         if: success()
+        env:
+          WA_BASE_URL: ${{ vars.WA_BASE_URL }}
+          WA_USER_ID: ${{ vars.WA_USER_ID }}
+          WA_API_KEY: ${{ secrets.WA_API_KEY }}
+          WA_CONTACTS: ${{ vars.WA_CONTACTS }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
-          COMMIT_MSG="${{ github.event.head_commit.message }}"
+          MESSAGE="🚀 *HRMS Management Live* deployed successfully!
+          Commit: ${COMMIT_MSG}"
 
-          curl -G "https://foodtooken.codecrafterinfotech.online/WS/whatsapp_call" \
-            --data-urlencode "environment=HRMS Management Live" \
-            --data-urlencode "subject=$COMMIT_MSG" \
-            --data-urlencode "commit_message=$COMMIT_MSG"
+          IFS=',' read -ra NUMBERS <<< "$WA_CONTACTS"
+          for raw_number in "${NUMBERS[@]}"; do
+            NUMBER=$(echo "$raw_number" | xargs)
+            if [ -z "$NUMBER" ]; then
+              continue
+            fi
+
+            PAYLOAD=$(jq -n \
+              --arg accountId "$WA_USER_ID" \
+              --arg to "$NUMBER" \
+              --arg text "$MESSAGE" \
+              '{account_id: $accountId, to: $to, text: $text}')
+
+            curl -fsS -X POST "${WA_BASE_URL}/api/v1/public/messages/text" \
+              -H "Content-Type: application/json" \
+              -H "x-api-key: ${WA_API_KEY}" \
+              -d "$PAYLOAD"
+          done

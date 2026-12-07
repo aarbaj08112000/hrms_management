@@ -351,4 +351,55 @@ class Shift extends MY_controller
     echo json_encode($data);
     exit();
   }
+
+  /**
+   * Return JSON summary + employee list for the Shift Group Quick View drawer.
+   */
+  public function shift_group_quick_view()
+  {
+    $id = (int) $this->input->get("id");
+    if ($id <= 0) {
+      echo json_encode(["success" => 0]);
+      exit();
+    }
+    $row = $this->db->select("es.*, sm.shift_name, sm.shift_type, sm.start_time, sm.end_time")
+      ->from("employee_shift as es")
+      ->join("shift_master as sm", "sm.id = es.shift_id", "left")
+      ->where("es.employee_shift_id", $id)
+      ->get()
+      ->row_array();
+
+    if (empty($row)) {
+      echo json_encode(["success" => 0]);
+      exit();
+    }
+
+    $emp_ids = array_filter(array_map("intval", explode(",", (string) ($row["employee_ids"] ?? ""))));
+    $employees = [];
+    if (!empty($emp_ids)) {
+      $employees = $this->db->select("employee_id, employee_code, CONCAT_WS(' ', first_name, NULLIF(middle_name, ''), last_name) as full_name")
+        ->from("employee_master")
+        ->where_in("employee_id", $emp_ids)
+        ->where("sys_record_delete !=", 1)
+        ->get()
+        ->result_array();
+    }
+
+    echo json_encode([
+      "success" => 1,
+      "data" => [
+        "employee_shift_id" => $id,
+        "group_title" => $row["group_title"] ?? "",
+        "shift_name" => $row["shift_name"] ?? "",
+        "shift_type" => $row["shift_type"] ?? "",
+        "start_date" => $row["start_date"] ?? "",
+        "end_date" => $row["end_date"] ?? "",
+        "start_time" => $row["start_time"] ?? "",
+        "end_time" => $row["end_time"] ?? "",
+        "employee_count" => count($employees),
+        "employees" => $employees,
+      ]
+    ]);
+    exit();
+  }
 }

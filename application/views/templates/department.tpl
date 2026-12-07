@@ -183,9 +183,9 @@
 							<!-- <td>{$designation_index + 1}</td> -->
 							<td class="departmen_name stitch-qv-cell" data-qv-type="department" data-qv-id="{$department_row.department_id}">{$department_row.departmen_name}</td>
 							<td class="department_code stitch-qv-cell" data-qv-type="department" data-qv-id="{$department_row.department_id}">{$department_row.department_code}</td>
-							<td>{display_no_character($department_row.added_by_name)}</td>
+							<td {if $department_row.added_by_name neq ''}class="stitch-qv-cell" data-qv-type="employee-name" data-qv-name="{$department_row.added_by_name}"{/if}>{display_no_character($department_row.added_by_name)}</td>
 							<td>{date_formater($department_row.added_date)}</td>
-							<td>{display_no_character($department_row.updated_by_name)}</td>
+							<td {if $department_row.updated_by_name neq ''}class="stitch-qv-cell" data-qv-type="employee-name" data-qv-name="{$department_row.updated_by_name}"{/if}>{display_no_character($department_row.updated_by_name)}</td>
 							<td>{date_formater($department_row.updated_date)}</td>
 							<td><span class="edit_department me-2 text-secondary cursor" data-id="{$department_row.department_id}" data-company-id="{$department_row.company_id}" title="Edit"><i class=" la-edit ti ti-edit"></i></span></td>
 							
