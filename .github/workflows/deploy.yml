@@ -123,6 +123,11 @@ jobs:
           WA_CONTACTS: ${{ vars.WA_CONTACTS }}
           COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
+          if [ -z "$WA_BASE_URL" ] || [ -z "$WA_USER_ID" ] || [ -z "$WA_API_KEY" ] || [ -z "$WA_CONTACTS" ]; then
+            echo "Error: Missing one or more required variables/secrets (WA_BASE_URL, WA_USER_ID, WA_API_KEY, WA_CONTACTS)."
+            exit 1
+          fi
+
           MESSAGE="🚀 *HRMS Management Live* deployed successfully!
           Commit: ${COMMIT_MSG}"
 
@@ -133,6 +138,7 @@ jobs:
               continue
             fi
 
+            echo "Sending WhatsApp notification to $NUMBER..."
             PAYLOAD=$(jq -n \
               --arg accountId "$WA_USER_ID" \
               --arg to "$NUMBER" \
@@ -143,4 +149,5 @@ jobs:
               -H "Content-Type: application/json" \
               -H "x-api-key: ${WA_API_KEY}" \
               -d "$PAYLOAD"
+            echo ""
           done
